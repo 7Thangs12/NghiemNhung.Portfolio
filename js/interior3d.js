@@ -148,23 +148,22 @@
     ctx.font = 'bold 38px "Noto Serif", "Noto Serif SC", serif';
     ctx.fillText(data.seal || '1', 256, 85);
 
-    // Special Crest Rendering for Bia 1 (Trường ĐHQGHN & ULIS with real Logos)
+    // Special Crest + Campus Banner Rendering for Bia 1 (Trường ĐHQGHN & ULIS — thống nhất với PDF Bia 1)
     if (data.isSchoolLogo) {
       ctx.fillStyle = '#FFFDFE';
-      ctx.fillRect(58, 142, 396, 178);
+      ctx.fillRect(58, 134, 396, 128);
       ctx.strokeStyle = '#DFB569';
       ctx.lineWidth = 4;
-      ctx.strokeRect(58, 142, 396, 178);
+      ctx.strokeRect(58, 134, 396, 128);
       ctx.fillStyle = '#ECD7DF';
-      ctx.fillRect(254, 162, 4, 138);
+      ctx.fillRect(254, 150, 4, 96);
 
-      // Draw real VNU & ULIS logos from CORS-safe data URIs
       if (thumbs.logoVnu) {
         const imgV = new Image();
         imgV.onload = () => {
           ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(70, 152, 174, 158);
-          drawContainImg(ctx, imgV, 76, 156, 162, 150);
+          ctx.fillRect(70, 142, 174, 112);
+          drawContainImg(ctx, imgV, 76, 146, 162, 104);
           tex.needsUpdate = true;
         };
         imgV.src = thumbs.logoVnu;
@@ -173,31 +172,49 @@
         const imgU = new Image();
         imgU.onload = () => {
           ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(268, 152, 174, 158);
-          drawContainImg(ctx, imgU, 274, 156, 162, 150);
+          ctx.fillRect(268, 142, 174, 112);
+          drawContainImg(ctx, imgU, 274, 146, 162, 104);
           tex.needsUpdate = true;
         };
         imgU.src = thumbs.logoUlis;
       }
 
+      // Unified "I ❤ ULIS" Hero Banner right on Bia 1 (matching Bia 1 Drawer & PDF)
+      ctx.fillStyle = '#2B1A23';
+      ctx.fillRect(58, 274, 396, 162);
+      ctx.strokeStyle = '#DFB569';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(58, 274, 396, 162);
+      if (thumbs.ulisBanner) {
+        const imgB = new Image();
+        imgB.onload = () => {
+          drawCoverImg(ctx, imgB, 60, 276, 392, 158, 0.78);
+          ctx.strokeStyle = '#DFB569';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(58, 274, 396, 162);
+          tex.needsUpdate = true;
+        };
+        imgB.src = thumbs.ulisBanner;
+      }
+
       ctx.fillStyle = '#F2C9D9';
-      ctx.font = 'bold 26px "Noto Serif", "Noto Serif SC", serif';
-      let nextY = drawWrappedLines(ctx, data.title || '', 256, 358, 420, 35, 3);
+      ctx.font = 'bold 24px "Noto Serif", "Noto Serif SC", serif';
+      let nextY = drawWrappedLines(ctx, data.title || '', 256, 472, 420, 32, 2);
 
       ctx.strokeStyle = 'rgba(223, 181, 105, 0.65)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(76, nextY + 6);
-      ctx.lineTo(436, nextY + 6);
+      ctx.moveTo(76, nextY + 4);
+      ctx.lineTo(436, nextY + 4);
       ctx.stroke();
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#F6ECF0';
-      ctx.font = '400 19px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
-      nextY += 34;
+      ctx.font = '400 18px "Be Vietnam Pro", "Noto Serif SC", sans-serif';
+      nextY += 28;
       (data.bullets || []).slice(0, 3).forEach((item) => {
-        nextY = drawWrappedLines(ctx, '✦ ' + item, 54, nextY, 404, 28, 2);
-        nextY += 10;
+        nextY = drawWrappedLines(ctx, '✦ ' + item, 54, nextY, 404, 24, 2);
+        nextY += 6;
       });
     } else if (data.isPersonalProfile) {
       // Special Portrait Gallery Rendering for Bia 2 (Nghiêm Thị Hồng Nhung)

@@ -44,29 +44,31 @@
           'Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội (ULIS – VNU) cùng Khoa Ngôn ngữ và Văn hóa Trung Quốc là mái nhà học thuật nơi em theo học chuyên ngành Ngôn ngữ Trung Quốc.',
           'Địa chỉ: Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội · Tầng 3, Nhà A5.',
         ],
-        bia1GalleryTitle: '📸 Khuôn Viên Trường ĐH Ngoại Ngữ (ULIS) & Kỷ Niệm Lớp Học',
+        bia1HeroBanner: {
+          src: 'assets/images/ulis-banner-real.jpg',
+          caption: 'Khuôn viên Trường Đại học Ngoại ngữ – Đại học Quốc gia Hà Nội (I ❤ ULIS)',
+        },
         bia1GalleryGroups: [
           {
             title: '🏛 Khuôn Viên & Giảng Đường ULIS – ĐHQGHN',
             photos: [
-              { src: 'assets/images/ulis-banner-real.jpg', caption: 'Biểu tượng “I ❤ ULIS” trước giảng đường gạch đỏ' },
               { src: 'assets/images/ulis-campus-12.jpg', caption: 'Trung tâm CNTT – Truyền thông & Học liệu · “ULIS Tự hào về bạn”' },
               { src: 'assets/images/ulis-campus-10.jpg', caption: 'Giảng đường B2 — HOMIES B2: ULIS Co-working Space' },
-              { src: 'assets/images/ulis-campus-7.jpg', caption: 'Hành lang mái vòm bê tông lượn sóng dưới nắng chiều ULIS' },
-              { src: 'assets/images/ulis-campus-9.jpg', caption: 'Khuôn viên hồ nước, hoa sứ hồng & bầu trời xanh ULIS' },
-              { src: 'assets/images/ulis-campus-6.jpg', caption: 'Hồ nước xanh mát & công trình giảng đường ULIS' },
+              { src: 'assets/images/ulis-campus-7.jpg', caption: 'Hành lang mái vòm bê tông đặc trưng dưới nắng chiều ULIS' },
+              { src: 'assets/images/ulis-campus-9.jpg', caption: 'Hồ nước, hoa sứ hồng & bầu trời xanh khuôn viên trường' },
+              { src: 'assets/images/ulis-campus-6.jpg', caption: 'Góc hồ nước xanh mát & công trình giảng đường ULIS' },
               { src: 'assets/images/ulis-campus-1.jpg', caption: 'Dãy giảng đường gạch đỏ & tán phượng xanh dưới nắng' },
-              { src: 'assets/images/ulis-campus-2.jpg', caption: 'Góc cầu thang tràn ngập nắng và dây leo xanh ở giảng đường' },
-              { src: 'assets/images/ulis-campus-8.jpg', caption: 'Con đường hàng đèn vàng ấm áp dọc khuôn viên ULIS lúc hoàng hôn' },
-              { src: 'assets/images/ulis-campus-11.jpg', caption: 'Hành lang mái vòm ULIS lung linh ánh đèn buổi tối' },
+              { src: 'assets/images/ulis-campus-2.jpg', caption: 'Góc cầu thang tràn ngập nắng và dây leo xanh' },
+              { src: 'assets/images/ulis-campus-8.jpg', caption: 'Con đường đèn vàng ấm áp dọc khuôn viên ULIS lúc hoàng hôn' },
+              { src: 'assets/images/ulis-campus-11.jpg', caption: 'Hành lang mái vòm lung linh ánh đèn buổi tối tại ULIS' },
             ],
           },
           {
             title: '🎓 Kỷ Niệm Lớp Học Khoa Ngôn Ngữ & Văn Hóa Trung Quốc',
             photos: [
-              { src: 'assets/images/ulis-campus-4.jpg', caption: 'Giờ trải nghiệm thư pháp viết chữ Phúc (福) & chữ Học (学) trên lớp' },
-              { src: 'assets/images/ulis-campus-3.jpg', caption: 'Khoảnh khắc ấm áp của tập thể lớp Khoa Trung cùng giảng viên' },
-              { src: 'assets/images/ulis-campus-5.jpg', caption: 'Kỷ niệm rạng rỡ của lớp Ngôn ngữ Trung Quốc tại giảng đường ULIS' },
+              { src: 'assets/images/ulis-campus-4.jpg', caption: 'Giờ trải nghiệm thư pháp viết chữ Phúc (福) & chữ Học (学)' },
+              { src: 'assets/images/ulis-campus-3.jpg', caption: 'Khoảnh khắc ấm áp của tập thể lớp cùng giảng viên' },
+              { src: 'assets/images/ulis-campus-5.jpg', caption: 'Kỷ niệm rạng rỡ của lớp Ngôn ngữ Trung Quốc tại giảng đường' },
             ],
           },
         ],
@@ -156,12 +158,14 @@
           'University of Languages & International Studies – VNU Hanoi (ULIS) and the Faculty of Chinese Language & Culture are my academic home.',
           'Campus: No. 2 Pham Van Dong, Cau Giay, Hanoi · Floor 3, Building A5.',
         ],
-        bia1GalleryTitle: '📸 ULIS Campus & Chinese Faculty Class Memories',
+        bia1HeroBanner: {
+          src: 'assets/images/ulis-banner-real.jpg',
+          caption: 'Campus of ULIS – Vietnam National University, Hanoi (I ❤ ULIS)',
+        },
         bia1GalleryGroups: [
           {
             title: '🏛 ULIS – VNU Campus & Lecture Halls',
             photos: [
-              { src: 'assets/images/ulis-banner-real.jpg', caption: 'Iconic “I ❤ ULIS” landmark in front of the red-brick hall' },
               { src: 'assets/images/ulis-campus-12.jpg', caption: 'Center for IT, Communication & Learning Resources — “ULIS Proud of You”' },
               { src: 'assets/images/ulis-campus-10.jpg', caption: 'Lecture Hall B2 — HOMIES B2: ULIS Co-working Space' },
               { src: 'assets/images/ulis-campus-7.jpg', caption: 'Signature wavy-roof colonnade in golden afternoon sunlight' },
@@ -267,12 +271,14 @@
           '河内国家大学下属外国语大学（ULIS – VNU）与中国语言文化系是我攻读汉语专业的学术殿堂。',
           '地址：越南河内市纸桥郡范文同路2号 · A5教学楼三层。',
         ],
-        bia1GalleryTitle: '📸 ULIS 校园风光与中文系课堂留影',
+        bia1HeroBanner: {
+          src: 'assets/images/ulis-banner-real.jpg',
+          caption: '河内国家大学下属外国语大学校园标志景观（I ❤ ULIS）',
+        },
         bia1GalleryGroups: [
           {
             title: '🏛 河内外国语大学（ULIS）校园与教学楼',
             photos: [
-              { src: 'assets/images/ulis-banner-real.jpg', caption: '红砖教学楼前的标志性“I ❤ ULIS”景观' },
               { src: 'assets/images/ulis-campus-12.jpg', caption: '信息技术与学习资源中心 · “ULIS为你骄傲”' },
               { src: 'assets/images/ulis-campus-10.jpg', caption: 'B2教学楼 — HOMIES B2: ULIS 共享学习空间' },
               { src: 'assets/images/ulis-campus-7.jpg', caption: '夕阳余晖下的ULIS标志性波浪形连廊' },
@@ -376,6 +382,7 @@
         seal: '1',
         isSchoolLogo: true,
         isLandscapeGallery: true,
+        heroBanner: ui.bia1HeroBanner,
         kicker: dict.splashFaculty,
         title: ui.bia1Title,
         pinLabel: ui.bia1Pin,

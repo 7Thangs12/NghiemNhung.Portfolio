@@ -1199,6 +1199,14 @@
         </div>
       `;
     }
+    if (data.heroBanner) {
+      html += `
+        <figure class="sr-photo-card zoomable-img" style="margin-bottom:12px;" data-src="${data.heroBanner.src}" data-caption="${escapeHtml(data.heroBanner.caption)}">
+          <img src="${data.heroBanner.src}" alt="${escapeHtml(data.heroBanner.caption)}" style="aspect-ratio:16/9;object-position:center 80%;" />
+          <figcaption style="text-align:center;font-weight:600;color:var(--text-accent);">${escapeHtml(data.heroBanner.caption)}</figcaption>
+        </figure>
+      `;
+    }
     if (data.heroPhoto) {
       html += `
         <div class="sr-hero-portrait">

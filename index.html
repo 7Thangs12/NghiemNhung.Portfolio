@@ -6,9 +6,18 @@
   <title>Văn Hiến Hán Lâm Các — Portfolio Cá Nhân Nghiêm Thị Hồng Nhung | Khoa Trung · ULIS – VNU</title>
   <meta name="description" content="Portfolio Kỹ thuật số 3D của sinh viên Nghiêm Thị Hồng Nhung (MSSV: 26041541) — Ngành Ngôn ngữ Trung Quốc, Khoa Ngôn ngữ và Văn hóa Trung Quốc, Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS - VNU). Tổng hợp 6 bài tập môn Nhập môn Công nghệ số & Ứng dụng AI (VNU1001)." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nguyenquyetvinh.github.io/NghiemNhung.Portfolio/" />
   <meta property="og:title" content="Portfolio Cá Nhân — Nghiêm Thị Hồng Nhung | Khoa Trung · ULIS – VNU" />
   <meta property="og:description" content="Không gian Portfolio 3D tương tác môn Nhập môn Công nghệ số & Ứng dụng AI (VNU1001) với 8 Bia trưng bày, trình xem PDF trực tiếp, 3 ngôn ngữ Việt – Anh – Trung." />
-  <meta property="og:image" content="assets/images/ulis-banner-real.jpg" />
+  <meta property="og:image" content="https://nguyenquyetvinh.github.io/NghiemNhung.Portfolio/assets/images/og-share.jpg" />
+  <meta property="og:image:secure_url" content="https://nguyenquyetvinh.github.io/NghiemNhung.Portfolio/assets/images/og-share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="960" />
+  <meta property="og:image:height" content="1280" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Portfolio Cá Nhân — Nghiêm Thị Hồng Nhung | Khoa Trung · ULIS – VNU" />
+  <meta name="twitter:description" content="Không gian Portfolio 3D tương tác môn VNU1001 — Khoa Ngôn ngữ & Văn hóa Trung Quốc, ULIS – ĐHQGHN." />
+  <meta name="twitter:image" content="https://nguyenquyetvinh.github.io/NghiemNhung.Portfolio/assets/images/og-share.jpg" />
   <link rel="icon" type="image/png" href="assets/images/logo-ulis.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -142,11 +151,11 @@
         <span class="hide-sm" data-i18n="exportPdf">Xuất PDF</span>
       </button>
 
-      <button type="button" id="audio-toggle-btn" class="icon-pill icon-only" title="Nhạc nền: Ánh Trăng Nói Hộ Lòng Tôi (月亮代表我的心 · Ballad)" aria-pressed="false">
+      <button type="button" id="audio-toggle-btn" class="icon-pill icon-only" title="Nhạc nền: Love Options — BESTie (연애의 조건)" aria-pressed="false">
         <span id="audio-icon">🔇</span>
       </button>
 
-      <button type="button" id="music-menu-btn" class="icon-pill icon-only" title="Tùy chọn nhạc nền / Nạp file MP3 bản hát tiếng Trung" aria-expanded="false">
+      <button type="button" id="music-menu-btn" class="icon-pill icon-only" title="Tùy chọn nhạc nền Love Options / Nạp file MP3" aria-expanded="false">
         <span>🎼</span>
       </button>
 
@@ -359,11 +368,11 @@
   <!-- =========================================================
        BALLAD MUSIC MINI-POPOVER (《月亮代表我的心》 + LOCAL MP3 PICKER)
        ========================================================= -->
-  <div id="music-popover" class="music-popover hidden" role="dialog" aria-label="Nhạc nền Ballad">
+  <div id="music-popover" class="music-popover hidden" role="dialog" aria-label="Nhạc nền Love Options">
     <div class="mp-head">
       <div>
-        <div class="mp-kicker" data-i18n="musicKicker">NHẠC NỀN BALLAD TIẾNG TRUNG</div>
-        <strong id="mp-track-title" data-i18n="musicTitle">Ánh Trăng Nói Hộ Lòng Tôi (月亮代表我的心)</strong>
+        <div class="mp-kicker" data-i18n="musicKicker">NHẠC NỀN PORTFOLIO</div>
+        <strong id="mp-track-title" data-i18n="musicTitle">Love Options — BESTie (연애의 조건)</strong>
       </div>
       <button type="button" id="mp-close-btn" class="card-close-mini" aria-label="Đóng">✕</button>
     </div>
@@ -377,9 +386,9 @@
     <div class="mp-upload-row">
       <input type="file" id="mp-file-input" accept="audio/*" class="hidden" />
       <button type="button" id="mp-upload-btn" class="btn-outline-sm" style="width:100%;justify-content:center;">
-        <span>📂</span> <span data-i18n="musicUploadBtn">Chọn file MP3 bản hát tiếng Trung (tùy chọn)</span>
+        <span>📂</span> <span data-i18n="musicUploadBtn">Chọn file MP3 Love Options (tùy chọn)</span>
       </button>
-      <small id="mp-hint" data-i18n="musicHint">Mặc định phát bản hòa tấu Piano + Cổ Tranh Ballad. Bạn cũng có thể chọn file MP3 có lời hát hoặc đặt vào assets/audio/anh-trang-noi-ho-long-toi.mp3.</small>
+      <small id="mp-hint" data-i18n="musicHint">Mặc định phát bản hòa tấu Synth-Piano Love Options (BESTie). Bạn cũng có thể nạp file MP3 bản gốc từ máy.</small>
     </div>
   </div>
 
