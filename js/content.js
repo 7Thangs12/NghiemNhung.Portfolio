@@ -1,0 +1,1068 @@
+/* ==========================================================================
+   6 COMPLETED COURSEWORK SCROLL REPORTS — TRILINGUAL (VI / EN / ZH)
+   100% Authentic Content from Nghiêm Thị Hồng Nhung's 6 PDFs (d:\Tài liệu)
+   Student: Nghiêm Thị Hồng Nhung (MSSV: 26041541) · Lớp QH2026.C4 / QHF1
+   Course: Nhập môn Công nghệ số & Ứng dụng Trí tuệ nhân tạo (VNU1001)
+   ========================================================================== */
+
+(function () {
+  const ASSIGNMENTS = [
+    /* ======================================================================
+       BÀI 1 — MỤC 1.4: THAO TÁC CƠ BẢN VỚI TỆP TIN VÀ THƯ MỤC (BT BÀI 1.pdf)
+       ====================================================================== */
+    {
+      id: 1,
+      seal: '壹',
+      code: 'Bài 1 · Mục 1.4',
+      pdfUrl: 'assets/docs/BT_Bai_1_QuanLyTepTin.pdf',
+      metaDate: '18/10/2026',
+      metaClass: 'QHF1-QHF2',
+      vi: {
+        kicker: 'BÀI 1 · MỤC 1.4 · MÁY TÍNH VÀ CÁC THIẾT BỊ NGOẠI VI',
+        title: 'Tạo, Đổi Tên, Sao Chép, Di Chuyển & Xóa Tệp Tin, Thư Mục',
+        shortDesc: 'Thực hành 12 bước quản lý tệp tin trên Windows File Explorer (Thuchanh_nghiemthihongnhung/TaiLieu), phân biệt Copy/Cut và Delete/Shift+Delete kèm ảnh chụp thực tế.',
+        subtitle: 'Báo cáo Bài thực hành 1 (Mục 1.4) · Lớp QHF1-QHF2 · Ngày thực hiện: 18/10/2026',
+        objective: 'Làm quen với File Explorer và thực hành thành thạo toàn bộ các thao tác quản lý tệp tin, thư mục cốt lõi trên hệ điều hành Windows: mở ổ đĩa, tạo thư mục và tệp văn bản, đổi tên, tạo thư mục con, sao chép (Copy & Paste), di chuyển (Cut & Paste), xóa vào Thùng rác (Delete), xóa vĩnh viễn (Shift + Delete) và khôi phục (Restore).',
+        parts: [
+          { title: 'Phần 1. Mở File Explorer & Truy cập ổ đĩa (Bước 01–02)', detail: 'Nhấn tổ hợp phím Windows + E (hoặc biểu tượng thư mục màu vàng trên thanh tác vụ) → Chọn This PC ở cột trái → Mở ổ đĩa dữ liệu Local Disk (D:).' },
+          { title: 'Phần 2. Tạo & Đổi tên (Bước 03–07)', detail: 'Tạo thư mục gốc Thuchanh_nghiemthihongnhung trên ổ D: → Tạo tệp GhiChu.txt → Đổi tên (Rename) thành GhiChuQuanTrong.txt → Tạo thư mục con TaiLieu.' },
+          { title: 'Phần 3. Sao chép & Di chuyển (Bước 08–09)', detail: 'Sao chép (Ctrl + C / Ctrl + V) GhiChuQuanTrong.txt vào TaiLieu (giữ nguyên bản gốc) → Tạo DiChuyen.txt và di chuyển (Ctrl + X / Ctrl + V) vào TaiLieu (xóa khỏi vị trí cũ).' },
+          { title: 'Phần 4. Xóa & Khôi phục (Bước 10–12)', detail: 'Delete GhiChuQuanTrong.txt trong TaiLieu (chuyển vào Recycle Bin) → Shift + Delete xóa vĩnh viễn DiChuyen.txt (bỏ qua Recycle Bin) → Mở Recycle Bin chọn Restore khôi phục GhiChuQuanTrong.txt về đúng vị trí ban đầu.' },
+        ],
+        namingParts: [
+          { code: 'D:\\', label: 'Ổ đĩa dữ liệu riêng' },
+          { code: 'Thuchanh_nghiemthihongnhung', label: 'Tên không dấu, gạch dưới' },
+          { code: 'TaiLieu', label: 'Thư mục con phân loại' },
+          { code: 'GhiChuQuanTrong.txt', label: 'PascalCase rõ ý nghĩa' },
+        ],
+        treeTitle: 'This PC > Local Disk (D:) > Thuchanh_nghiemthihongnhung\\  (Cấu trúc thực hành)',
+        treeText: `D:\\Thuchanh_nghiemthihongnhung\\
+├── GhiChuQuanTrong.txt            (Đổi tên từ GhiChu.txt · Bản gốc giữ lại sau Copy)
+├── [DiChuyen.txt]                 (Đã chuyển sang TaiLieu bằng Cut & Paste → Xóa vĩnh viễn bằng Shift+Delete)
+└── TaiLieu\\                       (Thư mục con phân loại tài liệu)
+    └── GhiChuQuanTrong.txt        (Bản sao từ Copy → Thử Delete vào Recycle Bin → Khôi phục Restore thành công)`,
+        evidences: [
+          { src: 'assets/evidence/b1_img2_1843x434.jpg', caption: 'Hình 6 (Bước 05): Tạo tệp văn bản GhiChu.txt bên trong D:\\Thuchanh_nghiemthihongnhung' },
+          { src: 'assets/evidence/b1_img5_1555x819.jpg', caption: 'Hình 7 (Bước 06): Mở menu chuột phải chọn lệnh Rename để đổi tên thành GhiChuQuanTrong.txt' },
+          { src: 'assets/evidence/b1_img10_1287x832.jpg', caption: 'Hình 15 (Bước 08–09): Dán tệp (Paste · Ctrl+V) vào thư mục con TaiLieu' },
+          { src: 'assets/evidence/b1_img13_1420x373.jpg', caption: 'Hình 21 (Bước 10): Chọn lệnh Delete chuyển tệp GhiChuQuanTrong.txt vào Thùng rác (Recycle Bin)' },
+          { src: 'assets/evidence/b1_img12_1461x753.jpg', caption: 'Hình 23 (Bước 11): Hộp thoại xác nhận xóa vĩnh viễn bằng tổ hợp phím Shift + Delete' },
+        ],
+        comparisonHeaders: ['Cặp thao tác', 'Phím tắt', 'Cơ chế & Tác động dữ liệu', 'Tình huống áp dụng thực tế'],
+        comparisonRows: [
+          ['Copy & Paste (Sao chép)', 'Ctrl + C → Ctrl + V', 'Tạo thêm bản sao ở thư mục đích, vẫn giữ nguyên tệp gốc tại vị trí cũ.', 'Sao lưu tài liệu sang thư mục TaiLieu hoặc chia sẻ bản phụ.'],
+          ['Cut & Paste (Di chuyển)', 'Ctrl + X → Ctrl + V', 'Chuyển hẳn tệp sang vị trí mới; tệp gốc biến mất khỏi vị trí cũ.', 'Sắp xếp lại cấu trúc thư mục, tránh trùng lặp bản nháp.'],
+          ['Delete (Xóa tạm)', 'Delete', 'Đưa tệp vào Thùng rác (Recycle Bin); có thể chọn Restore khôi phục nguyên vẹn.', 'Xóa tệp thường ngày cần độ an toàn khi nhỡ tay.'],
+          ['Shift + Delete (Xóa vĩnh viễn)', 'Shift + Delete', 'Hiển thị hộp thoại cảnh báo và xóa hẳn khỏi ổ đĩa, không qua Recycle Bin.', 'Giải phóng dung lượng ngay hoặc xóa tệp tạm không còn giá trị.'],
+        ],
+        conclusion: 'Bài thực hành giúp nắm vững cách quản lý tệp tin và thư mục bằng Windows File Explorer theo quy tắc đặt tên không dấu rõ ràng (Thuchanh_nghiemthihongnhung, GhiChuQuanTrong.txt, TaiLieu). Điểm cốt lõi cần ghi nhớ là phân biệt rõ Copy (giữ bản gốc) với Cut (chuyển vị trí), và Delete (có thể khôi phục từ Recycle Bin) với Shift + Delete (xóa vĩnh viễn).',
+        rubricNote: 'Minh chứng đầy đủ 12 bước thực hành (26 hình trong PDF gốc) · Đính kèm trực tiếp BT_Bai_1_QuanLyTepTin.pdf.',
+      },
+      en: {
+        kicker: 'TASK 1 · UNIT 1.4 · COMPUTERS & PERIPHERALS',
+        title: 'Creating, Renaming, Copying, Moving & Deleting Files and Folders',
+        shortDesc: '12-step Windows File Explorer practice (Thuchanh_nghiemthihongnhung/TaiLieu) contrasting Copy/Cut and Delete/Shift+Delete with real screenshots.',
+        subtitle: 'Practice Report 1 (Unit 1.4) · Class QHF1-QHF2 · Date: 18/10/2026',
+        objective: 'Master Windows File Explorer and core file/folder operations: accessing non-system drives, creating folders and text files, renaming, organizing subfolders, Copy & Paste, Cut & Paste, safe Delete to Recycle Bin, permanent Shift + Delete, and Restore.',
+        parts: [
+          { title: 'Part 1. Opening File Explorer & Accessing Drive (Steps 01–02)', detail: 'Press Windows + E (or click the yellow folder icon on the taskbar) → Select This PC → Open Local Disk (D:).' },
+          { title: 'Part 2. Creating & Renaming (Steps 03–07)', detail: 'Create root folder Thuchanh_nghiemthihongnhung on D: → Create GhiChu.txt → Rename to GhiChuQuanTrong.txt → Create subfolder TaiLieu.' },
+          { title: 'Part 3. Copying & Moving (Steps 08–09)', detail: 'Copy & Paste (Ctrl+C / Ctrl+V) GhiChuQuanTrong.txt into TaiLieu (keeping original) → Create DiChuyen.txt and Cut & Paste (Ctrl+X / Ctrl+V) into TaiLieu.' },
+          { title: 'Part 4. Deleting & Restoring (Steps 10–12)', detail: 'Delete GhiChuQuanTrong.txt to Recycle Bin → Permanently delete DiChuyen.txt via Shift + Delete → Open Recycle Bin and Restore GhiChuQuanTrong.txt.' },
+        ],
+        namingParts: [
+          { code: 'D:\\', label: 'Dedicated Data Drive' },
+          { code: 'Thuchanh_nghiemthihongnhung', label: 'ASCII + Underscore' },
+          { code: 'TaiLieu', label: 'Logical Subfolder' },
+          { code: 'GhiChuQuanTrong.txt', label: 'Clear PascalCase' },
+        ],
+        treeTitle: 'This PC > Local Disk (D:) > Thuchanh_nghiemthihongnhung\\  (Practice Hierarchy)',
+        treeText: `D:\\Thuchanh_nghiemthihongnhung\\
+├── GhiChuQuanTrong.txt            (Renamed from GhiChu.txt · Original retained after Copy)
+├── [DiChuyen.txt]                 (Moved to TaiLieu via Cut & Paste → Permanently deleted via Shift+Delete)
+└── TaiLieu\\                       (Categorized subfolder)
+    └── GhiChuQuanTrong.txt        (Copied file → Deleted to Recycle Bin → Restored to original path)`,
+        evidences: [
+          { src: 'assets/evidence/b1_img2_1843x434.jpg', caption: 'Fig. 6 (Step 05): Creating GhiChu.txt inside D:\\Thuchanh_nghiemthihongnhung' },
+          { src: 'assets/evidence/b1_img5_1555x819.jpg', caption: 'Fig. 7 (Step 06): Context menu Rename command to GhiChuQuanTrong.txt' },
+          { src: 'assets/evidence/b1_img10_1287x832.jpg', caption: 'Fig. 15 (Steps 08–09): Pasting files (Ctrl+V) inside subfolder TaiLieu' },
+          { src: 'assets/evidence/b1_img13_1420x373.jpg', caption: 'Fig. 21 (Step 10): Deleting GhiChuQuanTrong.txt into the Recycle Bin' },
+          { src: 'assets/evidence/b1_img12_1461x753.jpg', caption: 'Fig. 23 (Step 11): Permanent deletion confirmation dialog via Shift + Delete' },
+        ],
+        comparisonHeaders: ['Operation Pair', 'Shortcut', 'Data Behavior', 'Practical Use Case'],
+        comparisonRows: [
+          ['Copy & Paste', 'Ctrl + C → Ctrl + V', 'Creates a duplicate in target folder while preserving the original file.', 'Backing up study documents or sharing secondary copies.'],
+          ['Cut & Paste', 'Ctrl + X → Ctrl + V', 'Relocates the file cleanly; removed from the source folder.', 'Reorganizing directories without leaving stray duplicates.'],
+          ['Delete (Soft Delete)', 'Delete', 'Moves item to Recycle Bin where it can be restored intact.', 'Everyday cleanup with a safety net against mistakes.'],
+          ['Shift + Delete (Permanent)', 'Shift + Delete', 'Prompts confirmation and permanently bypasses Recycle Bin.', 'Reclaiming storage immediately for obsolete temp files.'],
+        ],
+        conclusion: 'This practice solidified Windows File Explorer mastery and clean ASCII naming conventions. Crucially, learners must distinguish Copy (keeps original) from Cut (relocates), and Delete (recoverable via Recycle Bin) from Shift + Delete (permanent removal).',
+        rubricNote: 'Complete 12-step practice evidence (26 screenshots in original PDF) · Linked to BT_Bai_1_QuanLyTepTin.pdf.',
+      },
+      zh: {
+        kicker: '作业一 · 第1.4节 · 计算机与外部设备',
+        title: '文件与文件夹的创建、重命名、复制、移动与删除实操',
+        shortDesc: '通过12个步骤在Windows文件资源管理器中演练完整文件管理流程，区分复制/剪切与普通删除/永久删除，附真实操作截图。',
+        subtitle: '实践报告一（第1.4节）· 班级：QHF1-QHF2 · 日期：2026年10月18日',
+        objective: '熟悉Windows文件资源管理器（File Explorer），熟练掌握数据盘访问、创建目录与文本文档、重命名、建立子目录、复制粘贴、剪切移动、常规删除至回收站、永久删除（Shift+Delete）及文件还原（Restore）等基础操作。',
+        parts: [
+          { title: '第一部分：打开文件资源管理器并进入数据盘（步骤01–02）', detail: '按 Windows + E（或点击任务栏黄色文件夹图标）→ 选择 This PC → 进入本地磁盘 D:。' },
+          { title: '第二部分：创建与重命名（步骤03–07）', detail: '在 D: 盘新建目录 Thuchanh_nghiemthihongnhung → 新建 GhiChu.txt → 重命名为 GhiChuQuanTrong.txt → 新建子目录 TaiLieu。' },
+          { title: '第三部分：复制与移动（步骤08–09）', detail: '使用 Ctrl+C / Ctrl+V 将 GhiChuQuanTrong.txt 复制到 TaiLieu（保留原件）→ 新建 DiChuyen.txt 并使用 Ctrl+X / Ctrl+V 移动至 TaiLieu。' },
+          { title: '第四部分：删除与还原（步骤10–12）', detail: '使用 Delete 删除 GhiChuQuanTrong.txt 至回收站 → 使用 Shift+Delete 永久删除 DiChuyen.txt → 打开回收站点击 Restore 还原文件。' },
+        ],
+        namingParts: [
+          { code: 'D:\\', label: '独立数据盘' },
+          { code: 'Thuchanh_nghiemthihongnhung', label: '无重音下划线命名' },
+          { code: 'TaiLieu', label: '分类子文件夹' },
+          { code: 'GhiChuQuanTrong.txt', label: '语义清晰的驼峰命名' },
+        ],
+        treeTitle: 'This PC > Local Disk (D:) > Thuchanh_nghiemthihongnhung\\  （实操目录结构）',
+        treeText: `D:\\Thuchanh_nghiemthihongnhung\\
+├── GhiChuQuanTrong.txt            （由 GhiChu.txt 重命名 · 复制后保留原文件）
+├── [DiChuyen.txt]                 （剪切移动至 TaiLieu → Shift+Delete 永久删除）
+└── TaiLieu\\                       （文档分类子目录）
+    └── GhiChuQuanTrong.txt        （复制副本 → Delete移至回收站 → Restore成功还原）`,
+        evidences: [
+          { src: 'assets/evidence/b1_img2_1843x434.jpg', caption: '图6（步骤05）：在 D:\\Thuchanh_nghiemthihongnhung 中创建 GhiChu.txt' },
+          { src: 'assets/evidence/b1_img5_1555x819.jpg', caption: '图7（步骤06）：右键菜单选择 Rename 重命名为 GhiChuQuanTrong.txt' },
+          { src: 'assets/evidence/b1_img10_1287x832.jpg', caption: '图15（步骤08–09）：在子目录 TaiLieu 中执行粘贴（Ctrl+V）' },
+          { src: 'assets/evidence/b1_img13_1420x373.jpg', caption: '图21（步骤10）：选择 Delete 将文件移入回收站（Recycle Bin）' },
+          { src: 'assets/evidence/b1_img12_1461x753.jpg', caption: '图23（步骤11）：Shift + Delete 永久删除确认对话框' },
+        ],
+        comparisonHeaders: ['操作对比', '快捷键', '数据变化机制', '适用场景'],
+        comparisonRows: [
+          ['复制与粘贴（Copy）', 'Ctrl + C → Ctrl + V', '在目标目录生成副本，原目录文件完整保留。', '归档备份重要学习资料或分享副本。'],
+          ['剪切与粘贴（Cut）', 'Ctrl + X → Ctrl + V', '将文件完整迁移至新位置，原位置不再保留。', '重构文件夹层级，避免冗余重复文件。'],
+          ['常规删除（Delete）', 'Delete', '移入回收站，可随时通过 Restore 恢复原位。', '日常文件清理，防止误删风险。'],
+          ['永久删除（Shift+Delete）', 'Shift + Delete', '弹出警示后直接从磁盘清除，不经过回收站。', '立即释放磁盘空间或清除无用临时文件。'],
+        ],
+        conclusion: '本次实操帮助熟练掌握Windows文件资源管理器的规范管理方法，明确区分Copy（保留原件）与Cut（转移位置），以及Delete（可从回收站恢复）与Shift+Delete（永久删除）的核心差异。',
+        rubricNote: '完整呈现12步操作实证（原PDF含26张截图） · 直链 BT_Bai_1_QuanLyTepTin.pdf。',
+      },
+    },
+
+    /* ======================================================================
+       BÀI 2 — MỤC 2.4: TÌM KIẾM VÀ ĐÁNH GIÁ THÔNG TIN HỌC THUẬT (bt bài 2.pdf)
+       ====================================================================== */
+    {
+      id: 2,
+      seal: '貳',
+      code: 'Bài 2 · Mục 2.4',
+      pdfUrl: 'assets/docs/BT_Bai_2_TimKiemHocThuat.pdf',
+      metaDate: '25/10/2026',
+      metaClass: 'VNU1001_QHF1_ULIS',
+      vi: {
+        kicker: 'BÀI 2 · MỤC 2.4 · KHAI THÁC DỮ LIỆU VÀ THÔNG TIN',
+        title: 'Tìm Kiếm & Đánh Giá Thông Tin Học Thuật: Chuyển Đổi Số Ngân Hàng (2019–2026)',
+        shortDesc: 'Thu thập & lọc 12 tài liệu (5 bài báo khoa học + 7 báo cáo quốc tế PwC, Deloitte, IMF, World Bank, Statista, BIS, OECD), đánh giá độ tin cậy và trích dẫn Harvard Style.',
+        subtitle: 'Báo cáo Bài 2 (Mục 2.4) · Lớp VNU1001_QHF1_ULIS · Ngày nộp: 25/10/2026',
+        objective: 'Phân tích tác động của chuyển đổi số đến hiệu quả hoạt động của các ngân hàng thương mại Việt Nam giai đoạn 2019–2026, trả lời 2 câu hỏi nghiên cứu: (1) Chuyển đổi số ảnh hưởng thế nào đến hiệu quả hoạt động? (2) Yếu tố nào thúc đẩy hoặc cản trở quá trình này?',
+        strategy: 'Quá trình tìm kiếm được thực hiện có hệ thống trên Google Scholar, Microsoft Academic, cơ sở dữ liệu học thuật của trường và các tổ chức quốc tế uy tín (PwC, Deloitte, IMF, World Bank, Statista, BIS, OECD). Kết hợp toán tử cụm từ chính xác ("..."), Boolean AND/OR, giới hạn miền (site:) và lọc giai đoạn 2019–2026 để chọn lọc 12 tài liệu chất lượng cao (5 bài báo khoa học có phản biện/DOI và 7 báo cáo thực tiễn).',
+        operators: [
+          {
+            name: '1. Cụm từ chính xác ("...") — Bối cảnh Việt Nam',
+            query: '"digital transformation banking Vietnam" (2019–2026)',
+            purpose: 'Khoanh vùng các nghiên cứu thực nghiệm trực tiếp về chuyển đổi số ngành ngân hàng tại Việt Nam.',
+            hits: 'Thu được bài báo Ha & Nguyen (2022), Le et al. (2023), Nguyen & Tran (2021)',
+          },
+          {
+            name: '2. Cụm từ chính xác + Chủ đề hiệu quả hoạt động',
+            query: '"fintech impact bank performance" AND (ASEAN OR "emerging economies")',
+            purpose: 'Truy xuất các bài báo định lượng có phản biện (DOI) phân tích mối liên hệ Fintech và hiệu quả ngân hàng.',
+            hits: 'Thu được Do (2021) – Emerging Markets Review & Phan (2020) – ASEAN',
+          },
+          {
+            name: '3. Khai thác nguồn mở quốc tế & báo cáo ngành',
+            query: '"digital finance Southeast Asia" site:worldbank.org OR site:imf.org OR site:oecd.org',
+            purpose: 'Thu thập báo cáo chính thức từ tổ chức đa phương và tư vấn toàn cầu (World Bank, IMF, OECD, BIS).',
+            hits: 'Thu được 7 báo cáo chuyên ngành & số liệu cập nhật (Deloitte, PwC, Statista...)',
+          },
+          {
+            name: '4. Lọc theo năm & đối chiếu chéo (2019–2026)',
+            query: 'Google Scholar · Microsoft Academic · Kiểm chứng DOI & phản biện học thuật',
+            purpose: 'Loại bỏ bài viết thiếu kiểm chứng, đảm bảo tính thời sự, tính khách quan và nguồn trích dẫn Harvard chuẩn.',
+            hits: 'Chốt 12 tài liệu cốt lõi (5 bài báo khoa học + 7 báo cáo thực tiễn)',
+          },
+        ],
+        sourcesHeaders: ['STT', 'Tác giả / Nguồn', 'Năm', 'Tên tài liệu', 'Loại nguồn'],
+        sourcesRows: [
+          ['1', 'Ha, N. T. & Nguyen, T. M.', '2022', 'Digital transformation in Vietnam’s banking sector… Journal of Asian Finance, Economics and Business.', 'Bài báo khoa học'],
+          ['2', 'Le, P. T. et al.', '2023', 'Factors affecting digital banking adoption in Vietnam, Cogent Business & Management.', 'Bài báo khoa học'],
+          ['3', 'Do, T. A.', '2021', 'Fintech and the future of banking in emerging economies, Emerging Markets Review.', 'Bài báo khoa học'],
+          ['4', 'Phan, M. H.', '2020', 'Impact of fintech on bank performance: Evidence from ASEAN.', 'Bài báo khoa học'],
+          ['5', 'Nguyen & Tran', '2021', 'Determinants of digital banking usage in Vietnam.', 'Bài báo khoa học'],
+          ['6', 'Deloitte', '2023', 'Vietnam Banking Industry Report 2023.', 'Báo cáo chuyên ngành'],
+          ['7', 'PwC', '2022', 'Digital Banking in Southeast Asia 2022.', 'Báo cáo chuyên ngành'],
+          ['8', 'World Bank', '2023', 'Digital Economy Report: Vietnam Case Study.', 'Nguồn mở quốc tế'],
+          ['9', 'IMF', '2022', 'Fintech and Financial Inclusion in Emerging Markets.', 'Working Paper'],
+          ['10', 'Statista', '2024', 'Vietnam: Share of digital banking users 2019–2024.', 'CSDL thống kê'],
+          ['11', 'BIS', '2021', 'Digital innovation in banking supervision.', 'Báo cáo NHTW'],
+          ['12', 'OECD', '2023', 'Digital finance in emerging markets.', 'Báo cáo quốc tế'],
+        ],
+        evalHeaders: ['Nguồn tài liệu tiêu biểu', 'Loại tài liệu', 'Độ tin cậy', 'Ưu điểm', 'Hạn chế'],
+        evalRows: [
+          ['Do, T. A. (2021), Emerging Markets Review', 'Bài báo khoa học', 'Rất cao', 'Có phản biện học thuật, nghiên cứu định lượng, phân tích sâu vai trò Fintech ở thị trường mới nổi.', 'Dữ liệu tập trung vào khu vực rộng hơn là chỉ riêng Việt Nam.'],
+          ['Le, P. T. et al. (2023), Cogent Business & Management', 'Bài báo khoa học', 'Rất cao', 'Có DOI, nghiên cứu định lượng tập trung yếu tố chấp nhận ngân hàng số & hành vi khách hàng tại VN.', 'Thiên về mặt “chấp nhận” (adoption) hơn là trực tiếp đo “hiệu quả hoạt động” (performance).'],
+          ['Nguyen, T. H. (2022), Journal of Asian Finance, Economics and Business', 'Bài báo khoa học', 'Cao', 'Phân tích trực tiếp về chuyển đổi số tại Việt Nam, nêu bật thách thức và cơ hội.', 'Thiên về định tính/khảo sát, mức độ định lượng chưa sâu bằng các nghiên cứu kinh tế lượng.'],
+          ['Deloitte (2023), Vietnam Banking Industry Report 2023', 'Báo cáo chuyên ngành', 'Cao', 'Tổ chức tư vấn uy tín toàn cầu, dữ liệu cập nhật đến 2023, góc nhìn thực tiễn & xu hướng.', 'Không có phản biện học thuật, thiên về góc độ kinh doanh/thị trường.'],
+          ['World Bank (2023), Digital Economy Report: Vietnam Case Study', 'Nguồn mở quốc tế', 'Cao', 'Báo cáo từ tổ chức đa phương, số liệu chính thức đáng tin cậy về kinh tế số Việt Nam.', 'Không tập trung độc quyền vào ngành ngân hàng, cần lọc dữ liệu liên quan.'],
+          ['PwC (2022), Digital Banking in Southeast Asia 2022', 'Báo cáo chuyên ngành', 'Trung bình – Cao', 'Tổ chức uy tín, cập nhật xu hướng và phân tích thị trường khu vực Đông Nam Á.', 'Phạm vi rộng (ĐNA) nên số liệu riêng về Việt Nam cần kiểm chứng bổ sung.'],
+        ],
+        references: [
+          'Deloitte (2023) Vietnam Banking Industry Report 2023. Available at: https://www.deloitte.com/vn',
+          'Do, T. A. (2021) ‘Fintech and the future of banking in emerging economies’, Emerging Markets Review, 47, pp. 1–12.',
+          'Le, P. T. et al. (2023) ‘Factors affecting digital banking adoption in Vietnam’, Cogent Business & Management, 10(1), pp. 1–17.',
+          'Nguyen, T. H. (2022) ‘Digital transformation in Vietnam’s banking sector: Challenges and opportunities’, Journal of Asian Finance, Economics and Business, 9(5), pp. 33–45.',
+          'Phan, M. H. (2020) ‘Impact of fintech on bank performance: Evidence from ASEAN’, Journal of Economic Development, 25(4), pp. 22–38.',
+          'PwC (2022) Digital Banking in Southeast Asia 2022. Available at: https://www.pwc.com',
+          'World Bank (2023) Digital Economy Report: Vietnam Case Study. Available at: https://www.worldbank.org',
+          'IMF (2022) Fintech and Financial Inclusion in Emerging Markets. IMF Working Paper No. WP/22/101.',
+          'Statista (2024) Vietnam: Share of digital banking users 2019–2024. Available at: https://www.statista.com',
+          'BIS (2021) Digital innovation in banking supervision. Available at: https://www.bis.org',
+          'OECD (2023) Digital finance in emerging markets. Available at: https://www.oecd.org',
+        ],
+        reflection: 'Chuyển đổi số mang lại tác động tích cực đến hiệu quả hoạt động của các ngân hàng thương mại Việt Nam, đặc biệt trong nâng cao năng suất, giảm chi phí vận hành và mở rộng tiếp cận khách hàng. Tuy nhiên, quá trình này phụ thuộc vào năng lực công nghệ, chiến lược chuyển đổi và khả năng quản trị rủi ro. Bộ 12 tài liệu đã được kiểm chứng độ tin cậy cung cấp nền tảng học thuật vững chắc cho các nghiên cứu chuyên sâu.',
+        rubricNote: 'Đầy đủ 12 tài liệu học thuật & tổ chức quốc tế, bảng đánh giá ưu/nhược điểm 6 nguồn tiêu biểu & danh mục Harvard Style · Đính kèm BT_Bai_2_TimKiemHocThuat.pdf.',
+      },
+      en: {
+        kicker: 'TASK 2 · UNIT 2.4 · DATA & INFORMATION LITERACY',
+        title: 'Academic Search & Source Evaluation: Digital Banking Transformation (2019–2026)',
+        shortDesc: 'Curated 12 high-quality sources (5 peer-reviewed papers + 7 reports from PwC, Deloitte, IMF, World Bank, Statista, BIS, OECD) with reliability matrix & Harvard bibliography.',
+        subtitle: 'Report 2 (Unit 2.4) · Class VNU1001_QHF1_ULIS · Submitted: 25/10/2026',
+        objective: 'Examine the impact of digital transformation on the operational performance of Vietnamese commercial banks (2019–2026), addressing two research questions: (1) How does digital transformation influence performance? (2) What factors drive or hinder this transition?',
+        strategy: 'Conducted structured retrieval across Google Scholar, Microsoft Academic, university databases, and reputable global organizations (PwC, Deloitte, IMF, World Bank, Statista, BIS, OECD) using targeted phrases (“digital transformation banking Vietnam”, “fintech impact bank performance”, “digital finance Southeast Asia”) and filtering down to 12 curated sources.',
+        operators: [
+          { name: '1. Exact Phrase — Vietnam Banking Context', query: '"digital transformation banking Vietnam" (2019–2026)', purpose: 'Pinpoint empirical research directly examining Vietnam’s banking digitization.', hits: 'Ha & Nguyen (2022), Le et al. (2023), Nguyen & Tran (2021)' },
+          { name: '2. Exact Phrase + Boolean Logic', query: '"fintech impact bank performance" AND (ASEAN OR "emerging economies")', purpose: 'Locate DOI-indexed quantitative studies connecting Fintech to bank efficiency.', hits: 'Do (2021) – Emerging Markets Review & Phan (2020) – ASEAN' },
+          { name: '3. Institutional Domain Filtering (site:)', query: '"digital finance Southeast Asia" site:worldbank.org OR site:imf.org OR site:oecd.org', purpose: 'Retrieve authoritative multilateral and consulting industry reports.', hits: '7 industry & statistical reports (Deloitte, PwC, WB, IMF, Statista, BIS, OECD)' },
+          { name: '4. Cross-Verification & Recency Screening', query: 'Google Scholar · Microsoft Academic · DOI & Peer-Review Verification', purpose: 'Filter out unvetted sources and standardize references in Harvard Style.', hits: '12 core verified documents (5 academic papers + 7 reports)' },
+        ],
+        sourcesHeaders: ['No.', 'Author / Organization', 'Year', 'Document Title', 'Source Type'],
+        sourcesRows: [
+          ['1', 'Ha, N. T. & Nguyen, T. M.', '2022', 'Digital transformation in Vietnam’s banking sector… Journal of Asian Finance, Economics and Business.', 'Journal Article'],
+          ['2', 'Le, P. T. et al.', '2023', 'Factors affecting digital banking adoption in Vietnam, Cogent Business & Management.', 'Journal Article'],
+          ['3', 'Do, T. A.', '2021', 'Fintech and the future of banking in emerging economies, Emerging Markets Review.', 'Journal Article'],
+          ['4', 'Phan, M. H.', '2020', 'Impact of fintech on bank performance: Evidence from ASEAN.', 'Journal Article'],
+          ['5', 'Nguyen & Tran', '2021', 'Determinants of digital banking usage in Vietnam.', 'Journal Article'],
+          ['6', 'Deloitte', '2023', 'Vietnam Banking Industry Report 2023.', 'Industry Report'],
+          ['7', 'PwC', '2022', 'Digital Banking in Southeast Asia 2022.', 'Industry Report'],
+          ['8', 'World Bank', '2023', 'Digital Economy Report: Vietnam Case Study.', 'Intl. Open Report'],
+          ['9', 'IMF', '2022', 'Fintech and Financial Inclusion in Emerging Markets.', 'Working Paper'],
+          ['10', 'Statista', '2024', 'Vietnam: Share of digital banking users 2019–2024.', 'Statistical DB'],
+          ['11', 'BIS', '2021', 'Digital innovation in banking supervision.', 'Central Bank Report'],
+          ['12', 'OECD', '2023', 'Digital finance in emerging markets.', 'Intl. Report'],
+        ],
+        evalHeaders: ['Key Source', 'Type', 'Reliability', 'Strengths', 'Limitations'],
+        evalRows: [
+          ['Do, T. A. (2021), Emerging Markets Review', 'Journal Article', 'Very High', 'Peer-reviewed quantitative analysis of Fintech across emerging markets.', 'Covers broader emerging regions rather than Vietnam exclusively.'],
+          ['Le, P. T. et al. (2023), Cogent Business & Management', 'Journal Article', 'Very High', 'DOI-indexed quantitative study of digital banking adoption in Vietnam.', 'Focuses on customer adoption rather than direct financial performance.'],
+          ['Nguyen, T. H. (2022), JAFEB', 'Journal Article', 'High', 'Directly evaluates Vietnamese banking digitization opportunities and hurdles.', 'Primarily qualitative/survey-based with lighter econometric depth.'],
+          ['Deloitte (2023), Vietnam Banking Industry Report', 'Industry Report', 'High', 'Global consultancy with up-to-date 2023 Vietnamese market insights.', 'Not academically peer-reviewed; business/market lens.'],
+          ['World Bank (2023), Digital Economy Report', 'Intl. Report', 'High', 'Official multilateral statistics on Vietnam’s digital economy context.', 'Broad macro scope requiring extraction of banking-specific insights.'],
+          ['PwC (2022), Digital Banking in Southeast Asia', 'Industry Report', 'Medium–High', 'Reputable regional benchmark tracking Southeast Asian trends.', 'Regional SEA scope requires cross-checking Vietnam-specific figures.'],
+        ],
+        references: [
+          'Deloitte (2023) Vietnam Banking Industry Report 2023. Available at: https://www.deloitte.com/vn',
+          'Do, T. A. (2021) ‘Fintech and the future of banking in emerging economies’, Emerging Markets Review, 47, pp. 1–12.',
+          'Le, P. T. et al. (2023) ‘Factors affecting digital banking adoption in Vietnam’, Cogent Business & Management, 10(1), pp. 1–17.',
+          'Nguyen, T. H. (2022) ‘Digital transformation in Vietnam’s banking sector: Challenges and opportunities’, Journal of Asian Finance, Economics and Business, 9(5), pp. 33–45.',
+          'Phan, M. H. (2020) ‘Impact of fintech on bank performance: Evidence from ASEAN’, Journal of Economic Development, 25(4), pp. 22–38.',
+          'PwC (2022) Digital Banking in Southeast Asia 2022. Available at: https://www.pwc.com',
+          'World Bank (2023) Digital Economy Report: Vietnam Case Study. Available at: https://www.worldbank.org',
+          'IMF (2022) Fintech and Financial Inclusion in Emerging Markets. IMF Working Paper No. WP/22/101.',
+          'Statista (2024) Vietnam: Share of digital banking users 2019–2024. Available at: https://www.statista.com',
+          'BIS (2021) Digital innovation in banking supervision. Available at: https://www.bis.org',
+          'OECD (2023) Digital finance in emerging markets. Available at: https://www.oecd.org',
+        ],
+        reflection: 'Digital transformation positively enhances Vietnamese commercial bank performance by boosting productivity, lowering operational costs, and expanding customer reach—contingent on technological readiness, strategy, and risk governance.',
+        rubricNote: '12 verified academic & institutional sources, 6-source reliability evaluation table & Harvard Style bibliography · Linked to BT_Bai_2_TimKiemHocThuat.pdf.',
+      },
+      zh: {
+        kicker: '作业二 · 第2.4节 · 数据挖掘与学术信息评估',
+        title: '学术信息检索与评估：2019–2026年越南商业银行数字化转型',
+        shortDesc: '通过Google Scholar与国际权威机构筛选12篇高质量文献（5篇期刊论文+7篇PwC/Deloitte/IMF/WB/OECD报告），完成可信度详评与Harvard参考文献。',
+        subtitle: '作业二报告（第2.4节）· 班级：VNU1001_QHF1_ULIS · 日期：2026年10月25日',
+        objective: '分析2019–2026年数字化转型对越南商业银行运营绩效的影响，回答两大研究问题：（1）数字化转型如何影响银行绩效？（2）哪些因素促进或制约了转型进程？',
+        strategy: '综合利用Google Scholar、Microsoft Academic、校内学术数据库及PwC、Deloitte、IMF、World Bank、Statista、BIS、OECD等权威开放平台，配合精确短语与域名算子精选12篇高可信度文献。',
+        operators: [
+          { name: '1. 精确短语检索 — 越南银行业情境', query: '"digital transformation banking Vietnam" (2019–2026)', purpose: '精准定位聚焦越南银行业数字化转型的实证论文。', hits: '筛选出 Ha & Nguyen (2022)、Le et al. (2023) 等核心文献' },
+          { name: '2. 布尔逻辑组合 — 金融科技与银行绩效', query: '"fintech impact bank performance" AND (ASEAN OR "emerging economies")', purpose: '获取带DOI标识的同行评审定量研究论文。', hits: '筛选出 Do (2021) 与 Phan (2020) 区域实证研究' },
+          { name: '3. 权威机构域名限定（site:）', query: '"digital finance Southeast Asia" site:worldbank.org OR site:imf.org OR site:oecd.org', purpose: '收集世界银行、国际货币基金组织、经合组织与行业咨询报告。', hits: '汇集7份国际机构与专业咨询报告' },
+          { name: '4. 时效筛选与可信度交叉核验', query: 'Google Scholar · DOI核验 · Harvard Style规范引用', purpose: '确保数据来源权威、时效性强并规范著录参考文献。', hits: '最终确定12篇核心文献（5篇论文 + 7份实践报告）' },
+        ],
+        sourcesHeaders: ['序号', '作者 / 机构', '年份', '文献标题', '文献类型'],
+        sourcesRows: [
+          ['1', 'Ha, N. T. & Nguyen, T. M.', '2022', 'Digital transformation in Vietnam’s banking sector… Journal of Asian Finance, Economics and Business.', '学术论文'],
+          ['2', 'Le, P. T. et al.', '2023', 'Factors affecting digital banking adoption in Vietnam, Cogent Business & Management.', '学术论文'],
+          ['3', 'Do, T. A.', '2021', 'Fintech and the future of banking in emerging economies, Emerging Markets Review.', '学术论文'],
+          ['4', 'Phan, M. H.', '2020', 'Impact of fintech on bank performance: Evidence from ASEAN.', '学术论文'],
+          ['5', 'Nguyen & Tran', '2021', 'Determinants of digital banking usage in Vietnam.', '学术论文'],
+          ['6', 'Deloitte', '2023', 'Vietnam Banking Industry Report 2023.', '行业报告'],
+          ['7', 'PwC', '2022', 'Digital Banking in Southeast Asia 2022.', '行业报告'],
+          ['8', 'World Bank', '2023', 'Digital Economy Report: Vietnam Case Study.', '国际开放报告'],
+          ['9', 'IMF', '2022', 'Fintech and Financial Inclusion in Emerging Markets.', '工作论文'],
+          ['10', 'Statista', '2024', 'Vietnam: Share of digital banking users 2019–2024.', '统计数据库'],
+          ['11', 'BIS', '2021', 'Digital innovation in banking supervision.', '央行报告'],
+          ['12', 'OECD', '2023', 'Digital finance in emerging markets.', '国际报告'],
+        ],
+        evalHeaders: ['代表性文献', '类型', '可信度', '核心优势', '局限性'],
+        evalRows: [
+          ['Do, T. A. (2021), Emerging Markets Review', '学术论文', '极高', '严格同行评审与定量研究，深入分析新兴市场金融科技作用。', '样本覆盖区域较广，并非专指越南。'],
+          ['Le, P. T. et al. (2023), Cogent Business & Management', '学术论文', '极高', '具DOI编号，定量探讨越南数字银行接受度与客户行为。', '侧重“采纳度”而非直接测度“运营绩效”。'],
+          ['Nguyen, T. H. (2022), JAFEB', '学术论文', '高', '直击越南银行业数字化转型的机遇与挑战，背景参考价值高。', '偏定性与调研性质，定量深度相对有限。'],
+          ['Deloitte (2023), Vietnam Banking Industry Report', '行业报告', '高', '全球知名咨询机构，数据更新至2023年，市场洞察实用。', '未经学术同行评审，偏商业视角。'],
+          ['World Bank (2023), Digital Economy Report', '国际报告', '高', '多边机构官方数据可靠，全面评估越南数字经济宏观环境。', '非银行业专属报告，需筛选提取相关信息。'],
+          ['PwC (2022), Digital Banking in Southeast Asia', '行业报告', '中–高', '聚焦东南亚区域趋势，市场分析视角前瞻。', '区域范围较宽，越南专项数据需交叉核验。'],
+        ],
+        references: [
+          'Deloitte (2023) Vietnam Banking Industry Report 2023. Available at: https://www.deloitte.com/vn',
+          'Do, T. A. (2021) ‘Fintech and the future of banking in emerging economies’, Emerging Markets Review, 47, pp. 1–12.',
+          'Le, P. T. et al. (2023) ‘Factors affecting digital banking adoption in Vietnam’, Cogent Business & Management, 10(1), pp. 1–17.',
+          'Nguyen, T. H. (2022) ‘Digital transformation in Vietnam’s banking sector: Challenges and opportunities’, Journal of Asian Finance, Economics and Business, 9(5), pp. 33–45.',
+          'Phan, M. H. (2020) ‘Impact of fintech on bank performance: Evidence from ASEAN’, Journal of Economic Development, 25(4), pp. 22–38.',
+          'PwC (2022) Digital Banking in Southeast Asia 2022. Available at: https://www.pwc.com',
+          'World Bank (2023) Digital Economy Report: Vietnam Case Study. Available at: https://www.worldbank.org',
+          'IMF (2022) Fintech and Financial Inclusion in Emerging Markets. IMF Working Paper No. WP/22/101.',
+          'Statista (2024) Vietnam: Share of digital banking users 2019–2024. Available at: https://www.statista.com',
+          'BIS (2021) Digital innovation in banking supervision. Available at: https://www.bis.org',
+          'OECD (2023) Digital finance in emerging markets. Available at: https://www.oecd.org',
+        ],
+        reflection: '数字化转型显著提升越南商业银行的运营效率、成本控制与客户触达能力，但其成效取决于技术能力、转型战略与风险治理水平。12篇经严格评估的文献为后续深入研究奠定了可靠根基。',
+        rubricNote: '完整汇集12篇学术与国际机构文献、6篇可信度评估表及Harvard参考文献 · 直链 BT_Bai_2_TimKiemHocThuat.pdf。',
+      },
+    },
+
+    /* ======================================================================
+       BÀI 3 — MỤC 3.4: VIẾT PROMPT HIỆU QUẢ (bt bài 3.pdf)
+       ====================================================================== */
+    {
+      id: 3,
+      seal: '參',
+      code: 'Bài 3 · Mục 3.4',
+      pdfUrl: 'assets/docs/BT_Bai_3_VietPromptAI.pdf',
+      metaDate: '11/2026',
+      metaClass: 'VNU1001 · Gemini Flash-Lite',
+      vi: {
+        kicker: 'BÀI 3 · MỤC 3.4 · TỔNG QUAN VỀ TRÍ TUỆ NHÂN TẠO',
+        title: 'Phát Triển Kỹ Năng Viết Prompt AI: Tự Học Chuyên Sâu & Tư Duy Hệ Thống',
+        shortDesc: 'Thử nghiệm thực nghiệm trên Gemini Flash-Lite (3 nhiệm vụ × 3 cấp độ Prompt), bảng chấm điểm định lượng 2.60 → 4.26 → 4.84/5.0, phân tích 4 cơ chế LLM & 6 nguyên tắc.',
+        subtitle: 'Báo cáo thực hành Thiết kế & Đánh giá Prompt AI · Chủ đề: Phương pháp Tự học chuyên sâu, Tư duy Hệ thống',
+        objective: 'Xây dựng, thử nghiệm thực nghiệm và đối sánh 3 cấp độ Prompt (Cơ bản – Chi tiết – Nâng cao) trên mô hình ngôn ngữ lớn Gemini Flash-Lite cho 3 nhiệm vụ học tập đại học cốt lõi: (1) Hiệu ứng Dunning-Kruger & Siêu nhận thức; (2) Tư duy Hệ thống vs Tư duy Tuyến tính; (3) Thuyết trình Khoa học theo Nguyên lý Kim tự tháp Minto (SCQA) & thang đo Bloom.',
+        tasks: [
+          {
+            label: 'NV 1: Dunning-Kruger & Siêu nhận thức',
+            title: 'Nhiệm vụ 1 — Tóm tắt bài đọc khoa học về Hiệu ứng Dunning-Kruger & Năng lực Siêu nhận thức',
+            versions: [
+              {
+                tab: 'Cấp độ 1: Prompt Cơ bản',
+                prompt: 'Tóm tắt đoạn văn sau về hiệu ứng Dunning-Kruger và năng lực siêu nhận thức.',
+                output: 'Hiệu ứng Dunning-Kruger là khi người kém năng lực lại tự tin thái quá về bản thân do thiếu kỹ năng siêu nhận thức. Sinh viên mới học thường ảo tưởng mình đã hiểu bài sau khi đọc lướt, nhưng khi thi mới thấy bế tắc. Để cải thiện, sinh viên cần tự kiểm tra, lắng nghe nhận xét từ giảng viên và giữ thái độ khiêm tốn học hỏi.',
+                critique: 'Nêu được ý cơ bản nhưng câu từ mang tính diễn giải tự do, chưa làm nổi bật thuật ngữ nhận thức kép và thiếu các tầng lý luận về phương pháp hiệu chuẩn siêu nhận thức (Metacognitive calibration).',
+                img: 'assets/evidence/b3_img1_2048x945.jpg',
+              },
+              {
+                tab: 'Cấp độ 2: Prompt Chi tiết',
+                prompt: 'Bạn là Giảng viên môn Khoa học Nhận thức và Kỹ năng Tự điều chỉnh Học tập. Hãy tóm tắt đoạn văn trên trong khoảng 70–90 từ tiếng Việt cho sinh viên đại học. Bắt buộc nêu đủ 3 nội dung: (1) Cơ chế cốt lõi do thiếu hụt siêu nhận thức (Metacognition); (2) Biểu hiện ảo tưởng năng lực của sinh viên khi mới tiếp cận môn học; (3) Giải pháp hiệu chuẩn nhận thức (Metacognitive calibration). Văn phong học thuật chuẩn mực, không thêm thông tin ngoài văn bản.',
+                output: '“Hiệu ứng Dunning-Kruger xuất phát từ sự thiếu hụt năng lực siêu nhận thức (Metacognition), khiến người học thiếu kiến thức đồng thời mất đi khả năng nhận diện sai sót của chính mình. Biểu hiện điển hình ở sinh viên là sự tự tin thái quá sau khi tiếp cận kiến thức bề mặt, rơi vào ảo tưởng hiểu bài trước khi vấp ngã tại các kỳ thi thực tế. Để khắc phục, sinh viên cần thực hành hiệu chuẩn siêu nhận thức thông qua việc tự kiểm tra khách quan, chủ động tiếp nhận phản hồi phê bình và duy trì sự khiêm nhường trí tuệ.” (84 từ)',
+                critique: 'Bản tóm tắt cô đọng, đúng số lượng từ quy định (84 từ), cấu trúc 3 ý chuẩn mực, giữ nguyên các thuật ngữ nhận thức học chính xác và bám sát toàn diện ngữ liệu gốc.',
+                img: 'assets/evidence/b3_img2_1952x901.jpg',
+              },
+              {
+                tab: 'Cấp độ 3: Prompt Nâng cao (Role + CoT + Self-Verification)',
+                prompt: 'Đóng vai trò là Giám đốc Viện Nghiên cứu Tâm lý Học đường và Phát triển Trí tuệ. Hãy đọc đoạn văn trên và thực hiện:\n1. Trích xuất 01 câu luận đề nguyên tắc (Core premise) về nghịch lý nhận thức kép của Dunning-Kruger.\n2. Tóm tắt thành 3 gạch đầu dòng: Điểm mù nhận thức nội tại – Động học diễn tiến tâm lý người học – Phương pháp luận tái hiệu chuẩn năng lực.\n3. Tự kiểm tra (Self-Verification): Đối chiếu bản tóm tắt với đoạn văn gốc xem có bịa đặt số liệu hay đưa thêm hội chứng khác (như Impostor syndrome) không. Ràng buộc: Chỉ dùng dữ liệu trong đoạn trích.',
+                output: '1. Luận đề nguyên tắc: Nghịch lý cốt lõi của Dunning-Kruger nằm ở chỗ chính sự thiếu hụt năng lực chuyên môn đã tước đoạt luôn công cụ siêu nhận thức cần thiết để người học tự nhận biết và đánh giá sự thiếu sót của bản thân.\n2. Tóm tắt 3 tầng tâm lý nhận thức:\n• Điểm mù nhận thức: Khiếm khuyết tự phản tư (Metacognition) dẫn đến tự đánh giá quá cao trình độ thực tế.\n• Động học tâm lý: Chuyển dịch từ “đỉnh cao thiếu hiểu biết” sau khi tiếp cận hời hợt sang “thung lũng tuyệt vọng” khi đối diện thực tế phức tạp.\n• Tái hiệu chuẩn năng lực: Tự kiểm tra thực nghiệm, chủ động tìm kiếm phản hồi phê bình và nuôi dưỡng khiêm nhường trí tuệ.\n3. Tự kiểm tra: Toàn bộ thông tin trung thành với trích đoạn, không bịa đặt phần trăm khảo sát hay nhắc tới Impostor syndrome.',
+                critique: 'Đạt chuẩn văn phong tâm lý học nhận thức, bóc tách cấu trúc bài toán mạch lạc và ngăn chặn hiệu quả nguy cơ AI phát sinh thông tin ngoài ngữ liệu.',
+                img: 'assets/evidence/b3_img3_1961x905.jpg',
+              },
+            ],
+          },
+          {
+            label: 'NV 2: Tư duy Hệ thống vs Tuyến tính',
+            title: 'Nhiệm vụ 2 — Phân biệt Tư duy Hệ thống (Systems Thinking) vs Tư duy Tuyến tính (Linear Thinking)',
+            versions: [
+              {
+                tab: 'Cấp độ 1: Prompt Cơ bản',
+                prompt: 'Phân biệt tư duy tuyến tính và tư duy hệ thống trong giải quyết vấn đề.',
+                output: 'Tư duy tuyến tính nhìn nhận nguyên nhân – kết quả theo đường thẳng một chiều (A tạo ra B). Tư duy hệ thống nhìn nhận vấn đề như một mạng lưới tổng thể có nhiều yếu tố tương tác qua lại, có vòng lặp phản hồi, giúp giải quyết vấn đề tận gốc mà không gây tác dụng phụ ngoài ý muốn.',
+                critique: 'Định nghĩa cơ bản đúng nhưng mô tả chung chung, chưa phân tích 2 loại vòng lặp phản hồi (Reinforcing vs Balancing), độ trễ thời gian (Time delays) và hệ quả bậc hai (Second-order effects).',
+                img: 'assets/evidence/b3_img4_1961x905.jpg',
+              },
+              {
+                tab: 'Cấp độ 2: Prompt Chi tiết',
+                prompt: 'Bạn là Giảng viên môn Tư duy Phản biện và Mô hình hóa Hệ thống. Phân biệt Linear Thinking và Systems Thinking cho sinh viên năm 2 dạng bảng 4 tiêu chí: (1) Góc nhìn nhân quả; (2) Cách tiếp cận (Reductionism vs Holism); (3) Vòng lặp phản hồi & độ trễ; (4) Nguy cơ giải pháp chắp vá (Fixes that backfire). Kèm 01 ví dụ thực tế về chính sách đô thị hoặc học tập.',
+                output: '• Góc nhìn nhân quả: Tuyến tính coi A → B tĩnh tại; Hệ thống coi A tác động B và B phản hồi ngược làm thay đổi A.\n• Cách tiếp cận: Chia nhỏ cô lập (Reductionism) vs Tổng thể mạng lưới (Holism).\n• Vòng lặp & Độ trễ: Nhận diện vòng lặp tăng cường (Reinforcing) & vòng lặp cân bằng (Balancing) có độ trễ lớn.\n• Ví dụ chính sách giao thông: Mở rộng làn đường tưởng giảm kẹt xe nhưng tạo “Nhu cầu giao thông cảm ứng” (Induced Demand) — người dân mua thêm ô tô làm kẹt xe tái diễn nghiêm trọng hơn.',
+                critique: 'Rành mạch, sư phạm, phân tích đúng bản chất động lực học hệ thống (System Dynamics) với ví dụ Induced Demand kinh điển dễ ghi nhớ.',
+                img: 'assets/evidence/b3_img5_1790x826.jpg',
+              },
+              {
+                tab: 'Cấp độ 3: Prompt Nâng cao (Role + CoT + Cobra Effect)',
+                prompt: 'Đóng vai Chuyên gia Tư vấn Chiến lược Hệ thống Phức hợp. Hướng dẫn sinh viên bóc tách thất bại chính sách do bẫy Tư duy Tuyến tính:\n1. Phân tích chuỗi suy luận Hệ quả Bậc hai và Bậc ba.\n2. Bóc tách tình huống kinh điển “Hiệu ứng Rắn hổ mang” (Cobra Effect) thời thuộc địa Ấn Độ và vẽ sơ đồ vòng lặp phản hồi bằng lời văn.\n3. Chỉ ra 3 câu hỏi tự vấn dựa trên nguyên tắc của Peter Senge (“The Fifth Discipline”).',
+                output: '1. Hệ quả bậc cao: Tuyến tính chỉ thấy Hệ quả bậc 1 tức thời; Hệ thống nhìn thấu Hệ quả bậc 2–3 xuất hiện có độ trễ do phản xạ thích nghi trước cơ chế khuyến khích.\n2. Bóc tách Cobra Effect:\n• Bậc 1: Treo thưởng tiền bắt rắn → Số rắn tự nhiên giảm tạm thời.\n• Bậc 2: Người dân nuôi rắn tại nhà để trục lợi tiền thưởng → Ngân sách hao hụt.\n• Bậc 3: Chính quyền hủy thưởng → Người nuôi thả rắn ra môi trường → Mật độ rắn độc tăng cao hơn ban đầu (Vòng lặp tăng cường lợi ích vô hiệu hóa vòng lặp cân bằng).\n3. 3 câu hỏi tự vấn Peter Senge: (a) “Và rồi điều gì xảy ra tiếp theo?” (And then what?); (b) “Đâu là vòng lặp phản hồi ẩn giấu?”; (c) “Điểm đòn bẩy thực sự (Leverage point) nằm ở đâu?”',
+                critique: 'Vận dụng tư duy hệ thống chặt chẽ vào tình huống thực tế, giải mã rõ nghịch lý chính sách và trang bị bộ 3 câu hỏi hoạch định giải pháp hữu ích.',
+                img: 'assets/evidence/b3_img6_2048x945.jpg',
+              },
+            ],
+          },
+          {
+            label: 'NV 3: Thuyết trình Minto SCQA',
+            title: 'Nhiệm vụ 3 — Thuyết trình Khoa học theo Nguyên lý Kim tự tháp Minto (SCQA) & Thang Bloom',
+            versions: [
+              {
+                tab: 'Cấp độ 1: Prompt Cơ bản',
+                prompt: 'Tạo 3 câu hỏi trắc nghiệm ôn tập về kỹ năng thuyết trình và nguyên lý kim tự tháp Minto có đáp án.',
+                output: 'Câu 1: Nguyên lý Kim tự tháp do ai phát triển? (Đáp án: B. Barbara Minto)\nCâu 2: Cấu trúc SCQA gồm thành phần nào? (Đáp án: A. Situation – Complication – Question – Answer)\nCâu 3: Khi làm slide học thuật có nên đưa quá nhiều chữ không? (Đáp án: Không, cần súc tích và trực quan).',
+                critique: 'Câu hỏi dừng ở mức nhớ lý thuyết suông (Remembering), chưa đặt sinh viên vào tình huống thực tế của buổi bảo vệ đề tài.',
+                img: 'assets/evidence/b3_img7_1961x905.jpg',
+              },
+              {
+                tab: 'Cấp độ 2: Prompt Chi tiết',
+                prompt: 'Bạn là Giảng viên môn Kỹ năng Giao tiếp và Thuyết trình Khoa học. Tạo 02 câu hỏi trắc nghiệm tình huống thực tế (case study, 5–7 dòng) về tái cấu trúc bài thuyết trình bảo vệ đề tài theo mô hình Minto SCQA, đủ 4 phương án A–D và giải thích phân biệt vai trò dẫn nhập SCQA với nguyên tắc Answer First (Top-down).',
+                output: '• Tình huống 1 (Tái cấu trúc mở đầu): Nhóm dành 10 phút liệt kê lịch sử lý thuyết khiến hội đồng mất kiên nhẫn → Đáp án đúng B: Áp dụng khung dẫn nhập SCQA (S → C → Q → Answer) làm tiền đề triển khai cấu trúc Top-down.\n• Tình huống 2 (Tối ưu hóa Slide dữ liệu): Slide ngập biểu đồ với tiêu đề chung chung → Đáp án đúng C: Dùng “Dòng tiêu đề hành động” (Action Title) tóm tắt kết luận cốt lõi ở đầu slide (Answer First).',
+                critique: 'Chạm đúng lỗi phổ biến của sinh viên khi bảo vệ đồ án; 4 phương án phân loại tốt và phân định chuẩn xác quan hệ giữa SCQA và Answer First.',
+                img: 'assets/evidence/b3_img8_1961x905.jpg',
+              },
+              {
+                tab: 'Cấp độ 3: Prompt Nâng cao (Bloom + Master Case + Rubric)',
+                prompt: 'Đóng vai Giám đốc Đào tạo Kỹ năng Diễn thuyết McKinsey Academy. Thiết kế bộ tài liệu huấn luyện “Nghệ thuật Thuyết trình Khoa học”:\n1. Master Case: Bản thảo mở đầu bảo vệ khóa luận rườm rà, chôn vùi kết quả ở trang cuối.\n2. 03 câu hỏi phân tầng Bloom: Analyze (Cognitive Load Theory – Sweller), Evaluate (Quy nạp vs Minto), Create (Viết lại mở đầu 90 giây ~150 từ theo SCQA).\n3. Rubric chấm điểm (Thang 10) & 2 cạm bẫy kịch tính hóa quá đà. Ràng buộc: Ghi chú rõ [số liệu giả định] nếu minh họa.',
+                output: '1. Master Case: Bản thảo liệt kê lịch sử từ thập niên 1990, 40 khái niệm, 300 phiếu khảo sát rồi mới lộ kết quả gamification ở trang 85.\n2. 3 tầng Bloom:\n• Analyze: 3 lỗi — Quá tải nhận thức ngoại lai (Sweller, 1988), thiếu Answer First, thiếu Complication.\n• Evaluate: Mở bài quy nạp hợp văn bản đọc chậm; Minto tối ưu sự chú ý trong thuyết trình giới hạn thời gian.\n• Create (90s SCQA — có gắn nhãn [số liệu giả định]): [S-20s] Số hóa 70% học liệu → [C-25s] Bỏ dở tới 85% do thiếu tương tác → [Q-15s] Giữ cam kết không tăng tải giám sát? → [A-30s] Mô hình học tập vi mô thích ứng cải thiện 40% hoàn thành.\n3. Rubric 10đ: SCQA (3đ) · Tải nhận thức slide (2.5đ) · Xác thực dữ liệu (2.5đ) · Phong thái học thuật (2đ). Tránh dùng câu hỏi giật gân & phóng đại Complication thiếu chứng cứ.',
+                critique: 'Đáp ứng trọn vẹn mọi yêu cầu chuyên sâu, có Master Case, Rubric chấm điểm thực chiến và minh bạch hóa tuyệt đối các con số giả định.',
+                img: 'assets/evidence/b3_img9_1961x905.jpg',
+              },
+            ],
+          },
+        ],
+        scoreHeaders: ['Tiêu chí đo lường thực nghiệm (Thang 1–5)', 'Prompt Cơ bản', 'Prompt Chi tiết', 'Prompt Nâng cao'],
+        scoreRows: [
+          ['1. Độ chính xác nội dung học thuật', '3.0 / 5.0', '4.3 / 5.0', '4.8 / 5.0'],
+          ['2. Mức độ đáp ứng yêu cầu chỉ dẫn', '2.5 / 5.0', '4.5 / 5.0', '5.0 / 5.0'],
+          ['3. Tính đầy đủ và chiều sâu cấu trúc', '2.0 / 5.0', '4.2 / 5.0', '4.8 / 5.0'],
+          ['4. Tính chặt chẽ và mạch lạc logic', '3.0 / 5.0', '4.3 / 5.0', '4.9 / 5.0'],
+          ['5. Khả năng kiểm soát thông tin sai lệch', '2.5 / 5.0', '4.0 / 5.0', '4.7 / 5.0'],
+          ['Điểm trung bình thực nghiệm', '2.60 / 5.0', '4.26 / 5.0', '4.84 / 5.0'],
+        ],
+        mechanismTitle: '4 Cơ Chế Tạo Nên Hiệu Quả Vượt Trội & 6 Nguyên Tắc Viết Prompt',
+        mechanisms: [
+          'Thiết lập vai trò (Role Prompting): Định danh vai trò chuyên môn (Giảng viên Khoa học Nhận thức, Chuyên gia Hệ thống) giúp LLM ưu tiên trường từ vựng học thuật và chuẩn mực phân tích.',
+          'Chuỗi suy luận (Chain-of-Thought): Dẫn dắt lập luận tuần tự từ Hiện tượng bề mặt → Cơ chế thích nghi ngầm ẩn → Hệ quả bậc hai dài hạn, hạn chế kết luận vội vàng.',
+          'Ràng buộc phủ định (Negative Constraints) & Self-Verification: Giới hạn “chỉ dùng dữ liệu trong đoạn trích”, ghi rõ “[Số liệu giả định]” giúp giảm thiểu ảo giác AI.',
+          'Cấu trúc hóa đầu ra thực hành (Structured Output): Tích hợp sẵn khung lý thuyết (Bloom 1956, Dunning & Kruger 1999, Senge 1990, Minto 2009, Sweller 1988) biến lý thuyết thành công cụ học tập ngay lập tức.',
+        ],
+        principles6: [
+          '1. Cung cấp bối cảnh thực tế và mục tiêu đầu ra cụ thể (Context & Concrete Goal).',
+          '2. Tích hợp các khung lý thuyết khoa học đã được kiểm chứng (Mental Models: Bloom, Senge, Minto, Sweller).',
+          '3. Kiểm soát chặt chẽ nguồn dữ liệu và gắn nhãn rõ ràng [Số liệu giả định] khi minh họa.',
+          '4. Nạp trực tiếp ngữ liệu gốc vào Prompt khi xử lý văn bản chuyên sâu.',
+          '5. Yêu cầu AI phản biện đa chiều về Hệ quả bậc hai (Second-order Thinking).',
+          '6. Giữ vững nguyên tắc “AI là Trợ lý hỗ trợ tư duy – Sinh viên là chủ thể chịu trách nhiệm học thuật”.',
+        ],
+        rubricNote: 'Đầy đủ 3 nhiệm vụ × 3 cấp độ Prompt trên Gemini Flash-Lite, bảng điểm thực nghiệm (2.60 → 4.84/5.0), 9 ảnh chụp thực tế & 5 tài liệu tham khảo · Đính kèm BT_Bai_3_VietPromptAI.pdf.',
+      },
+      en: {
+        kicker: 'TASK 3 · UNIT 3.4 · ARTIFICIAL INTELLIGENCE OVERVIEW',
+        title: 'Developing AI Prompting Skills: Deep Self-Study & Systems Thinking',
+        shortDesc: 'Empirical Gemini Flash-Lite experiment (3 tasks × 3 tiers), quantitative 5-criteria scoring (2.60 → 4.26 → 4.84/5.0), 4 LLM mechanisms & 6 principles.',
+        subtitle: 'Practical Report on Prompt Design & Evaluation · Topic: Deep Self-Learning & Systems Thinking',
+        objective: 'Design, test, and benchmark three prompt levels (Basic, Detailed, Advanced) on Gemini Flash-Lite across three core university tasks: (1) Dunning-Kruger Effect & Metacognition; (2) Systems vs. Linear Thinking; (3) Academic Presentations via Minto Pyramid (SCQA) & Bloom’s Taxonomy.',
+        tasks: [
+          {
+            label: 'Task 1: Dunning-Kruger & Metacognition',
+            title: 'Task 1 — Summarizing the Dunning-Kruger Effect & Metacognitive Calibration',
+            versions: [
+              { tab: 'Tier 1: Basic Prompt', prompt: 'Summarize the following passage about the Dunning-Kruger effect and metacognition.', output: 'Overconfident low-competence learners lack metacognitive skills; freshmen feel confident after skimming but struggle on exams and need self-testing and humility.', critique: 'Captures surface ideas loosely but misses dual-burden terminology and structured metacognitive calibration mechanisms.', img: 'assets/evidence/b3_img1_2048x945.jpg' },
+              { tab: 'Tier 2: Detailed Prompt', prompt: 'Act as a Cognitive Science lecturer. Summarize in 70–90 words covering: (1) metacognitive deficit mechanism; (2) freshman overconfidence; (3) metacognitive calibration solutions. Strictly stay within the source text.', output: 'Produces an exact 84-word academic summary preserving core cognitive terminology across all three required pillars without external extrapolation.', critique: 'Concise, adheres strictly to word limits (84 words), accurate academic register, faithful to input text.', img: 'assets/evidence/b3_img2_1952x901.jpg' },
+              { tab: 'Tier 3: Advanced (Role + CoT + Self-Verification)', prompt: 'Act as Director of Educational Psychology Research. Extract 1 core premise, structure 3 analytical tiers (Blind Spot – Psychological Dynamics – Recalibration), and perform Self-Verification ensuring zero fabricated statistics or extraneous syndromes (e.g., Impostor syndrome).', output: 'Delivers a crisp core premise, 3-tier cognitive breakdown, and explicit Self-Verification confirming zero hallucinated statistics or unmentioned syndromes.', critique: 'Exemplary academic precision; actively suppresses hallucination and enforces textual fidelity.', img: 'assets/evidence/b3_img3_1961x905.jpg' },
+            ],
+          },
+          {
+            label: 'Task 2: Systems vs Linear Thinking',
+            title: 'Task 2 — Systems Thinking vs. Linear Thinking & The Cobra Effect',
+            versions: [
+              { tab: 'Tier 1: Basic Prompt', prompt: 'Differentiate linear thinking and systems thinking in problem solving.', output: 'Linear thinking views A→B cause and effect; systems thinking sees an interconnected network with feedback loops.', critique: 'Accurate high-level contrast but omits Reinforcing vs. Balancing loops, Time delays, and Second-order effects.', img: 'assets/evidence/b3_img4_1961x905.jpg' },
+              { tab: 'Tier 2: Detailed Prompt', prompt: 'As a Systems Modeling lecturer, create a 4-criterion comparison table (Causality, Reductionism vs Holism, Feedback Loops & Delays, Fixes that Backfire) plus one urban policy example.', output: 'Structured 4-row matrix featuring Induced Demand in highway expansion—widening roads attracts more private cars, worsening congestion years later.', critique: 'Pedagogically clear with the classic Induced Demand illustration.', img: 'assets/evidence/b3_img5_1790x826.jpg' },
+              { tab: 'Tier 3: Advanced (Role + CoT + Cobra Effect)', prompt: 'As a Complex Systems Strategist, dissect Second/Third-order consequences via the colonial India Cobra Effect, map the economic feedback loop, and derive 3 self-check questions from Peter Senge’s The Fifth Discipline.', output: 'Maps 1st-order bounty → 2nd-order secret cobra farming → 3rd-order bounty cancellation & release increasing snake density, plus Senge’s 3 questions (“And then what?”, hidden feedback loops, real leverage point).', critique: 'Deeply rigorous system dynamics reasoning translating theory into practical analytical questions.', img: 'assets/evidence/b3_img6_2048x945.jpg' },
+            ],
+          },
+          {
+            label: 'Task 3: Minto SCQA & Bloom',
+            title: 'Task 3 — Academic Presentations via Minto Pyramid (SCQA) & Bloom’s Taxonomy',
+            versions: [
+              { tab: 'Tier 1: Basic Prompt', prompt: 'Create 3 multiple-choice review questions on academic presentations and the Minto Pyramid Principle with answers.', output: 'Produces 3 basic recall questions (Who created Minto? What does SCQA stand for? Should slides avoid clutter?).', critique: 'Remains at Bloom’s lowest Remembering level without realistic defense scenarios.', img: 'assets/evidence/b3_img7_1961x905.jpg' },
+              { tab: 'Tier 2: Detailed Prompt', prompt: 'As a Scientific Communication lecturer, write 2 realistic case-study MCQs (A–D) on restructuring thesis defense openings via SCQA and Answer First (Action Titles).', output: 'Case 1 restructures a rambling 10-minute history intro via SCQA; Case 2 fixes cluttered data slides using Action Titles (Answer First).', critique: 'Directly targets real student defense pitfalls with strong distractor options.', img: 'assets/evidence/b3_img8_1961x905.jpg' },
+              { tab: 'Tier 3: Advanced (Bloom + Master Case + Rubric)', prompt: 'As McKinsey Academy Director, build a Master Case flawed defense opening, 3 tiered Bloom questions (Analyze Cognitive Load, Evaluate Inductive vs Minto, Create 90s SCQA script), a 10-point Rubric, and label any illustrative figures as [hypothetical data].', output: 'Delivers a complete Master Case, Sweller (1988) Cognitive Load critique, a timed 90-second SCQA script transparently tagged [hypothetical data], a 4-part 10-point Rubric, and 2 over-dramatization pitfalls.', critique: 'Actionable training package uniting pedagogy, transparency, and academic rigor.', img: 'assets/evidence/b3_img9_1961x905.jpg' },
+            ],
+          },
+        ],
+        scoreHeaders: ['Experimental Evaluation Criterion (1–5 Scale)', 'Basic Prompt', 'Detailed Prompt', 'Advanced Prompt'],
+        scoreRows: [
+          ['1. Academic content accuracy', '3.0 / 5.0', '4.3 / 5.0', '4.8 / 5.0'],
+          ['2. Instruction adherence', '2.5 / 5.0', '4.5 / 5.0', '5.0 / 5.0'],
+          ['3. Structural completeness & depth', '2.0 / 5.0', '4.2 / 5.0', '4.8 / 5.0'],
+          ['4. Logical coherence', '3.0 / 5.0', '4.3 / 5.0', '4.9 / 5.0'],
+          ['5. Hallucination / error control', '2.5 / 5.0', '4.0 / 5.0', '4.7 / 5.0'],
+          ['Overall Experimental Mean', '2.60 / 5.0', '4.26 / 5.0', '4.84 / 5.0'],
+        ],
+        mechanismTitle: '4 Mechanisms Behind High-Quality Prompts & 6 Core Principles',
+        mechanisms: [
+          'Role Prompting steers domain register and scholarly vocabulary.',
+          'Chain-of-Thought enforces sequential reasoning from surface symptoms to hidden feedback loops and second-order effects.',
+          'Negative Constraints & Self-Verification bound outputs to verified input passages and flag hypothetical figures transparently.',
+          'Structured Output grounded in proven mental models (Bloom 1956, Dunning & Kruger 1999, Senge 1990, Minto 2009, Sweller 1988) turns theory into practice.',
+        ],
+        principles6: [
+          '1. Supply concrete academic context and explicit output goals.',
+          '2. Anchor prompts in validated scientific frameworks (Bloom, Senge, Minto, Sweller).',
+          '3. Control data fidelity strictly and tag illustrative figures as [Hypothetical Data].',
+          '4. Feed original source excerpts directly into prompts for deep reading.',
+          '5. Prompt multi-dimensional second-order consequence critiques.',
+          '6. Uphold “AI assists thinking — the student owns academic accountability.”',
+        ],
+        rubricNote: '3 tasks × 3 prompt tiers on Gemini Flash-Lite, quantitative 5-criteria scores (2.60 → 4.84/5.0), 9 real screenshots & 5 references · Linked to BT_Bai_3_VietPromptAI.pdf.',
+      },
+      zh: {
+        kicker: '作业三 · 第3.4节 · 人工智能概论与提示词工程',
+        title: 'AI提示词编写能力实证：深度自学与系统思维',
+        shortDesc: '基于Gemini Flash-Lite开展三任务×三层级实测，5项定量评分由2.60跃升至4.84/5.0，剖析大模型四大机制与六条黄金准则。',
+        subtitle: 'AI提示词设计与评估实训报告 · 主题：深度自学方法与系统思维',
+        objective: '在Gemini Flash-Lite上针对三项核心学术任务（达克效应与元认知、系统思维与线性思维、明托金字塔SCQA学术演讲与布鲁姆分类法），系统实测基础、详细与进阶三级提示词并开展定量评估。',
+        tasks: [
+          {
+            label: '任务一：达克效应与元认知',
+            title: '任务一 — 达克效应（Dunning-Kruger）与元认知校准文本摘要',
+            versions: [
+              { tab: '一级：基础提示词', prompt: '请总结以下关于达克效应与元认知能力的段落。', output: '概括能力不足者因缺乏元认知而过度自信，大学生泛读后容易误以为掌握，考试受挫后需自测与谦逊学习。', critique: '抓住了基本大意，但语言较口语化，未凸显“双重认知悖论”及元认知校准方法论。', img: 'assets/evidence/b3_img1_2048x945.jpg' },
+              { tab: '二级：详细提示词', prompt: '扮演认知科学讲师，将上文精炼为70–90词学术摘要，必须涵盖元认知缺失机制、新生能力幻觉表现与元认知校准方案，严禁添加文外信息。', output: '输出精准控制在84词的学术摘要，完整保留专业术语并严格忠于原语料。', critique: '结构严谨、字数精准（84词）、完全紧扣原始文本。', img: 'assets/evidence/b3_img2_1952x901.jpg' },
+              { tab: '三级：进阶提示词（角色+思维链+自检）', prompt: '扮演教育心理研究所所长：提炼1句核心论题、按三层心理机制分点总结，并执行Self-Verification核查是否存在虚构统计数据或强加文外心理效应（如冒充者综合征）。', output: '输出核心论题、三层认知剖析（认知盲点—心理演变—再校准）及明确的忠实度自检声明。', critique: '兼具学术规范与幻觉抑制力，显著保障学术数据诚信。', img: 'assets/evidence/b3_img3_1961x905.jpg' },
+            ],
+          },
+          {
+            label: '任务二：系统思维 vs 线性思维',
+            title: '任务二 — 系统思维、线性思维与“眼镜蛇效应”剖析',
+            versions: [
+              { tab: '一级：基础提示词', prompt: '区分解决问题中的线性思维与系统思维。', output: '线性思维看单向因果，系统思维看多要素互动网络与反馈环。', critique: '定义无误但流于泛泛，缺少增强/平衡反馈环、时间延迟与二阶后果分析。', img: 'assets/evidence/b3_img4_1961x905.jpg' },
+              { tab: '二级：详细提示词', prompt: '扮演批判性思维讲师，从因果观、还原论与整体论、反馈环与延迟、治标反噬风险四维度制作对比表，并举城市交通政策实例。', output: '呈现四维对比表，并以“诱发交通需求（Induced Demand）”说明扩宽车道反而加剧拥堵。', critique: '条理清晰，经典案例便于本科生深度理解系统动力学。', img: 'assets/evidence/b3_img5_1790x826.jpg' },
+              { tab: '三级：进阶提示词（角色+思维链+眼镜蛇效应）', prompt: '扮演复杂系统战略顾问，解析二阶与三阶后果，拆解殖民时期印度“眼镜蛇效应”经济反馈环，并基于彼得·圣吉《第五项修炼》提炼3个自省问题。', output: '完整拆解一阶悬赏捕蛇→二阶私自养蛇套利→三阶取消悬赏放蛇致蛇患加剧的恶性增强环，并给出圣吉三问（然后呢？隐藏反馈环在哪？真正杠杆点在哪？）。', critique: '理论联系政策悖论严密深刻，赋予学生可直接复用的决策自检工具。', img: 'assets/evidence/b3_img6_2048x945.jpg' },
+            ],
+          },
+          {
+            label: '任务三：明托金字塔 SCQA 演讲',
+            title: '任务三 — 明托金字塔原理（SCQA）与布鲁姆分层学术演讲训练',
+            versions: [
+              { tab: '一级：基础提示词', prompt: '编写3道关于学术演讲与明托金字塔原理的选择题及答案。', output: '生成3道基础识记题（提出者、SCQA构成、PPT不宜过多文字）。', critique: '停留在布鲁姆最低“记忆”层级，缺乏真实答辩情境。', img: 'assets/evidence/b3_img7_1961x905.jpg' },
+              { tab: '二级：详细提示词', prompt: '扮演学术演讲讲师，设计2道毕业答辩情境案例选择题，区分SCQA导语与Answer First（行动标题）原则。', output: '案例1用SCQA重构冗长历史开场；案例2用Action Title优化复杂数据幻灯片。', critique: '切中学生答辩常见痛点，选项区分度高。', img: 'assets/evidence/b3_img8_1961x905.jpg' },
+              { tab: '三级：进阶提示词（布鲁姆分层+标准案例+评分量规）', prompt: '扮演麦肯锡学院演讲培训总监，设计含缺陷的答辩开场Master Case、三层布鲁姆思考题（分析认知负荷、评估归纳vs明托、改写90秒SCQA开场）、10分制量规，并明确标注[假设数据]。', output: '提供完整案例、Sweller认知负荷诊断、透明标注[假设数据]的90秒SCQA脚本、四维10分制量规及两类过度戏剧化陷阱警示。', critique: '兼具实战训练价值与数据透明度管控，表现卓越。', img: 'assets/evidence/b3_img9_1961x905.jpg' },
+            ],
+          },
+        ],
+        scoreHeaders: ['定量实测评价指标（1–5分制）', '基础提示词', '详细提示词', '进阶提示词'],
+        scoreRows: [
+          ['1. 学术内容准确性', '3.0 / 5.0', '4.3 / 5.0', '4.8 / 5.0'],
+          ['2. 指令遵循度', '2.5 / 5.0', '4.5 / 5.0', '5.0 / 5.0'],
+          ['3. 结构完整度与深度', '2.0 / 5.0', '4.2 / 5.0', '4.8 / 5.0'],
+          ['4. 逻辑严密与连贯性', '3.0 / 5.0', '4.3 / 5.0', '4.9 / 5.0'],
+          ['5. 幻觉与失真控制能力', '2.5 / 5.0', '4.0 / 5.0', '4.7 / 5.0'],
+          ['实测综合均分', '2.60 / 5.0', '4.26 / 5.0', '4.84 / 5.0'],
+        ],
+        mechanismTitle: '高质量提示词四大作用机制与六条设计原则',
+        mechanisms: [
+          '角色设定（Role Prompting）：引导大模型激活专业学术语域与精准术语库。',
+          '思维链（Chain-of-Thought）：强制分步推演“表层现象→隐蔽反馈→二阶后果”，防止草率跳跃。',
+          '负向约束与自检（Negative Constraints & Self-Verification）：界定数据边界并显式标注假设数据，抑制幻觉。',
+          '结构化输出与经典心智模型：嵌入Bloom、Dunning-Kruger、Senge、Minto与Sweller框架，输出立即可用的学习工具。',
+        ],
+        principles6: [
+          '1. 提供真实语境与具体输出目标（Context & Concrete Goal）。',
+          '2. 融入经科学验证的理论心智模型（Bloom、Senge、Minto、Sweller）。',
+          '3. 严控数据来源并在示例数字处标明 [假设数据]。',
+          '4. 深度文本处理时直接投喂原始语料并限定范围。',
+          '5. 主动追问二阶后果与潜在副作用（Second-order Thinking）。',
+          '6. 坚守“AI是思维助手，学生承担全部学术诚信责任”。',
+        ],
+        rubricNote: '完整呈现Gemini Flash-Lite三任务×三层级实证、定量评分（2.60→4.84/5.0）与9张实景截图 · 直链 BT_Bai_3_VietPromptAI.pdf。',
+      },
+    },
+
+    /* ======================================================================
+       BÀI 4 — MỤC 4.4: HỢP TÁC TRỰC TUYẾN CHO DỰ ÁN NHÓM (bt bài 4.pdf)
+       ====================================================================== */
+    {
+      id: 4,
+      seal: '肆',
+      code: 'Bài 4 · Mục 4.4',
+      pdfUrl: 'assets/docs/BT_Bai_4_HopTacTrucTuyen.pdf',
+      metaDate: '11/2026',
+      metaClass: 'Dự án 7 ngày · Nhóm 4 TV',
+      vi: {
+        kicker: 'BÀI 4 · MỤC 4.4 · GIAO TIẾP VÀ HỢP TÁC TRONG MÔI TRƯỜNG SỐ',
+        title: 'Kỹ Năng Hợp Tác Trực Tuyến: Dự Án “汉语学习之旅 – Hành Trình Khám Phá Tiếng Trung”',
+        shortDesc: 'Điều phối nhóm 4 thành viên trong 7 ngày bằng Jira (14 task), WPS Office (17 góp ý), MEGA (8 thư mục, 36 tệp) & Messenger xây dựng bộ tài liệu HSK 1–3.',
+        subtitle: 'Báo cáo cá nhân Kỹ năng hợp tác trực tuyến · Vai trò: Nghiêm Thị Hồng Nhung (Điều phối viên)',
+        objective: 'Xây dựng bộ tài liệu học tiếng Trung cho người mới bắt đầu (HSK 1–3) trong 7 ngày gồm: 120 từ vựng (4 chủ đề: gia đình, trường học, mua sắm, ăn uống), 40 mẫu câu giao tiếp (Hán – Pinyin – nghĩa), 8 đoạn hội thoại ngắn, 10 điểm ngữ pháp kèm 20 ví dụ và 30 câu bài tập. Chỉ tiêu cá nhân: ≥5 lượt thảo luận, ≥3 lần cập nhật Jira, >10 lượt tương tác, 100% tệp MEGA đúng quy tắc.',
+        kpis: [
+          { val: '14', label: 'Nhiệm vụ Jira' },
+          { val: '12/14', label: 'Đúng hạn' },
+          { val: '16', label: 'Lượt thảo luận' },
+          { val: '42', label: 'Lượt tương tác' },
+          { val: '9', label: 'Cập nhật Jira' },
+          { val: '36', label: 'Tệp trên MEGA' },
+          { val: '120', label: 'Từ vựng HSK 1–3' },
+          { val: '40', label: 'Mẫu câu giao tiếp' },
+        ],
+        ecosystem: [
+          'Jira (Quản lý nhiệm vụ — Dễ dùng 3/5): Bảng 3 cột To Do / In Progress / Done quản lý 14 nhiệm vụ; 12/14 hoàn thành đúng hạn, 2 nhiệm vụ trễ 1 ngày; cá nhân cập nhật trạng thái 9 lần.',
+          'WPS Office (Soạn thảo & cộng tác — Dễ dùng 4/5): Soạn 4 tệp chính qua 3 phiên bản (v1–v3) với 17 góp ý bình luận; thống nhất 1 font duy nhất khắc phục lỗi hiển thị ký tự Pinyin ǖ, ǚ.',
+          'MEGA (Lưu trữ & phân quyền — Dễ dùng 4/5): Cấu trúc 2 cấp gồm 8 thư mục, 36 tệp; đặt tên theo chuẩn YYYYMMDD_TenTaiLieu_NguoiThucHien_Version (đạt 36/36 tệp chuẩn sau khi sửa 5 tệp ngày 6); phân quyền chỉ xem cho thư mục chốt bản.',
+          'Messenger (Trao đổi nhanh — Dễ dùng 5/5): 1 nhóm chat 4 thành viên, 16 lượt thảo luận, 42 tương tác cá nhân, 2 cuộc gọi nhóm (~30 phút ngày 1 & ngày 5) và 5 tin nhắn tóm tắt kết luận được ghim.',
+        ],
+        teamHeaders: ['Thành viên', 'Nhiệm vụ chính', 'Thời hạn', 'Sản phẩm đầu ra', 'Task Jira'],
+        teamRows: [
+          ['Nghiêm Thị Hồng Nhung (Điều phối viên)', 'Điều phối nhóm; lập bố cục; từ vựng & mẫu câu gia đình – trường học; biên tập cuối', 'Ngày 1–7', 'Bố cục tài liệu; 60 từ và 24 mẫu câu (Hán – Pinyin – nghĩa)', '5'],
+          ['Nguyễn Thị Ngọc Nhi', 'Hội thoại tiếng Trung tình huống gia đình và trường học', 'Ngày 2–4', '8 hội thoại ngắn (4 gia đình, 4 trường học)', '3'],
+          ['Lưu Thảo Nguyên', 'Kiến thức ngữ pháp cơ bản và ví dụ minh họa', 'Ngày 3–5', '10 điểm ngữ pháp, 20 ví dụ', '3'],
+          ['Lê Hà Linh Nhi', 'Chủ đề mua sắm, ăn uống và bài tập luyện tập', 'Ngày 3–5', '60 từ, 16 mẫu câu, 30 câu bài tập', '3'],
+        ],
+        megaTreeTitle: 'MEGA Cloud > HAN_YU_LEARNING_JOURNEY/  (8 thư mục · 36 tệp · Quy tắc: YYYYMMDD_TenTaiLieu_NguoiThucHien_Version)',
+        megaTreeText: `HAN_YU_LEARNING_JOURNEY/
+├── 01_KeHoach/               Kế hoạch, phân công, biên bản (3 tệp)
+├── 02_TaiLieuThamKhao/       Nguồn tham khảo chọn lọc (4 tệp)
+├── 03_TuVung_MauCau/         Từ vựng, mẫu câu – Hồng Nhung phụ trách (6 tệp)
+│   └── VD: 20251112_TuVungGiaDinh_NghiemHongNhung_v1.docx
+├── 04_HoiThoai/              Hội thoại tình huống (3 tệp)
+├── 05_NguPhap/               Ngữ pháp cơ bản (3 tệp)
+├── 06_BaiTap/                Bài tập luyện tập (3 tệp)
+├── 07_SanPhamHoanChinh/      Bộ tài liệu hoàn chỉnh – Quyền chỉ xem (2 tệp)
+└── 08_MinhChung/             Ảnh chụp màn hình minh chứng – Quyền chỉ xem (12 tệp)`,
+        logHeaders: ['Ngày', 'Công việc cá nhân (Hồng Nhung)', 'Công cụ', 'Số liệu', 'Kết quả & Minh chứng'],
+        logRows: [
+          ['Ngày 1', 'Tạo dự án Jira (14 task), mời 3 thành viên, gửi phân công', 'Jira, Messenger', 'Thảo luận: 3 · Tương tác: 8 · Jira: 2', 'Thống nhất vai trò qua cuộc gọi nhóm 30p; ảnh bảng Jira'],
+          ['Ngày 2', 'Đề xuất 5 nguồn tham khảo; dựng 8 thư mục MEGA', 'MEGA, Messenger', 'Thảo luận: 2 · Tương tác: 5 · Jira: 1', 'Nhóm chọn 4/5 nguồn; ảnh cấu trúc MEGA'],
+          ['Ngày 3', 'Soạn bản nháp 60 từ vựng và 24 mẫu câu', 'WPS, Jira', 'Thảo luận: 3 · Tương tác: 7 · Jira: 2', 'Tệp v1; thống nhất ghi Pinyin có dấu thanh'],
+          ['Ngày 4', 'Rà soát Hán – Pinyin cho 120 từ và 40 mẫu câu', 'WPS, Messenger', 'Thảo luận: 2 · Tương tác: 5 · Jira: 1', 'Phát hiện 11 lỗi (7 thanh điệu, 4 nghĩa); ảnh bình luận WPS'],
+          ['Ngày 5', 'Tổng hợp 17 góp ý, biên tập và kiểm tra bản dịch', 'WPS, Messenger, Jira', 'Thảo luận: 3 · Tương tác: 8 · Jira: 1', 'Nhận 14 góp ý, giữ 3; chốt glossary 24 mục; tệp v2'],
+          ['Ngày 6', 'Chốt bố cục; xếp 36 tệp vào 8 thư mục, đổi tên 5 tệp sai chuẩn', 'WPS, MEGA', 'Thảo luận: 1 · Tương tác: 4 · Jira: 1', 'Tệp hoàn chỉnh v3; 36/36 tệp đúng quy tắc; phân quyền'],
+          ['Ngày 7', 'Viết báo cáo cá nhân; tổng hợp 12 ảnh minh chứng; đóng 14 task', 'Messenger, MEGA', 'Thảo luận: 2 · Tương tác: 5 · Jira: 1', 'Hoàn thành báo cáo; vượt cả 3 chỉ tiêu cá nhân (16/5, 9/3, 42/10)'],
+        ],
+        evidences: [
+          { src: 'assets/evidence/b4_img1_1471x674.jpg', caption: 'Minh chứng 1: Bảng quản lý tiến độ Jira (14 nhiệm vụ, 3 cột To Do / In Progress / Done)' },
+          { src: 'assets/evidence/b4_img2_1471x828.jpg', caption: 'Minh chứng 2: Cuộc gọi nhóm Messenger (30:12) thống nhất vai trò 4 thành viên' },
+          { src: 'assets/evidence/b4_img3_1471x828.jpg', caption: 'Minh chứng 3: Hệ thống 8 thư mục lưu trữ tài liệu dự án trên MEGA' },
+          { src: 'assets/evidence/b4_img4_1121x1001.jpg', caption: 'Minh chứng 4: Thảo luận chuyên môn Pinyin/biến điệu thanh 3 & ghim tin nhắn kết luận trên Messenger' },
+        ],
+        challenges: [
+          'Nhầm lẫn chữ Hán, Pinyin & thanh điệu: Rà soát chéo 160 mục (120 từ + 40 mẫu câu) phát hiện 11 lỗi (6,9%: 7 thanh điệu, 4 nghĩa) → Sửa sạch còn 0 lỗi trong ngày 5.',
+          'Khó thống nhất cách dịch tiếng Việt: 9 từ/cụm có từ 2 cách dịch trở lên → Lập glossary chung 24 mục, duyệt 14/17 góp ý ưu tiên nghĩa tự nhiên trong giao tiếp hằng ngày.',
+          '2 nhiệm vụ trễ 1 ngày do cập nhật trạng thái Jira chậm & trùng lịch học → Nhắc trực tiếp trên Messenger và đặt hạn nội bộ sớm hơn hạn chốt 1 ngày; không còn nhiệm vụ nào trễ sau ngày 5.',
+        ],
+        rubricNote: 'Đầy đủ số liệu thực tế 7 ngày, 4 công cụ phân tách chức năng, nhật ký hoạt động, phân tích 3 khó khăn & 4 ảnh chụp minh chứng · Đính kèm BT_Bai_4_HopTacTrucTuyen.pdf.',
+      },
+      en: {
+        kicker: 'TASK 4 · UNIT 4.4 · DIGITAL COMMUNICATION & COLLABORATION',
+        title: 'Online Team Collaboration: “汉语学习之旅 – Chinese Learning Journey” (HSK 1–3)',
+        shortDesc: 'Coordinated a 4-member team across 7 days via Jira (14 tasks), WPS Office (17 comments), MEGA (8 folders, 36 files) & Messenger to deliver an HSK 1–3 toolkit.',
+        subtitle: 'Individual Collaboration Report · Role: Nghiem Thi Hong Nhung (Coordinator)',
+        objective: 'Deliver a beginner HSK 1–3 Chinese learning toolkit within 7 days: 120 vocabulary items (4 themes), 40 sentence patterns (Hanzi–Pinyin–meaning), 8 short dialogues, 10 grammar points with 20 examples and 30 exercises. Individual targets: ≥5 discussions, ≥3 Jira updates, >10 interactions, 100% MEGA naming compliance.',
+        kpis: [
+          { val: '14', label: 'Jira Tasks' },
+          { val: '12/14', label: 'On-Time Rate' },
+          { val: '16', label: 'Discussions' },
+          { val: '42', label: 'Interactions' },
+          { val: '9', label: 'Jira Updates' },
+          { val: '36', label: 'MEGA Files' },
+          { val: '120', label: 'HSK 1–3 Words' },
+          { val: '40', label: 'Sentence Patterns' },
+        ],
+        ecosystem: [
+          'Jira (Task Tracking — 3/5 usability): 3-column To Do / In Progress / Done board managing 14 tasks (12/14 on time, 2 delayed by 1 day); 9 personal status updates.',
+          'WPS Office (Co-Authoring — 4/5): 4 core files across 3 versions (v1–v3), 17 inline comments; standardized on a single font to fix Pinyin diacritic glitches (ǖ, ǚ).',
+          'MEGA (Storage & Permissions — 4/5): Two-tier 8-folder structure housing 36 files under YYYYMMDD_DocName_Author_Version (36/36 compliant after renaming 5 files on Day 6); read-only lock on Final & Evidence folders.',
+          'Messenger (Team Comms — 5/5): 4-member group chat, 16 discussions, 42 personal interactions, two 30-minute group calls (Days 1 & 5), and 5 pinned summary decisions.',
+        ],
+        teamHeaders: ['Member', 'Primary Responsibilities', 'Timeline', 'Deliverables', 'Jira Tasks'],
+        teamRows: [
+          ['Nghiem Thi Hong Nhung (Coordinator)', 'Coordination; structure; Family & School vocab/patterns; final QA & editing', 'Days 1–7', 'Outline; 60 words & 24 patterns (Hanzi–Pinyin–VI)', '5'],
+          ['Nguyen Thi Ngoc Nhi', 'Family & School situational dialogues', 'Days 2–4', '8 short dialogues (4 family, 4 school)', '3'],
+          ['Luu Thao Nguyen', 'Basic grammar explanations & examples', 'Days 3–5', '10 grammar points, 20 examples', '3'],
+          ['Le Ha Linh Nhi', 'Shopping & Dining topics + practice exercises', 'Days 3–5', '60 words, 16 patterns, 30 exercises', '3'],
+        ],
+        megaTreeTitle: 'MEGA Cloud > HAN_YU_LEARNING_JOURNEY/  (8 folders · 36 files)',
+        megaTreeText: `HAN_YU_LEARNING_JOURNEY/
+├── 01_KeHoach/               Plans, delegation, minutes (3 files)
+├── 02_TaiLieuThamKhao/       Vetted references (4 files)
+├── 03_TuVung_MauCau/         Vocab & patterns – Hong Nhung (6 files)
+├── 04_HoiThoai/              Situational dialogues (3 files)
+├── 05_NguPhap/               Core grammar (3 files)
+├── 06_BaiTap/                Practice exercises (3 files)
+├── 07_SanPhamHoanChinh/      Final package – View-Only (2 files)
+└── 08_MinhChung/             Evidence screenshots – View-Only (12 files)`,
+        logHeaders: ['Day', 'Personal Actions (Hong Nhung)', 'Tools', 'Daily Metrics', 'Outcome & Evidence'],
+        logRows: [
+          ['Day 1', 'Created Jira project (14 tasks), onboarded 3 teammates, delegated roles', 'Jira, Messenger', 'Disc: 3 · Int: 8 · Jira: 2', 'Role alignment via 30m call; Jira board screenshot'],
+          ['Day 2', 'Proposed 5 references; built 8 MEGA folders', 'MEGA, Messenger', 'Disc: 2 · Int: 5 · Jira: 1', '4/5 sources selected; MEGA folder tree'],
+          ['Day 3', 'Drafted 60 words and 24 sentence patterns', 'WPS, Jira', 'Disc: 3 · Int: 7 · Jira: 2', 'File v1; unified tone-marked Pinyin standard'],
+          ['Day 4', 'Audited Hanzi–Pinyin across 120 words & 40 patterns', 'WPS, Messenger', 'Disc: 2 · Int: 5 · Jira: 1', 'Caught 11 errors (7 tone, 4 meaning); WPS comments'],
+          ['Day 5', 'Consolidated 17 review comments, edited translations', 'WPS, Messenger, Jira', 'Disc: 3 · Int: 8 · Jira: 1', 'Accepted 14/17; finalized 24-term glossary; v2'],
+          ['Day 6', 'Finalized layout; organized 36 files & renamed 5 non-compliant files', 'WPS, MEGA', 'Disc: 1 · Int: 4 · Jira: 1', 'Final v3; 36/36 naming compliance; permissions set'],
+          ['Day 7', 'Authored individual report; archived 12 screenshots; closed 14 tasks', 'Messenger, MEGA', 'Disc: 2 · Int: 5 · Jira: 1', 'Exceeded all 3 personal KPIs (16/5, 9/3, 42/10)'],
+        ],
+        evidences: [
+          { src: 'assets/evidence/b4_img1_1471x674.jpg', caption: 'Evidence 1: Jira Board (14 tasks across To Do / In Progress / Done)' },
+          { src: 'assets/evidence/b4_img2_1471x828.jpg', caption: 'Evidence 2: Messenger Group Call (30:12) aligning team roles' },
+          { src: 'assets/evidence/b4_img3_1471x828.jpg', caption: 'Evidence 3: 8-folder MEGA cloud repository for 汉语学习之旅' },
+          { src: 'assets/evidence/b4_img4_1121x1001.jpg', caption: 'Evidence 4: Messenger discussion on 3rd-tone sandhi & pinned decision summary' },
+        ],
+        challenges: [
+          'Hanzi/Pinyin/Tone errors: Cross-checking 160 items caught 11 errors (6.9%: 7 tones, 4 meanings) — all resolved to 0 errors on Day 5.',
+          'Vietnamese translation consistency: Resolved 9 ambiguous phrases via a shared 24-term glossary prioritizing natural everyday expressions.',
+          '2 tasks delayed by 1 day: Mitigated via direct Messenger reminders and setting internal deadlines 1 day ahead of official due dates.',
+        ],
+        rubricNote: 'Complete 7-day quantitative metrics, 4-tool separation, activity log, 3 resolved hurdles & 4 screenshots · Linked to BT_Bai_4_HopTacTrucTuyen.pdf.',
+      },
+      zh: {
+        kicker: '作业四 · 第4.4节 · 数字沟通与在线协作',
+        title: '在线团队协作实战：《汉语学习之旅》初阶教材项目（HSK 1–3）',
+        shortDesc: '担任协调员带领4人小组在7天内联动Jira（14任务）、WPS（17批注）、MEGA（8目录36文件）与Messenger交付HSK 1–3学习包。',
+        subtitle: '在线团队协作个人报告 · 角色：严氏红绒（项目协调员）',
+        objective: '7天内为汉语初学者打造HSK 1–3实用学习包：120个词汇（四大主题）、40个常用句型、8段情景对话、10个基础语法点配20例句与30道练习题。个人指标：讨论≥5次、Jira更新≥3次、互动>10次、MEGA命名100%达标。',
+        kpis: [
+          { val: '14', label: 'Jira 任务' },
+          { val: '12/14', label: '按期完成' },
+          { val: '16', label: '讨论次数' },
+          { val: '42', label: '个人互动' },
+          { val: '9', label: 'Jira 更新' },
+          { val: '36', label: 'MEGA 文件' },
+          { val: '120', label: 'HSK 1–3词汇' },
+          { val: '40', label: '常用句型' },
+        ],
+        ecosystem: [
+          'Jira（任务管理 · 易用性3/5）：三栏看板追踪14项任务（12/14按期，2项延后1天），个人更新状态9次。',
+          'WPS Office（文档协同 · 4/5）：4份核心文档迭代v1–v3，累计17条审校批注，统一字体解决ǖ、ǚ拼音乱码。',
+          'MEGA（云端归档 · 4/5）：二级8目录共36个文件，严格执行 YYYYMMDD_文档名_负责人_版本 规则，终稿与实证目录设为只读权限。',
+          'Messenger（即时沟通 · 5/5）：4人小组群16次专题讨论、42次互动、2次30分钟群组通话及5条置顶决议纪要。',
+        ],
+        teamHeaders: ['成员', '核心职责', '周期', '交付成果', 'Jira任务数'],
+        teamRows: [
+          ['严氏红绒（协调员）', '统筹协调、框架设计、家庭/学校词汇句型及终稿审校', '第1–7天', '总纲；60词与24句型（汉字–拼音–越译）', '5'],
+          ['阮氏玉儿', '家庭与校园场景汉语对话编写', '第2–4天', '8段情景对话（家庭4、校园4）', '3'],
+          ['刘草元', '基础语法梳理与例句编写', '第3–5天', '10个语法点、20条例句', '3'],
+          ['黎河灵儿', '购物与饮食主题及巩固练习题', '第3–5天', '60词、16句型、30道练习题', '3'],
+        ],
+        megaTreeTitle: 'MEGA Cloud > HAN_YU_LEARNING_JOURNEY/  （8目录 · 36文件）',
+        megaTreeText: `HAN_YU_LEARNING_JOURNEY/
+├── 01_KeHoach/               项目计划、分工与纪要（3文件）
+├── 02_TaiLieuThamKhao/       参考资料（4文件）
+├── 03_TuVung_MauCau/         词汇与句型——红绒负责（6文件）
+├── 04_HoiThoai/              情景对话（3文件）
+├── 05_NguPhap/               基础语法（3文件）
+├── 06_BaiTap/                练习题库（3文件）
+├── 07_SanPhamHoanChinh/      终稿合集——只读权限（2文件）
+└── 08_MinhChung/             过程截图实证——只读权限（12文件）`,
+        logHeaders: ['日期', '个人工作记录（红绒）', '使用工具', '当日数据', '成果与实证'],
+        logRows: [
+          ['第1天', '建立Jira项目与14项任务，邀请成员并发送分工', 'Jira, Messenger', '讨论3 · 互动8 · Jira 2', '30分钟视频会议定岗；Jira看板截图'],
+          ['第2天', '推荐5份参考资料；搭建8个MEGA目录', 'MEGA, Messenger', '讨论2 · 互动5 · Jira 1', '小组采纳4/5资料；MEGA目录截图'],
+          ['第3天', '撰写60词与24句型初稿', 'WPS, Jira', '讨论3 · 互动7 · Jira 2', '产出v1；统一声调符号标注规则'],
+          ['第4天', '交叉核验120词与40句型汉字拼音', 'WPS, Messenger', '讨论2 · 互动5 · Jira 1', '查出11处误差（7声调、4释义）；WPS批注图'],
+          ['第5天', '汇总17条意见并润色译文', 'WPS, Messenger, Jira', '讨论3 · 互动8 · Jira 1', '采纳14条、保留3条；定稿24词术语表；v2'],
+          ['第6天', '定版排版；整理36个文件并更正5个违规文件名', 'WPS, MEGA', '讨论1 · 互动4 · Jira 1', '终稿v3；36/36命名全达标；配置权限'],
+          ['第7天', '完成个人报告、整理12张实证图并关闭14项任务', 'Messenger, MEGA', '讨论2 · 互动5 · Jira 1', '个人三项指标全部超额达标（16/5, 9/3, 42/10）'],
+        ],
+        evidences: [
+          { src: 'assets/evidence/b4_img1_1471x674.jpg', caption: '实证1：Jira项目看板（14项任务 · To Do / In Progress / Done）' },
+          { src: 'assets/evidence/b4_img2_1471x828.jpg', caption: '实证2：Messenger四人群组会议（30:12）统一分工与计划' },
+          { src: 'assets/evidence/b4_img3_1471x828.jpg', caption: '实证3：MEGA云端8大项目目录结构' },
+          { src: 'assets/evidence/b4_img4_1121x1001.jpg', caption: '实证4：Messenger讨论三声变调与置顶结论纪要' },
+        ],
+        challenges: [
+          '汉字、拼音与声调易错：核校160条词句共排查11处错误（错误率6.9%，含7处声调、4处释义），第5天全部清零。',
+          '越语翻译口径不统一：建立24条共用术语表（Glossary），优先采用日常自然表达，确保双语一致性。',
+          '2项任务因更新滞后延误1天：通过Messenger及时提醒并将内部截止期提前1天，第5天后实现零延期。',
+        ],
+        rubricNote: '详实呈现7日协同数据、四工具分工、日志追踪与4张真实截图 · 直链 BT_Bai_4_HopTacTrucTuyen.pdf。',
+      },
+    },
+
+    /* ======================================================================
+       BÀI 5 — MỤC 5.4: SÁNG TẠO NỘI DUNG SỐ VỚI AI (bt bài 5.pdf)
+       ====================================================================== */
+    {
+      id: 5,
+      seal: '伍',
+      code: 'Bài 5 · Mục 5.4',
+      pdfUrl: 'assets/docs/BT_Bai_5_SangTaoNoiDungAI.pdf',
+      metaDate: '11/2026',
+      metaClass: 'QH2026.C4 · VNU1001.01',
+      vi: {
+        kicker: 'BÀI 5 · MỤC 5.4 · SÁNG TẠO NỘI DUNG SỐ VỚI AI TẠO SINH',
+        title: 'Trực Quan Hóa Hệ Thống Bổ Ngữ Kết Quả & Bổ Ngữ Khả Năng (结果补语 · 可能补语)',
+        shortDesc: 'Phối hợp ChatGPT-4o, Gemini Advanced, Grok 2 và Canva thiết kế Infographic Poster A4 ngữ pháp tiếng Hán; giảm tỷ lệ AI từ 80% (Draft 1) xuống 41,5% (SV 58,5%).',
+        subtitle: 'Báo cáo Chương 5 – Bài tập 2 (Mục 5.4) · MSSV: 26041541 · Khóa QH2026.C4 · Hà Nội, 11/2026',
+        objective: 'Phối hợp 3 công cụ AI tạo sinh (ChatGPT-4o, Gemini Advanced, Grok 2) cùng Canva (thao tác thủ công) để chuyển hóa điểm ngữ pháp tiếng Hán trừu tượng — Bổ ngữ kết quả (结果补语) và Bổ ngữ khả năng (可能补语) — thành Infographic Poster khổ dọc A4 học thuật chuẩn xác, đồng thời giảm đóng góp của AI từ ~80% (Draft 1) xuống dưới 45% (sản phẩm cuối 41,5%).',
+        contribution: {
+          draft1Ai: 80,
+          finalAi: 41.5,
+          finalHuman: 58.5,
+          headers: ['Khía cạnh (trọng số)', 'AI – Draft 1', 'AI – Bản cuối', 'Can thiệp chủ động của sinh viên'],
+          rows: [
+            ['Nội dung ngữ pháp (40%)', '95%', '40%', 'Rút gọn, sửa ví dụ sai ngữ cảnh, đối chiếu giáo trình Lưu Nguyệt Hoa & ULIS'],
+            ['Cấu trúc & ma trận (30%)', '80%', '45%', 'Tái cấu trúc ma trận 4 tiêu chí và quy trình thực hành 5 bước'],
+            ['Thiết kế & hình ảnh (30%)', '60%', '40%', 'Tự chọn bảng màu, hệ thống icon và dàn trang thủ công trên Canva'],
+            ['Tổng AI (có trọng số)', '80%', '41,5%', 'Sinh viên đóng góp ≈ 58,5% (Đạt mục tiêu AI < 45%)'],
+          ],
+        },
+        toolsHeaders: ['Công cụ', 'Vai trò trong quy trình', 'Kỹ thuật Prompt chính', 'Đánh giá ưu – nhược điểm (Thang 5)'],
+        toolsRows: [
+          ['ChatGPT-4o', 'Dựng khung logic & kịch bản 4 khối Infographic', 'Role Prompting + ràng buộc đúng 4 khối & tinh chỉnh tối đa 60 từ/khối', 'Cấu trúc 5/5 · Tin cậy 4/5 · Thị giác 2/5. Mạnh về cấu trúc nhưng nháp đầu dài (mật độ chữ >70%).'],
+          ['Gemini Advanced', 'Gợi ý dữ liệu tham khảo & phân tầng bố cục ma trận', 'Role Prompting + vòng 2 yêu cầu cung cấp tác giả/năm/tạp chí/trang', 'Cấu trúc 3/5 · Tin cậy 2/5 · Thị giác 3/5. Gợi ý bố cục hay nhưng số liệu thiếu nguồn gốc có nguy cơ ảo giác → chỉ gắn nhãn tham khảo.'],
+          ['Grok 2', 'Tạo hình 3D Isometric ý tưởng & phản biện bố cục chữ Z', 'Mô tả không gian thư phòng Hán ngữ 3D + vòng 2 bỏ chữ trong ảnh', 'Cấu trúc 4/5 · Tin cậy 3/5 · Thị giác 5/5. Giàu cảm xúc thị giác nhưng chữ Hán AI vẽ dễ sai nét → không dùng trực tiếp, tự nhập Hán tự.'],
+          ['Canva (Thủ công)', 'Dàn trang Draft 1, Draft 2 và hoàn thiện Poster A4 cuối', 'Thao tác thiết kế thủ công của sinh viên (không tính là công cụ AI)', 'Tối ưu bảng màu, icon, ma trận đối chiếu và kiểm soát 100% chính tả Hán – Pinyin – Việt.'],
+        ],
+        grammarBox: 'Nội dung ngữ pháp cốt lõi (sinh viên tự đối chiếu giáo trình): Bổ ngữ kết quả có cấu trúc V + C thuật lại kết quả đã xảy ra (我看懂了); bổ ngữ khả năng chèn 得/不 giữa V và C đánh giá khả năng theo điều kiện khách quan (我看得懂 / 看不懂); phủ định của bổ ngữ kết quả dùng 没(有), của bổ ngữ khả năng dùng 不. Sửa 3 lỗi giao thoa Hán–Việt: *我没看得懂 → 我没看懂 / 我看不懂; *昨天我听得懂他的话 → 昨天我听懂了他的话; 这里抽不了烟 (không hút được) ≠ 这里不能抽烟 (cấm hút).',
+        artworks: [
+          { src: 'assets/evidence/b5_img1_1917x822.jpg', caption: 'Hình 1: Prompt & kịch bản 4 khối học thuật trên ChatGPT (GPT-4o)' },
+          { src: 'assets/evidence/b5_img2_1917x767.jpg', caption: 'Hình 2: Truy vấn dữ liệu tham khảo & phân tầng bố cục trên Gemini Advanced' },
+          { src: 'assets/evidence/b5_img3_1672x941.jpg', caption: 'Hình 3: Ý tưởng hình 3D Isometric & góp ý luồng đọc chữ Z trên Grok 2' },
+          { src: 'assets/evidence/b5_img4_1672x941.jpg', caption: 'Hình 4: Draft 1 trên Canva — Bản nháp nặng chữ phụ thuộc AI (≈ 80%) kèm phản biện' },
+          { src: 'assets/evidence/b5_img5_1672x941.jpg', caption: 'Hình 5: Draft 2 trên Canva — Bản trung gian bổ sung bảng ma trận đối chiếu' },
+          { src: 'assets/evidence/b5_img6_1672x941.jpg', caption: 'Hình 6: Sản phẩm cuối — Final Infographic Poster A4 hoàn thiện (AI 41,5% · Sinh viên 58,5%)' },
+        ],
+        ethicsPoints: [
+          'AI là trợ lý chứ không phải tác giả: Quy trình sáng tạo đảo ngược — AI cho bản nháp nhanh, sinh viên đóng vai trò biên tập, phản biện, kiểm chứng giáo trình (Lưu Nguyệt Hoa 2001, Lữ Thúc Tương 1999, ULIS 2023, CLEC 2021).',
+          'Kiểm soát ảo giác & bản quyền: Không dùng số liệu thiếu nguồn gốc làm căn cứ khoa học; không lấy nguyên hình AI có chữ Hán lỗi nét vào sản phẩm cuối.',
+          'Minh bạch liêm chính học thuật: Kê khai đầy đủ vai trò ChatGPT-4o, Gemini Advanced, Grok 2 và Canva, chịu trách nhiệm hoàn toàn về tính chính xác của poster A4.',
+        ],
+        rubricNote: 'Đầy đủ 2 vòng prompt cho 3 công cụ AI, công thức giảm AI 80% → 41,5%, 6 hình tiến hóa thực tế & 8 tài liệu tham khảo · Đính kèm BT_Bai_5_SangTaoNoiDungAI.pdf.',
+      },
+      en: {
+        kicker: 'TASK 5 · UNIT 5.4 · GENERATIVE AI DIGITAL CONTENT CREATION',
+        title: 'Visualizing Chinese Resultative & Potential Complements (结果补语 · 可能补语)',
+        shortDesc: 'Orchestrated ChatGPT-4o, Gemini Advanced, Grok 2 & manual Canva design to craft an A4 grammar infographic; cut AI share from 80% (Draft 1) to 41.5% (Student 58.5%).',
+        subtitle: 'Chapter 5 – Task 2 Report (Unit 5.4) · ID: 26041541 · QH2026.C4 · Nov 2026',
+        objective: 'Coordinate three generative AI tools (ChatGPT-4o, Gemini Advanced, Grok 2) alongside manual Canva design to transform an abstract Modern Chinese grammar topic—Resultative (结果补语) and Potential Complements (可能补语)—into a rigorous vertical A4 infographic while lowering AI contribution from 80% (Draft 1) to below 45% (Final: 41.5%).',
+        contribution: {
+          draft1Ai: 80,
+          finalAi: 41.5,
+          finalHuman: 58.5,
+          headers: ['Dimension (Weight)', 'AI – Draft 1', 'AI – Final', 'Student Intervention'],
+          rows: [
+            ['Grammar Content (40%)', '95%', '40%', 'Condensed text, fixed examples, verified against Liu Yuehua & ULIS textbooks'],
+            ['Structure & Matrix (30%)', '80%', '45%', 'Rebuilt 4-criterion matrix & 5-step practice workflow'],
+            ['Design & Visuals (30%)', '60%', '40%', 'Custom palette, icons, and manual Canva layout'],
+            ['Weighted AI Total', '80%', '41.5%', 'Student Contribution ≈ 58.5% (Target AI < 45% achieved)'],
+          ],
+        },
+        toolsHeaders: ['Tool', 'Workflow Role', 'Prompt Strategy', 'Critical Evaluation (5-pt Scale)'],
+        toolsRows: [
+          ['ChatGPT-4o', 'Logical framing & 4-block infographic script', 'Role Prompting + strict 4-block & ≤60-word refinement', 'Structure 5/5 · Reliability 4/5 · Visual 2/5. Strong adherence but verbose initial draft (>70% text).'],
+          ['Gemini Advanced', 'Reference data & visual hierarchy ideas', 'Role Prompting + Round-2 source/page verification check', 'Structure 3/5 · Reliability 2/5 · Visual 3/5. Uncited statistics pose hallucination risk → excluded from scientific claims.'],
+          ['Grok 2', '3D Isometric visual concept & Z-pattern critique', 'Detailed 3D study room prompt + Round-2 text removal', 'Structure 4/5 · Reliability 3/5 · Visual 5/5. Inspiring palette/layout, but AI-drawn Hanzi strokes err → inspiration only.'],
+          ['Canva (Manual)', 'Draft 1, Draft 2 & Final A4 Poster', 'Manual student design (non-AI authorship)', 'Full typography, Hanzi/Pinyin accuracy, and cohesive visual hierarchy.'],
+        ],
+        grammarBox: 'Verified Core Grammar: Resultative Complements (V + C) express completed results (我看懂了); Potential Complements insert 得/不 (V + 得/不 + C) for objective feasibility (我看得懂/看不懂). Negation uses 没(有) for resultative and 不 for potential. Common Sino-Vietnamese interference fixes: *我没看得懂 → 我没看懂 / 我看不懂; *昨天我听得懂他的话 → 昨天我听懂了他的话; 这里抽不了烟 ≠ 这里不能抽烟 (prohibition).',
+        artworks: [
+          { src: 'assets/evidence/b5_img1_1917x822.jpg', caption: 'Fig. 1: 4-block academic script prompt on ChatGPT (GPT-4o)' },
+          { src: 'assets/evidence/b5_img2_1917x767.jpg', caption: 'Fig. 2: Reference query & layout hierarchy on Gemini Advanced' },
+          { src: 'assets/evidence/b5_img3_1672x941.jpg', caption: 'Fig. 3: 3D Isometric concept & Z-flow critique on Grok 2' },
+          { src: 'assets/evidence/b5_img4_1672x941.jpg', caption: 'Fig. 4: Draft 1 on Canva — Text-heavy AI-dependent draft (≈80%)' },
+          { src: 'assets/evidence/b5_img5_1672x941.jpg', caption: 'Fig. 5: Draft 2 on Canva — Intermediate refinement with contrast matrix' },
+          { src: 'assets/evidence/b5_img6_1672x941.jpg', caption: 'Fig. 6: Final Infographic Poster A4 (AI 41.5% · Student 58.5%)' },
+        ],
+        ethicsPoints: [
+          'AI as assistant, not author: Reversed creative workflow where AI drafts quickly and the student verifies, edits, and cross-checks authoritative Chinese grammar references (Liu Yuehua 2001, Lu Shuxiang 1999, ULIS 2023, CLEC 2021).',
+          'Hallucination & copyright control: Unsourced statistics never presented as scientific proof; AI-drawn Hanzi images used only for color/layout inspiration.',
+          'Full disclosure: Declared roles of ChatGPT-4o, Gemini Advanced, Grok 2, and Canva under VNU academic integrity standards.',
+        ],
+        rubricNote: 'Two prompt rounds across 3 AI models, weighted AI reduction 80% → 41.5%, 6 evolution screenshots & 8 references · Linked to BT_Bai_5_SangTaoNoiDungAI.pdf.',
+      },
+      zh: {
+        kicker: '作业五 · 第5.4节 · 生成式AI赋能数字内容创作',
+        title: '生成式AI可视化现代汉语结果补语与可能补语（结果补语 · 可能补语）',
+        shortDesc: '协同ChatGPT-4o、Gemini Advanced、Grok 2与Canva手工精修打造A4语法信息图，AI贡献占比由初稿80%降至终稿41.5%（学生主导58.5%）。',
+        subtitle: '第五章作业二报告（第5.4节）· 学号：26041541 · QH2026.C4 · 2026年11月',
+        objective: '分工协同三款生成式AI工具（ChatGPT-4o、Gemini Advanced、Grok 2）及Canva手工排版，将越南学习者易混淆的现代汉语结果补语与可能补语转化为清晰直观的竖版A4学术信息图，并将AI贡献度由初稿80%降至45%以下（终稿41.5%）。',
+        contribution: {
+          draft1Ai: 80,
+          finalAi: 41.5,
+          finalHuman: 58.5,
+          headers: ['维度（权重）', 'AI – 初稿1', 'AI – 终稿', '学生自主干预与精修'],
+          rows: [
+            ['语法内容（40%）', '95%', '40%', '精简文字、纠偏例句并对照刘月华、吕叔湘与ULIS权威教材'],
+            ['结构与矩阵（30%）', '80%', '45%', '重构四维对比矩阵与五步实操流程'],
+            ['设计与视觉（30%）', '60%', '40%', '自主配色、配图与Canva手工排版'],
+            ['加权AI总占比', '80%', '41.5%', '学生贡献 ≈ 58.5%（达成AI < 45%目标）'],
+          ],
+        },
+        toolsHeaders: ['工具', '流程角色', '核心提示词策略', '成效自评（5分制）'],
+        toolsRows: [
+          ['ChatGPT-4o', '搭建逻辑框架与四模块脚本', '角色设定 + 严格限定4模块及每块≤60词', '结构5/5 · 可信4/5 · 视觉2/5。遵循结构极佳，但初稿偏冗长。'],
+          ['Gemini Advanced', '参考数据与矩阵层级建议', '角色设定 + 第二轮追问作者/年份/期刊页码', '结构3/5 · 可信2/5 · 视觉3/5。统计数字缺原始出处存在幻觉风险，不作科学依据。'],
+          ['Grok 2', '3D等距视觉构想与Z字版式评议', '中式数字书房3D描述 + 第二轮去除图中文字', '结构4/5 · 可信3/5 · 视觉5/5。视觉富感染力，但AI绘汉字易错笔，仅作灵感参考。'],
+          ['Canva（手工）', '初稿1、初稿2与终版A4海报精修', '学生全程手工排版（不计入AI占比）', '精准掌控全部汉字、拼音、越译与学术美感。'],
+        ],
+        grammarBox: '核心语法核校：结果补语（V + C）陈述已发生的结果（我看懂了）；可能补语插入得/不（V + 得/不 + C）评估客观可能性（我看得懂/看不懂）；否定形式分别用“没(有)”与“不”。典型越汉负迁移纠错：*我没看得懂 → 我没看懂 / 我看不懂；*昨天我听得懂他的话 → 昨天我听懂了他的话；这里抽不了烟 ≠ 这里不能抽烟（表示禁止）。',
+        artworks: [
+          { src: 'assets/evidence/b5_img1_1917x822.jpg', caption: '图1：ChatGPT（GPT-4o）四模块学术信息图脚本提示词' },
+          { src: 'assets/evidence/b5_img2_1917x767.jpg', caption: '图2：Gemini Advanced 检索参考信息与布局分层' },
+          { src: 'assets/evidence/b5_img3_1672x941.jpg', caption: '图3：Grok 2 生成3D等距书房视觉构想与Z字动线建议' },
+          { src: 'assets/evidence/b5_img4_1672x941.jpg', caption: '图4：Canva Draft 1 — 高度依赖AI的文字密集型初稿（≈80%）' },
+          { src: 'assets/evidence/b5_img5_1672x941.jpg', caption: '图5：Canva Draft 2 — 引入对比矩阵的迭代中间稿' },
+          { src: 'assets/evidence/b5_img6_1672x941.jpg', caption: '图6：最终成品 — Final Infographic Poster A4（AI 41.5% · 学生 58.5%）' },
+        ],
+        ethicsPoints: [
+          'AI是助手而非作者：创作流程逆转为“AI出初稿—学生做审校、核对权威教材与视觉重构”，专业判断决定最终价值。',
+          '严防幻觉与版权隐患：无出处统计绝不写入正稿，AI含错字图像仅作色彩布局启发。',
+          '恪守河内国家大学学术诚信规范：如实声明ChatGPT-4o、Gemini、Grok 2与Canva分工并承担全部署名责任。',
+        ],
+        rubricNote: '完整记录三款AI双轮迭代、AI占比80%→41.5%计算表、6张演变实图及8篇参考文献 · 直链 BT_Bai_5_SangTaoNoiDungAI.pdf。',
+      },
+    },
+
+    /* ======================================================================
+       BÀI 6 — MỤC 6.4: SỬ DỤNG AI CÓ TRÁCH NHIỆM (bt bài 6.pdf)
+       ====================================================================== */
+    {
+      id: 6,
+      seal: '陸',
+      code: 'Bài 6 · Mục 6.4',
+      pdfUrl: 'assets/docs/BT_Bai_6_AICoTrachNhiem.pdf',
+      metaDate: '06/12/2026',
+      metaClass: 'QHF1 / QH2026 · VNU1001 1',
+      vi: {
+        kicker: 'BÀI 6 · MỤC 6.4 · AN TOÀN VÀ LIÊM CHÍNH HỌC THUẬT TRONG MÔI TRƯỜNG SỐ',
+        title: 'Sử Dụng AI Có Trách Nhiệm Trong Học Tập & Nghiên Cứu',
+        shortDesc: 'Phân tích Thông tư 49/2026/TT-BGDĐT & chính sách ĐHQGHN/ULIS/UEH, nhật ký 4 lượt dùng Claude minh bạch (AI 20%), Bộ 7 nguyên tắc cá nhân & Infographic hoàn chỉnh.',
+        subtitle: 'Báo cáo Bài tập 4 (Mục 6.4) · MSSV: 26041541 · Lớp QHF1/QH2026 · Hà Nội, 06/12/2026',
+        objective: 'Nghiên cứu khung chính sách về ứng dụng AI trong giáo dục đại học (Thông tư 49/2026/TT-BGDĐT, ĐHQGHN, ULIS, UEH), thực hành viết bài luận 500 từ tiếng Anh “Responsible use of AI in language learning” với sự hỗ trợ minh bạch của Claude (AI ~20%, sinh viên ~80%), phân tích 3 nhóm vấn đề đạo đức, xây dựng Bộ 7 nguyên tắc cá nhân và thiết kế Infographic trực quan.',
+        policyHeaders: ['Cơ sở / Cơ quan', 'Văn bản / Định hướng', 'Mức độ cho phép AI', 'Yêu cầu minh bạch'],
+        policyRows: [
+          ['Bộ GD&ĐT', 'Thông tư 49/2026/TT-BGDĐT (hiệu lực 15/8/2026)', 'Cho phép như công cụ hỗ trợ; cấm dùng để gian lận (6 nhóm hành vi vi phạm)', 'Công bố việc dùng AI khi có yêu cầu'],
+          ['ĐHQGHN (VNU)', 'Học phần bắt buộc Công nghệ số & AI (từ 2025); quy định liêm chính', 'Khuyến khích dùng có trách nhiệm, không lệ thuộc, đề cao tư duy độc lập', 'Bảo đảm liêm chính và đạo đức khi ứng dụng'],
+          ['Trường ĐH Ngoại ngữ (ULIS)', 'Chuyên đề AI Companion (6 buổi, ULIS Stars 11/2025); quy định ĐHQGHN', 'Không cấm; tuân thủ yêu cầu từng học phần và nghiên cứu VNU JFS', 'Theo yêu cầu giảng viên và tự chủ động khai báo'],
+          ['ĐH Kinh tế TP.HCM (UEH – tham khảo)', 'Quy định kiểm soát đạo văn và sử dụng AI trong sản phẩm học thuật', 'Phân biệt rõ AI hỗ trợ (chính tả, dịch) và AI tạo sinh', 'Khai báo công cụ, mục đích, phạm vi; chịu trách nhiệm hoàn toàn'],
+        ],
+        promptLogHeaders: ['Lượt tương tác', 'Prompt đã sử dụng với Claude', 'Tóm lược đầu ra & Kiểm chứng của sinh viên'],
+        promptLogRows: [
+          ['Lượt 1: Gợi ý hướng triển khai', '“Tôi là sinh viên đại học ngoại ngữ, cần viết bài luận ~500 từ tiếng Anh về ‘Responsible use of AI in language learning’. Gợi ý 3–4 khía cạnh và nêu lý do. CHƯA viết nội dung bài.”', 'AI đề xuất 4 khía cạnh (lợi ích, rủi ro, liêm chính, vai trò người học & nhà trường) → Sinh viên chọn lọc 3 ý phù hợp giới hạn 500 từ.'],
+          ['Lượt 2: Góp ý dàn ý', '“Dưới đây là dàn ý do tôi tự lập: [dán dàn ý]. Nhận xét tính logic, chỉ ra phần thiếu hoặc lặp. Không viết lại thành dàn ý mới.”', 'AI chỉ ra dàn ý mạch lạc nhưng thiếu phản biện và ví dụ cụ thể → Sinh viên tự bổ sung từ trải nghiệm học ngoại ngữ.'],
+          ['Lượt 3: Rà soát bản nháp', '“Đây là bản nháp của tôi: [dán bản nháp]. Liệt kê lỗi ngữ pháp, dùng từ và diễn đạt chưa tự nhiên kèm giải thích ngắn. KHÔNG viết lại cả đoạn.”', 'AI gợi ý sửa collocation & văn phong học thuật (say honestly → honestly disclose) → Sinh viên đối chiếu từ điển trước khi sửa.'],
+          ['Lượt 4: Phản biện lập luận', '“Đóng vai người phản biện, chỉ ra 3 điểm yếu trong lập luận của bài và đặt cho tôi 3 câu hỏi để tự cải thiện.”', 'AI chỉ ra lỗi khái quát hóa quá mức & thiếu ví dụ cụ thể → Sinh viên tự trả lời bằng quan điểm riêng (AI ~20%, SV ~80%).'],
+        ],
+        apaBox: 'Trích dẫn APA 7: Anthropic. (2026). Claude [Mô hình ngôn ngữ lớn]. https://claude.ai\nTuyên bố minh bạch: “Trong bài tập này, tác giả sử dụng Claude (truy cập ngày 06/12/2026) để gợi ý khía cạnh, góp ý dàn ý, rà soát lỗi ngữ pháp và phản biện lập luận. Toàn bộ dàn ý, bản nháp, lập luận và ví dụ do tác giả tự viết, kiểm chứng và chịu trách nhiệm.”',
+        boundaryHeaders: ['Hỗ trợ hợp lý (Được khuyến khích)', 'Gian lận học thuật (Vi phạm Thông tư 49)'],
+        boundaryRows: [
+          ['Gợi ý ý tưởng, giải thích khái niệm khó, rà soát lỗi diễn đạt', 'Nộp nội dung do AI viết như sản phẩm của riêng mình'],
+          ['Đặt câu hỏi phản biện để sinh viên tự hoàn thiện bài viết', 'Nhờ AI làm thay bài tập hoặc dùng AI trong thi/kiểm tra khi chưa được phép'],
+          ['Khai báo công cụ, thời điểm, mục đích và phạm vi sử dụng', 'Giấu việc dùng AI khi được yêu cầu công bố hoặc tạo trích dẫn giả'],
+        ],
+        principles: [
+          { num: 'Nguyên tắc 1', title: 'Tự nghĩ trước, hỏi AI sau', desc: 'Tự lập ý tưởng hoặc dàn ý trên giấy trước khi mở công cụ; dùng AI để mở rộng, không thay thế tư duy.' },
+          { num: 'Nguyên tắc 2', title: 'AI là trợ lý, không làm thay', desc: 'Không nộp nguyên văn đầu ra của AI; chỉ nhờ gợi ý, giải thích, rà soát và phản biện.' },
+          { num: 'Nguyên tắc 3', title: 'Kiểm chứng mọi thông tin quan trọng', desc: 'Đối chiếu số liệu, trích dẫn, quy định với giáo trình, bài báo hoặc văn bản gốc để tránh ảo giác trích dẫn.' },
+          { num: 'Nguyên tắc 4', title: 'Minh bạch và trích dẫn', desc: 'Ghi rõ công cụ, thời điểm, mục đích, phạm vi sử dụng AI và trích dẫn chuẩn theo APA 7.' },
+          { num: 'Nguyên tắc 5', title: 'Bảo vệ dữ liệu và quyền riêng tư', desc: 'Không đưa thông tin cá nhân, bài làm của bạn bè, đề thi hoặc tài liệu nội bộ lên công cụ AI công cộng.' },
+          { num: 'Nguyên tắc 6', title: 'Tuân thủ quy định và tôn trọng bản quyền', desc: 'Chủ động hỏi giảng viên về mức dùng AI cho phép; không dùng AI trong kiểm tra/thi khi chưa được phép.' },
+          { num: 'Nguyên tắc 7', title: 'Giữ và rèn năng lực của bản thân', desc: 'Dành thời gian luyện viết, nói, dịch không có AI; dùng AI để học thêm chứ không để học ít đi.' },
+        ],
+        infographic: { src: 'assets/evidence/b6_img6_1529x2048.jpg', caption: 'Hình 5: Infographic “Sử dụng AI có trách nhiệm trong học thuật” — 7 Nguyên tắc & Bảng Nên / Không nên dùng AI' },
+        evidences: [
+          { src: 'assets/evidence/b6_img2_954x850.jpg', caption: 'Minh chứng Lượt 1: Gợi ý 3–4 khía cạnh triển khai (CHƯA viết bài)' },
+          { src: 'assets/evidence/b6_img3_989x867.jpg', caption: 'Minh chứng Lượt 2: Nhận xét tính logic dàn ý tự lập (Không viết lại dàn ý mới)' },
+          { src: 'assets/evidence/b6_img4_934x860.jpg', caption: 'Minh chứng Lượt 3: Rà soát lỗi từ vựng & diễn đạt học thuật (KHÔNG viết lại cả đoạn)' },
+          { src: 'assets/evidence/b6_img5_933x850.jpg', caption: 'Minh chứng Lượt 4: Đóng vai phản biện chỉ ra 3 điểm yếu & 3 câu hỏi tự cải thiện' },
+        ],
+        rubricNote: 'Phân tích sâu Thông tư 49/2026 & chính sách ĐHQGHN/ULIS/UEH, nhật ký 4 lượt AI minh bạch, Bộ 7 nguyên tắc cá nhân & Infographic gốc · Đính kèm BT_Bai_6_AICoTrachNhiem.pdf.',
+      },
+      en: {
+        kicker: 'TASK 6 · UNIT 6.4 · DIGITAL SAFETY & ACADEMIC INTEGRITY',
+        title: 'Responsible Use of AI in Study and Academic Research',
+        shortDesc: 'Analyzed Circular 49/2026/TT-BGDĐT & VNU/ULIS/UEH policies, logged 4 transparent Claude turns (20% AI), authored 7 Personal Principles & completed Infographic.',
+        subtitle: 'Assignment 4 Report (Unit 6.4) · ID: 26041541 · QHF1/QH2026 · 06/12/2026',
+        objective: 'Review national and university AI policies (Circular 49/2026/TT-BGDĐT, VNU Hanoi, ULIS, UEH), write a 500-word English essay (“Responsible use of AI in language learning”) using Claude strictly as an advisor (~20% AI, ~80% student), examine ethical dilemmas, formulate 7 Personal Principles, and design a visual Infographic.',
+        policyHeaders: ['Institution', 'Policy / Direction', 'Permitted AI Scope', 'Transparency Requirement'],
+        policyRows: [
+          ['MOET (Vietnam)', 'Circular 49/2026/TT-BGDĐT (effective 15/8/2026)', 'Permitted as support tool; bans cheating & 6 integrity violation categories', 'Mandatory disclosure when required'],
+          ['VNU Hanoi', 'Mandatory VNU1001 AI course (2025+); integrity rules', 'Encourages responsible, non-dependent use & independent thinking', 'Uphold ethics & academic integrity'],
+          ['ULIS – VNU', 'AI Companion 6-session series (ULIS Stars 11/2025)', 'No blanket ban; follows course-specific lecturer policies', 'Follow lecturer guidelines & proactive disclosure'],
+          ['UEH (Reference)', 'Plagiarism & AI control regulations', 'Distinguishes assistive AI (spell/translate) vs generative AI', 'Declare tool, purpose, scope; full author liability'],
+        ],
+        promptLogHeaders: ['Turn', 'Prompt Sent to Claude', 'AI Output Summary & Student Verification'],
+        promptLogRows: [
+          ['Turn 1: Angle Brainstorm', '“Suggest 3–4 angles for a 500-word essay on Responsible use of AI in language learning. Do NOT write the essay.”', 'Proposed 4 angles (benefits, risks, integrity, institutional roles) → Student filtered to 3 core pillars.'],
+          ['Turn 2: Outline Review', '“Critique logic and gaps in my self-written outline. Do not rewrite the outline.”', 'Flagged missing counter-argument & examples → Student added personal language-learning experiences.'],
+          ['Turn 3: Draft Proofread', '“List grammar/wording issues with brief explanations. Do NOT rewrite whole paragraphs.”', 'Suggested academic collocations (e.g., honestly disclose) → Verified against dictionaries before editing.'],
+          ['Turn 4: Devil’s Advocate', '“Act as a critical reviewer: identify 3 weak arguments and ask 3 guiding questions.”', 'Highlighted overgeneralization & evidence gaps → Student answered independently (20% AI · 80% student).'],
+        ],
+        apaBox: 'APA 7 Citation: Anthropic. (2026). Claude [Large language model]. https://claude.ai\nTransparency Statement: “In this assignment, the author used Claude (accessed 06/12/2026) to brainstorm angles, review an outline, check grammar, and critique arguments. All outlines, drafts, arguments, and examples were authored, verified, and owned by the student.”',
+        boundaryHeaders: ['Acceptable Assistance', 'Academic Misconduct (Violates Circular 49)'],
+        boundaryRows: [
+          ['Brainstorming ideas, clarifying concepts, checking phrasing', 'Submitting AI-generated text as one’s own original work'],
+          ['Requesting critical questions to self-improve arguments', 'Delegating assignments to AI or using unauthorized AI in exams'],
+          ['Declaring tool, date, purpose, and scope transparently', 'Concealing AI usage when disclosure is required'],
+        ],
+        principles: [
+          { num: 'Principle 1', title: 'Think First, Ask AI Second', desc: 'Draft ideas and outlines independently before opening any AI tool; expand rather than replace thinking.' },
+          { num: 'Principle 2', title: 'AI as Assistant, Never Ghostwriter', desc: 'Never submit raw AI text; restrict AI to feedback, explanation, proofreading, and critique.' },
+          { num: 'Principle 3', title: 'Verify Every Crucial Claim', desc: 'Cross-check statistics, laws, and citations against primary sources to catch hallucinations.' },
+          { num: 'Principle 4', title: 'Transparency & Proper Citation', desc: 'Clearly declare tool, access date, purpose, and scope following APA 7 guidelines.' },
+          { num: 'Principle 5', title: 'Protect Privacy & Data Security', desc: 'Never upload personal data, peers’ work, exam papers, or internal materials to public AI.' },
+          { num: 'Principle 6', title: 'Respect Rules & Copyright', desc: 'Confirm allowed AI boundaries with lecturers; never use AI in unauthorized assessments.' },
+          { num: 'Principle 7', title: 'Preserve Core Human Skills', desc: 'Practice writing, speaking, and translating without AI so technology deepens—not weakens—ability.' },
+        ],
+        infographic: { src: 'assets/evidence/b6_img6_1529x2048.jpg', caption: 'Fig. 5: Infographic “Responsible Use of AI in Academia” — 7 Principles & Do/Don’t Matrix' },
+        evidences: [
+          { src: 'assets/evidence/b6_img2_954x850.jpg', caption: 'Turn 1 Evidence: Brainstorming essay angles without generating prose' },
+          { src: 'assets/evidence/b6_img3_989x867.jpg', caption: 'Turn 2 Evidence: Logical critique of student-authored outline' },
+          { src: 'assets/evidence/b6_img4_934x860.jpg', caption: 'Turn 3 Evidence: Academic word-choice & collocation review' },
+          { src: 'assets/evidence/b6_img5_933x850.jpg', caption: 'Turn 4 Evidence: Critical reviewer feedback & 3 self-improvement questions' },
+        ],
+        rubricNote: 'Circular 49/2026 & VNU/ULIS/UEH policy analysis, 4-turn transparent Claude log (20% AI), 7 Personal Principles & Infographic · Linked to BT_Bai_6_AICoTrachNhiem.pdf.',
+      },
+      zh: {
+        kicker: '作业六 · 第6.4节 · 数字安全与学术诚信',
+        title: '在学习与科研中负责任地使用人工智能',
+        shortDesc: '深度解析第49/2026号通告与VNU/ULIS/UEH政策，留存Claude四轮透明交互日志（AI占20%），制定个人七大原则并完成信息图。',
+        subtitle: '作业四报告（第6.4节）· 学号：26041541 · QHF1/QH2026 · 2026年12月6日',
+        objective: '研读国家及高校AI治理政策（越南教育部第49/2026号通告、河内国家大学、ULIS、UEH），在Claude作为顾问的透明协助下（AI占20%，学生独立占80%）撰写500词英文学术论文，剖析伦理边界、凝练个人七大原则并制作宣传信息图。',
+        policyHeaders: ['机构', '文件 / 政策导向', 'AI允许范围', '透明披露要求'],
+        policyRows: [
+          ['越南教育部', '第49/2026/TT-BGDĐT号通告（2026/8/15生效）', '允许作为辅助工具，明令禁止作弊等六类学术不端行为', '按要求如实声明AI使用情况'],
+          ['河内国家大学（VNU）', '2025年起开设数字技术与AI必修课及学术诚信规范', '鼓励负责任使用、杜绝依赖、强调独立思考', '严守科研伦理与学术诚信'],
+          ['河内外国语大学（ULIS）', 'ULIS Stars“AI Companion”六期专题活动', '不搞一刀切禁止，依各课程具体要求执行', '遵循任课教师规定并主动声明'],
+          ['胡志明市经济大学（参考）', '学术成果防抄袭与AI使用管理规定', '明确区分辅助型AI（拼写/翻译）与生成式AI', '须申报工具、目的与范围并负全责'],
+        ],
+        promptLogHeaders: ['交互轮次', '发送给 Claude 的提示词', 'AI反馈摘要与学生独立核验'],
+        promptLogRows: [
+          ['第1轮：拓展视角', '“请为500词英文论文《Responsible use of AI in language learning》建议3–4个维度并说明理由，暂不撰写正文。”', 'AI建议4个维度（优势、风险、诚信、师生角色）→ 学生精选3个核心切入点。'],
+          ['第2轮：大纲诊断', '“以下是我自拟的大纲，请评价逻辑并指出遗漏或重复，不要重写新大纲。”', '指出缺少反方视角与实例 → 学生结合自身外语学习经历补充完善。'],
+          ['第3轮：初稿纠错', '“请列出我初稿中的语法与搭配问题并简析原因，切勿整段改写。”', '建议学术化用词（如 honestly disclose）→ 学生查词典核验后逐条修订。'],
+          ['第4轮：批判反驳', '“请扮演严苛审稿人，指出论证3处薄弱环节并提出3个启发问题。”', '指出过度泛化与证据不足 → 学生独立作答完善（AI≈20%，学生≈80%）。'],
+        ],
+        apaBox: 'APA 7 引文：Anthropic. (2026). Claude [Large language model]. https://claude.ai\n透明声明：“在本作业中，作者使用Claude（访问日期：2026/12/06）进行视角启发、大纲点评、语法纠错与论证反驳。全部大纲、初稿、论点与案例均由作者独立撰写、核实并承担全部责任。”',
+        boundaryHeaders: ['合理辅助（提倡）', '学术不端（违反第49号通告）'],
+        boundaryRows: [
+          ['启发思路、阐释难点概念、润色语言搭配', '将AI生成的文本直接作为个人原创提交'],
+          ['请AI提出反驳问题助力自我深化论证', '让AI代写作业或在未经允许的考试中使用AI'],
+          ['如实声明所用工具、日期、用途与介入范围', '隐瞒AI使用记录或编造虚假参考文献'],
+        ],
+        principles: [
+          { num: '原则 1', title: '先独立思考，后请教AI', desc: '动笔前先自主构思与列提纲，用AI拓展思路而非替代思考。' },
+          { num: '原则 2', title: 'AI是助手，绝不代劳', desc: '绝不照搬提交AI原稿，仅将其用于启发、释疑、校对与审辩。' },
+          { num: '原则 3', title: '核验每一项重要信息', desc: '将统计数据、政策条款与引文逐一回归教材和原始出处，严防幻觉。' },
+          { num: '原则 4', title: '公开透明与规范引用', desc: '按APA 7规范清晰注明所用AI工具、时间、目的与范围。' },
+          { num: '原则 5', title: '守护隐私与数据安全', desc: '不将个人敏感信息、同学作业、考题或内部资料上传至公共AI。' },
+          { num: '原则 6', title: '遵守校规与尊重版权', desc: '主动向教师确认允许界限，未经许可绝不在测验考试中使用AI。' },
+          { num: '原则 7', title: '锤炼并守住自身能力', desc: '坚持开展无AI辅助的听说写译训练，借AI学得更深而非学得更少。' },
+        ],
+        infographic: { src: 'assets/evidence/b6_img6_1529x2048.jpg', caption: '图5：《学术中负责任使用AI》信息图 — 个人七大原则与“宜用/禁用”清单' },
+        evidences: [
+          { src: 'assets/evidence/b6_img2_954x850.jpg', caption: '第1轮实证：视角启发（明确限定不代写正文）' },
+          { src: 'assets/evidence/b6_img3_989x867.jpg', caption: '第2轮实证：自拟大纲逻辑诊断' },
+          { src: 'assets/evidence/b6_img4_934x860.jpg', caption: '第3轮实证：英文学术选词与搭配审查' },
+          { src: 'assets/evidence/b6_img5_933x850.jpg', caption: '第4轮实证：批判性审稿反馈与三大自省问题' },
+        ],
+        rubricNote: '全面解析第49/2026号通告与高校政策、留存Claude四轮透明日志、凝练七大原则并配完整信息图 · 直链 BT_Bai_6_AICoTrachNhiem.pdf。',
+      },
+    },
+  ];
+
+  window.ASSIGNMENTS = ASSIGNMENTS;
+})();

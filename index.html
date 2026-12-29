@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Văn Hiến Hán Lâm Các — Portfolio Cá Nhân Nghiêm Thị Hồng Nhung | Khoa Trung · ULIS – VNU</title>
+  <meta name="description" content="Portfolio Kỹ thuật số 3D của sinh viên Nghiêm Thị Hồng Nhung (MSSV: 26041541) — Ngành Ngôn ngữ Trung Quốc, Khoa Ngôn ngữ và Văn hóa Trung Quốc, Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS - VNU). Tổng hợp 6 bài tập môn Nhập môn Công nghệ số & Ứng dụng AI (VNU1001)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portfolio Cá Nhân — Nghiêm Thị Hồng Nhung | Khoa Trung · ULIS – VNU" />
+  <meta property="og:description" content="Không gian Portfolio 3D tương tác môn Nhập môn Công nghệ số & Ứng dụng AI (VNU1001) với 8 Bia trưng bày, trình xem PDF trực tiếp, 3 ngôn ngữ Việt – Anh – Trung." />
+  <meta property="og:image" content="assets/images/ulis-banner-real.jpg" />
+  <link rel="icon" type="image/png" href="assets/images/logo-ulis.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 3-Tier Rose-Plum Accent Ribbon (NMCMS_3 Signature) -->
+  <div class="top-ribbon" aria-hidden="true">
+    <div class="top-ribbon__band--1"></div>
+    <div class="top-ribbon__band--2"></div>
+    <div class="top-ribbon__band--3"></div>
+  </div>
+  <!-- =========================================================
+       3D INTERACTIVE CANVAS (ULIS - KHOA TRUNG PAVILION REALM)
+       ========================================================= -->
+  <div id="scene-wrapper" aria-label="3D ULIS Chinese Faculty Realm">
+    <canvas id="scene-canvas"></canvas>
+    <!-- Atmospheric Ink-Wash / Golden Mist Vignette -->
+    <div class="scene-vignette"></div>
+    <!-- Interactive 3D Floating Hotspots -->
+    <div id="hotspots-layer" aria-hidden="false"></div>
+  </div>
+
+  <!-- =========================================================
+       SPLASH SCREEN ("KHAI MỞ HÁN VĂN CÁC")
+       ========================================================= -->
+  <section id="splash-screen" class="splash-screen" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+    <div class="splash-bg-art"></div>
+    <div class="splash-frame">
+      <!-- Top Corner Quick Controls on Splash -->
+      <div class="splash-quick-controls">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button type="button" class="icon-pill theme-toggle-btn" title="Đổi chế độ Sáng / Tối" aria-label="Toggle Light/Dark Mode">
+          <span class="theme-icon">🌙</span>
+          <span class="theme-label" data-i18n="themeDark">Tối</span>
+        </button>
+      </div>
+
+      <!-- Triple Academic & Cultural Emblems (Official VNU · Khoa Trung Seal · Official ULIS) -->
+      <div class="splash-emblems">
+        <div class="emblem-badge emblem-logo" title="Đại học Quốc gia Hà Nội (VNU)">
+          <img src="assets/images/logo-vnu.jpg" alt="Logo Đại học Quốc gia Hà Nội (ĐHQGHN - VNU)" />
+        </div>
+
+        <!-- Vermilion Chinese Seal: 中文 (Khoa Trung) -->
+        <div class="emblem-badge emblem-seal" title="Khoa Ngôn ngữ và Văn hóa Trung Quốc">
+          <span class="seal-chars">中文</span>
+          <span class="seal-sub">1955</span>
+        </div>
+
+        <div class="emblem-badge emblem-logo emblem-ulis" title="Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS)">
+          <img src="assets/images/logo-ulis.png" alt="Logo Trường Đại học Ngoại ngữ (ULIS - VNU)" />
+        </div>
+      </div>
+
+      <p class="splash-greeting" data-i18n="splashGreeting">✦ KÍNH CHÀO THẦY CÔ VÀ CÁC BẠN ✦</p>
+      <h1 id="splash-title" class="splash-name" data-i18n="studentName">Nghiêm Thị Hồng Nhung</h1>
+      <p class="splash-meta" data-i18n="splashMeta">MSSV: 26041541 · Lớp QH2026.C4 / QHF1 · Ngành Ngôn ngữ Trung Quốc</p>
+      <p class="splash-faculty" data-i18n="splashFaculty">Khoa Ngôn ngữ và Văn hóa Trung Quốc · Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS – VNU)</p>
+      <p class="splash-course-tag" data-i18n="splashCourse">Học phần: Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo (VNU1001)</p>
+
+      <div class="splash-actions">
+        <button type="button" id="enter-realm-btn" class="btn-imperial">
+          <span class="btn-spark">✦</span>
+          <span data-i18n="enterBtn">KHAI MỞ HÁN VĂN CÁC</span>
+          <span class="btn-spark">✦</span>
+        </button>
+      </div>
+      <p class="splash-hint" data-i18n="splashHint">Nhấn nút trên để bước vào không gian 3D Khoa Trung – ULIS · Hỗ trợ xoay 360°, 3 ngôn ngữ &amp; chế độ Sáng/Tối</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TOP HUD NAVIGATION BAR
+       ========================================================= -->
+  <header id="top-hud" class="top-hud hidden" role="banner">
+    <div class="hud-brand" id="brand-home-btn" role="button" tabindex="0" title="Về góc nhìn chính">
+      <div class="brand-seal">中</div>
+      <div class="brand-text">
+        <strong data-i18n="studentName">Nghiêm Thị Hồng Nhung</strong>
+        <span data-i18n="hudSubtitle">Khoa Trung · ULIS – VNU</span>
+      </div>
+    </div>
+
+    <nav class="hud-nav" aria-label="Primary Portfolio Navigation">
+      <button type="button" class="nav-pill" data-panel="about" data-key="1">
+        <span class="nav-ic">🏛</span>
+        <span data-i18n="navAbout">Giới thiệu</span>
+      </button>
+      <button type="button" class="nav-pill" data-panel="skills" data-key="2">
+        <span class="nav-ic">☯</span>
+        <span data-i18n="navSkills">Công Pháp</span>
+      </button>
+      <button type="button" class="nav-pill nav-pill-highlight" data-panel="projects" data-key="3">
+        <span class="nav-ic">📜</span>
+        <span data-i18n="navProjects">Trang Dự Án</span>
+      </button>
+      <button type="button" class="nav-pill" data-panel="showcase" data-key="4">
+        <span class="nav-ic">🏮</span>
+        <span data-i18n="navShowcase">Pháp Bảo</span>
+      </button>
+      <button type="button" class="nav-pill" data-panel="reflection" data-key="5">
+        <span class="nav-ic">🪷</span>
+        <span data-i18n="navReflection">Tổng kết</span>
+      </button>
+      <button type="button" class="nav-pill" data-panel="contact" data-key="6">
+        <span class="nav-ic">✉</span>
+        <span data-i18n="navContact">Truyền Âm</span>
+      </button>
+    </nav>
+
+    <div class="hud-utilities">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+
+      <button type="button" class="icon-pill theme-toggle-btn" title="Sáng / Tối" aria-label="Toggle Light and Dark Theme">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-label" data-i18n="themeDark">Tối</span>
+      </button>
+
+      <button type="button" id="export-pdf-btn" class="icon-pill pdf-btn" title="Xuất hồ sơ Portfolio PDF">
+        <span>📄</span>
+        <span class="hide-sm" data-i18n="exportPdf">Xuất PDF</span>
+      </button>
+
+      <button type="button" id="audio-toggle-btn" class="icon-pill icon-only" title="Nhạc nền: Ánh Trăng Nói Hộ Lòng Tôi (月亮代表我的心 · Ballad)" aria-pressed="false">
+        <span id="audio-icon">🔇</span>
+      </button>
+
+      <button type="button" id="music-menu-btn" class="icon-pill icon-only" title="Tùy chọn nhạc nền / Nạp file MP3 bản hát tiếng Trung" aria-expanded="false">
+        <span>🎼</span>
+      </button>
+
+      <button type="button" id="hide-hud-btn" class="icon-pill icon-only" title="Ẩn / Hiện giao diện (Phím H)">
+        <span>👁</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Restore HUD button when UI is hidden -->
+  <button type="button" id="restore-hud-btn" class="restore-hud-btn hidden" title="Hiện lại giao diện (Phím H)">
+    <span>👁</span> <span data-i18n="showHud">Hiện giao diện (H)</span>
+  </button>
+
+  <!-- =========================================================
+       DYNAMIC CONTEXT CARD (Bottom-Center above Dock)
+       ========================================================= -->
+  <aside id="landmark-card" class="landmark-card hidden" aria-live="polite">
+    <button type="button" id="close-landmark-card" class="card-close-mini" aria-label="Đóng thẻ">✕</button>
+    <div class="landmark-card-inner">
+      <div class="landmark-emblem" id="landmark-emblem">中</div>
+      <div class="landmark-body">
+        <div class="landmark-kicker" id="landmark-kicker">CHÍNH ĐIỆN · KHOA TRUNG ULIS – VNU</div>
+        <h2 class="landmark-title" id="landmark-title">Chào mừng đến với Hán Văn Các – Nhà A5 ULIS</h2>
+        <p class="landmark-desc" id="landmark-desc">Khoa Ngôn ngữ &amp; Văn hóa Trung Quốc (1955–nay) · Trường Đại học Ngoại ngữ – ĐHQGHN.</p>
+        <div class="landmark-actions" id="landmark-actions"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       BOTTOM 3D ATMOSPHERE & CONTROL DOCK
+       ========================================================= -->
+  <footer id="bottom-dock" class="bottom-dock hidden" role="contentinfo">
+    <div class="dock-pills">
+      <button type="button" class="atmo-btn" data-atmo="dawn">
+        <span class="atmo-dot dot-dawn"></span>
+        <span data-i18n="atmoDawn">Bình Minh</span>
+      </button>
+      <button type="button" class="atmo-btn active" data-atmo="night">
+        <span class="atmo-dot dot-night"></span>
+        <span data-i18n="atmoNight">Tinh Dạ</span>
+      </button>
+      <button type="button" class="atmo-btn" data-atmo="ink">
+        <span class="atmo-dot dot-ink"></span>
+        <span data-i18n="atmoInk">Thủy Mặc</span>
+      </button>
+      <button type="button" id="resonance-btn" class="resonance-btn">
+        <kbd>SPACE</kbd>
+        <span data-i18n="resonanceBtn">Tinh Trận Cộng Hưởng</span>
+      </button>
+    </div>
+    <div class="dock-hints" data-i18n="dockHints">
+      Phím 1–6: Mở mục · Kéo chuột: Xoay 3D · Cuộn: Thu phóng · Space: Cộng hưởng · H: Ẩn UI
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL OVERLAY PANELS (About, Skills, Projects, Showcase, Reflection, Contact)
+       ========================================================= -->
+  <div id="panel-backdrop" class="panel-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="panel-shell">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="panel-icon" id="panel-icon">📜</span>
+          <div>
+            <div class="panel-kicker" id="panel-kicker">TÀNG KINH CÁC</div>
+            <h2 class="panel-title" id="panel-title">6 Bài Tập Thành Phần</h2>
+          </div>
+        </div>
+        <div class="panel-header-actions">
+          <button type="button" id="panel-print-btn" class="mini-btn" title="Xuất PDF">📄 <span data-i18n="exportPdf">Xuất PDF</span></button>
+          <button type="button" id="panel-close-btn" class="panel-close-btn" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SIGNATURE ANCIENT SCROLL READER MODAL (CUỘN TRÚC / 卷轴)
+       Opens for each of the 6 Completed Assignments
+       ========================================================= -->
+  <div id="scroll-modal" class="scroll-modal hidden" role="dialog" aria-modal="true" aria-labelledby="scroll-title">
+    <div class="scroll-stage">
+      <!-- Top Wooden Roller -->
+      <div class="scroll-roller scroll-roller-top">
+        <div class="roller-cap left"></div>
+        <div class="roller-rod"></div>
+        <div class="roller-cap right"></div>
+      </div>
+
+      <!-- Unrolling Parchment Body -->
+      <div class="scroll-paper">
+        <div class="scroll-topbar">
+          <div class="scroll-topbar-left">
+            <div class="scroll-seal" id="scroll-seal">壹</div>
+            <div>
+              <h2 id="scroll-title" class="scroll-title">Tiêu đề bài tập</h2>
+              <p id="scroll-subtitle" class="scroll-subtitle">Phụ đề bài tập</p>
+            </div>
+          </div>
+          <div class="scroll-topbar-actions">
+            <div class="lang-switch" role="group" aria-label="Scroll language selector">
+              <button type="button" class="lang-btn active" data-lang="vi">VI</button>
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+              <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            </div>
+            <button type="button" class="scroll-action-btn theme-toggle-btn" title="Sáng / Tối">
+              <span class="theme-icon">🌙</span>
+            </button>
+            <button type="button" id="scroll-prev-btn" class="scroll-action-btn" title="Bài trước">←</button>
+            <button type="button" id="scroll-next-btn" class="scroll-action-btn" title="Bài tiếp">→</button>
+            <a id="scroll-pdf-link" class="scroll-action-btn scroll-pdf-link" href="#" target="_blank" rel="noopener">
+              <span>📂</span> <span data-i18n="scrollOriginalPdf">PDF Gốc</span>
+            </a>
+            <button type="button" id="scroll-print-btn" class="scroll-action-btn">
+              <span>⬇</span> <span data-i18n="scrollDownload">In / Lưu PDF</span>
+            </button>
+            <button type="button" id="scroll-close-btn" class="scroll-action-btn scroll-close-primary">
+              <span>✕</span> <span data-i18n="scrollClose">Cuộn lại</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="scroll-content" class="scroll-content"></div>
+      </div>
+
+      <!-- Bottom Wooden Roller -->
+      <div class="scroll-roller scroll-roller-bottom">
+        <div class="roller-cap left"></div>
+        <div class="roller-rod"></div>
+        <div class="roller-cap right"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BUILT-IN INTERACTIVE PDF VIEWER MODAL (XEM FILE PDF TỪ BIA ĐÁ)
+       ========================================================= -->
+  <div id="pdf-viewer-modal" class="pdf-viewer-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pdf-viewer-title">
+    <div class="pdf-viewer-shell">
+      <div class="pdf-viewer-bar">
+        <div class="pdf-viewer-title-wrap">
+          <div class="scroll-seal" id="pdf-viewer-seal">PDF</div>
+          <div>
+            <strong id="pdf-viewer-title">Tài liệu PDF</strong>
+            <span id="pdf-viewer-sub">Nghiêm Thị Hồng Nhung · VNU1001</span>
+          </div>
+        </div>
+        <div class="pdf-viewer-actions">
+          <a id="pdf-viewer-newtab" class="btn-outline-sm" href="#" target="_blank" rel="noopener">↗ Mở tab mới</a>
+          <a id="pdf-viewer-download" class="btn-gold-sm" href="#" download>⬇ Tải PDF</a>
+          <button type="button" id="pdf-viewer-close" class="panel-close-btn" aria-label="Đóng trình xem PDF">✕</button>
+        </div>
+      </div>
+      <iframe id="pdf-viewer-frame" class="pdf-viewer-frame" src="" title="PDF Document Viewer"></iframe>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       IMAGE LIGHTBOX (For High-Res Showcase & Artifact Viewing)
+       ========================================================= -->
+  <div id="lightbox-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Đóng ảnh">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- =========================================================
+       INTERIOR HALL HEADER BAR (Shown when inside a 3D Building)
+       ========================================================= -->
+  <div id="interior-bar" class="interior-bar hidden" role="region" aria-label="Interior Hall Navigation">
+    <button type="button" id="exit-interior-btn" class="btn-imperial-sm">
+      <span>←</span> <span data-i18n="exitInterior">Bước ra ngoài sân</span>
+    </button>
+    <div class="interior-bar-info">
+      <span class="interior-badge" id="interior-badge">中</span>
+      <div>
+        <strong id="interior-hall-name">Nội Điện Hán Văn Các</strong>
+        <span id="interior-hall-hint" data-i18n="interiorHint">Nhấp trực tiếp vào Bia Đá hoặc Tường Trưng Bày để xem nội dung chi tiết · Kéo để xoay 360°</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE STELE & ACHIEVEMENT WALL READER DRAWER
+       Opens when clicking any Stone Stele or Wall Board inside a 3D Hall
+       ========================================================= -->
+  <aside id="stele-reader" class="stele-reader hidden" role="dialog" aria-label="Chi tiết Bia Đá & Tường Thành Tựu">
+    <div class="stele-reader-head">
+      <div class="stele-reader-seal" id="sr-seal">碑</div>
+      <div class="stele-reader-titles">
+        <h3 id="sr-title">Tiêu đề Bia Đá</h3>
+      </div>
+      <button type="button" id="sr-close-btn" class="card-close-mini" aria-label="Đóng thẻ đọc bia">✕</button>
+    </div>
+    <div id="sr-body" class="stele-reader-body"></div>
+    <div class="stele-reader-foot">
+      <div class="stele-nav-pair">
+        <button type="button" id="sr-prev-btn" class="btn-outline-sm">← <span data-i18n="stelePrev">Bia trước</span></button>
+        <button type="button" id="sr-next-btn" class="btn-outline-sm"><span data-i18n="steleNext">Bia tiếp</span> →</button>
+      </div>
+      <div id="sr-actions" class="stele-actions-row"></div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       BALLAD MUSIC MINI-POPOVER (《月亮代表我的心》 + LOCAL MP3 PICKER)
+       ========================================================= -->
+  <div id="music-popover" class="music-popover hidden" role="dialog" aria-label="Nhạc nền Ballad">
+    <div class="mp-head">
+      <div>
+        <div class="mp-kicker" data-i18n="musicKicker">NHẠC NỀN BALLAD TIẾNG TRUNG</div>
+        <strong id="mp-track-title" data-i18n="musicTitle">Ánh Trăng Nói Hộ Lòng Tôi (月亮代表我的心)</strong>
+      </div>
+      <button type="button" id="mp-close-btn" class="card-close-mini" aria-label="Đóng">✕</button>
+    </div>
+    <div class="mp-controls">
+      <button type="button" id="mp-play-btn" class="btn-gold-sm">▶ <span data-i18n="musicPlay">Phát / Tạm dừng</span></button>
+      <label class="mp-vol-wrap">
+        <span>🔊</span>
+        <input id="mp-volume-slider" type="range" min="0" max="100" value="65" />
+      </label>
+    </div>
+    <div class="mp-upload-row">
+      <input type="file" id="mp-file-input" accept="audio/*" class="hidden" />
+      <button type="button" id="mp-upload-btn" class="btn-outline-sm" style="width:100%;justify-content:center;">
+        <span>📂</span> <span data-i18n="musicUploadBtn">Chọn file MP3 bản hát tiếng Trung (tùy chọn)</span>
+      </button>
+      <small id="mp-hint" data-i18n="musicHint">Mặc định phát bản hòa tấu Piano + Cổ Tranh Ballad. Bạn cũng có thể chọn file MP3 có lời hát hoặc đặt vào assets/audio/anh-trang-noi-ho-long-toi.mp3.</small>
+    </div>
+  </div>
+
+  <!-- Zoom-In / Out Portal Transition Veil -->
+  <div id="portal-veil" class="portal-veil" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION & THEME TRANSITION OVERLAY
+       ========================================================= -->
+  <div id="theme-ripple-overlay" class="theme-ripple-overlay" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================
+       PRINT-READY FULL ACADEMIC PORTFOLIO ROOT (For PDF Export)
+       ========================================================= -->
+  <article id="print-portfolio-root" class="print-only"></article>
+
+  <!-- Three.js Classic UMD Build (Works over both HTTP and file://) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <!-- App Modules (Classic scripts for zero-build & file:// compatibility) -->
+  <script src="js/i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/halls-data.js"></script>
+  <script src="js/stele-thumbs.js"></script>
+  <script src="js/audio-ballad.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/interior3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
