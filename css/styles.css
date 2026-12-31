@@ -2820,21 +2820,27 @@ html[data-theme="light"] .portal-veil {
 }
 
 /* ==========================================================================
-   PRINT / PDF EXPORT STYLESHEET (A+ ARCHIVE SUBMISSION)
+   PRINT / PDF EXPORT STYLESHEET (A+ ARCHIVE SUBMISSION · ROSE-PLUM & GOLD)
    ========================================================================== */
 @media print {
   @page {
     size: A4;
-    margin: 16mm 15mm;
+    margin: 13mm 13mm 14mm 13mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   html, body {
     height: auto !important;
     overflow: visible !important;
     background: #ffffff !important;
-    color: #1a1a1a !important;
+    color: #24181E !important;
   }
 
+  .top-ribbon,
   #scene-wrapper,
   #splash-screen,
   #top-hud,
@@ -2843,7 +2849,13 @@ html[data-theme="light"] .portal-veil {
   #bottom-dock,
   #panel-backdrop,
   #scroll-modal,
+  #pdf-viewer-modal,
   #lightbox-modal,
+  #interior-bar,
+  #stele-reader,
+  #music-popover,
+  #portal-veil,
+  #theme-ripple-overlay,
   #toast-container {
     display: none !important;
   }
@@ -2851,117 +2863,872 @@ html[data-theme="light"] .portal-veil {
   #print-portfolio-root {
     display: block !important;
     font-family: 'Be Vietnam Pro', 'Noto Serif SC', sans-serif;
-    color: #181818;
-    font-size: 11pt;
-    line-height: 1.55;
+    color: #24181E;
+    font-size: 9.8pt;
+    line-height: 1.5;
   }
 
+  /* ---- Cover Page ---- */
   .print-cover {
+    position: relative;
     text-align: center;
-    padding: 36pt 18pt;
-    border: 2pt solid #9b211b;
-    border-radius: 8pt;
-    margin-bottom: 24pt;
+    padding: 20pt 18pt 18pt;
+    border: 2pt solid #9B2D58;
+    outline: 0.75pt solid #DEC698;
+    outline-offset: 3pt;
+    border-radius: 6pt;
+    background: linear-gradient(180deg, #FFFDFE 0%, #FDF4F7 55%, #FBF7F0 100%);
     page-break-after: always;
+    break-after: page;
   }
 
-  .print-cover h1 {
-    font-family: 'Noto Serif', 'Noto Serif SC', serif;
-    font-size: 22pt;
-    color: #9b211b;
-    margin: 14pt 0 8pt;
+  .print-cover-ribbon {
+    display: flex;
+    height: 5pt;
+    border-radius: 3pt;
+    overflow: hidden;
+    margin-bottom: 14pt;
   }
+  .print-cover-ribbon .pcr-1 { flex: 4; background: #9B2D58; }
+  .print-cover-ribbon .pcr-2 { flex: 2; background: #B88B44; }
+  .print-cover-ribbon .pcr-3 { flex: 4; background: #F2C9D9; }
 
   .print-cover-logos {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 18pt;
-    margin-bottom: 12pt;
+    gap: 16pt;
+    margin-bottom: 10pt;
   }
 
   .print-cover-logos img {
-    width: 52pt !important;
-    height: 52pt !important;
-    aspect-ratio: 1 / 1 !important;
+    width: 48pt !important;
+    height: 48pt !important;
     object-fit: contain !important;
-    border: none !important;
-    padding: 0 !important;
+    border: 1pt solid #DEC698 !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    padding: 3pt !important;
     margin: 0 !important;
   }
 
-  .print-cover > img {
-    width: 88%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    object-fit: cover;
-    border-radius: 0;
-    border: 1.5pt solid #9b211b;
-    padding: 3pt;
-    margin: 14pt auto;
-    display: block;
+  .print-cover-seal {
+    width: 44pt;
+    height: 44pt;
+    border-radius: 6pt;
+    background: #9B2D58;
+    border: 1.5pt solid #DFB569;
+    color: #FFFDFE;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    line-height: 1.05;
+  }
+  .print-cover-seal span { font-size: 13pt; }
+  .print-cover-seal small { font-size: 6.5pt; color: #F5E1B9; letter-spacing: 0.6pt; }
+
+  .print-cover-faculty {
+    text-transform: uppercase;
+    letter-spacing: 1pt;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #7A2044;
+    margin: 0 0 4pt;
   }
 
+  .print-cover-kicker {
+    display: inline-block;
+    padding: 2.5pt 10pt;
+    border-radius: 99pt;
+    background: #9B2D58;
+    color: #ffffff;
+    font-size: 7.8pt;
+    font-weight: 700;
+    letter-spacing: 0.9pt;
+    margin-bottom: 8pt;
+  }
+
+  .print-cover h1 {
+    font-family: 'Noto Serif', 'Noto Serif SC', serif;
+    font-size: 18pt;
+    line-height: 1.28;
+    color: #9B2D58;
+    margin: 4pt 0 7pt;
+  }
+
+  .print-cover-student {
+    font-size: 11.2pt;
+    font-weight: 700;
+    color: #24181E;
+    margin: 0 0 3pt;
+  }
+
+  .print-cover-course {
+    font-size: 9.6pt;
+    color: #6B525D;
+    margin: 0 0 12pt;
+  }
+
+  .print-cover-visual-pair {
+    display: grid;
+    grid-template-columns: 1.72fr 1fr;
+    gap: 8pt;
+    margin: 0 auto 12pt;
+    max-width: 96%;
+  }
+
+  .print-cover-hero-main,
+  .print-cover-hero-portrait {
+    margin: 0;
+    border: 1.25pt solid #B88B44;
+    background: #ffffff;
+    padding: 3pt;
+    border-radius: 4pt;
+  }
+
+  .print-cover-hero-main img {
+    width: 100%;
+    height: 148pt;
+    object-fit: cover;
+    object-position: center 75%;
+    display: block;
+    border-radius: 2pt;
+  }
+
+  .print-cover-hero-portrait img {
+    width: 100%;
+    height: 148pt;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    border-radius: 2pt;
+  }
+
+  .print-toc-card {
+    text-align: left;
+    background: #ffffff;
+    border: 1pt solid #E6C5D3;
+    border-left: 3.5pt solid #9B2D58;
+    border-radius: 4pt;
+    padding: 9pt 12pt;
+    margin: 0 auto 10pt;
+    max-width: 96%;
+    break-inside: avoid;
+  }
+
+  .print-toc-title {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #9B2D58;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+    margin-bottom: 4pt;
+  }
+
+  .print-toc-card ul {
+    margin: 0;
+    padding-left: 14pt;
+    font-size: 8.8pt;
+    line-height: 1.48;
+    color: #3A252F;
+  }
+
+  .print-cover-foot {
+    margin: 8pt 0 0;
+    font-size: 8.2pt;
+    font-style: italic;
+    color: #7A5A67;
+  }
+
+  /* ---- Main Sections ---- */
   .print-section {
-    margin-bottom: 20pt;
+    margin-bottom: 14pt;
     page-break-after: always;
+    break-after: page;
   }
 
   .print-section:last-child {
     page-break-after: auto;
+    break-after: auto;
   }
 
   .print-section h2 {
     font-family: 'Noto Serif', 'Noto Serif SC', serif;
-    font-size: 15pt;
-    color: #9b211b;
-    border-bottom: 1.5pt solid #9b211b;
+    font-size: 13.5pt;
+    color: #9B2D58;
+    border-bottom: 1.5pt solid #9B2D58;
     padding-bottom: 4pt;
-    margin-bottom: 10pt;
+    margin: 0 0 9pt;
+    page-break-after: avoid;
+    break-after: avoid;
   }
 
-  .print-section h3, .print-section h4 {
-    color: #7a1c17;
-    margin: 10pt 0 5pt;
+  .print-section h3,
+  .print-section h4 {
+    color: #7A2044;
+    margin: 9pt 0 4pt;
+    page-break-after: avoid;
+    break-after: avoid;
   }
 
+  .print-section h3 { font-size: 10.8pt; }
+  .print-section h4 { font-size: 9.8pt; }
+
+  .print-section p {
+    margin: 0 0 5pt;
+  }
+
+  .print-section ul {
+    margin: 3pt 0 7pt;
+    padding-left: 15pt;
+  }
+
+  .print-section li {
+    margin-bottom: 2.5pt;
+  }
+
+  /* ---- School Intro & Banner ---- */
+  .print-school-intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10pt;
+    align-items: start;
+    background: #FDF4F7;
+    border: 0.75pt solid #E6C5D3;
+    border-left: 3pt solid #9B2D58;
+    border-radius: 4pt;
+    padding: 8pt 10pt;
+    margin-bottom: 9pt;
+    break-inside: avoid;
+  }
+
+  .print-school-logos-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 6pt;
+  }
+
+  .print-school-logos-inline img {
+    width: 34pt;
+    height: 34pt;
+    object-fit: contain;
+    background: #ffffff;
+    border: 0.75pt solid #DEC698;
+    border-radius: 50%;
+    padding: 2pt;
+    display: block;
+  }
+
+  .print-banner-figure {
+    margin: 0 0 10pt;
+    border: 1pt solid #DEC698;
+    background: #FBF7F0;
+    padding: 4pt;
+    border-radius: 4pt;
+    break-inside: avoid;
+  }
+
+  .print-banner-figure img {
+    width: 100%;
+    max-height: 76mm;
+    object-fit: cover;
+    object-position: center 72%;
+    display: block;
+    border-radius: 2pt;
+  }
+
+  .print-banner-figure figcaption {
+    margin-top: 4pt;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #7A2044;
+    text-align: center;
+  }
+
+  /* ---- Criterion Photo Galleries (ULIS 12 Photos & Personal 8 Photos) ---- */
+  .print-photo-group {
+    margin-top: 8pt;
+    margin-bottom: 8pt;
+  }
+
+  .print-group-title {
+    font-size: 10pt !important;
+    color: #9B2D58 !important;
+    background: #FDF4F7;
+    border-left: 3pt solid #B88B44;
+    padding: 3.5pt 8pt;
+    border-radius: 2pt;
+    margin: 8pt 0 6pt !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .print-subsection-divider {
+    margin: 10pt 0 4pt;
+    padding: 4pt 8pt;
+    background: #9B2D58;
+    color: #ffffff;
+    font-size: 9.2pt;
+    font-weight: 700;
+    border-radius: 3pt;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .print-photo-grid {
+    display: grid;
+    gap: 6pt;
+    margin-bottom: 6pt;
+  }
+  .print-photo-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .print-photo-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .print-photo-card {
+    margin: 0;
+    border: 0.75pt solid #DEC698;
+    border-radius: 4pt;
+    background: #FFFDFE;
+    padding: 3pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-photo-card img {
+    width: 100%;
+    display: block;
+    border-radius: 2pt;
+    object-fit: cover;
+  }
+
+  .print-photo-card.is-landscape img {
+    aspect-ratio: 3 / 2;
+    object-position: center center;
+  }
+
+  .print-photo-card.is-portrait img {
+    aspect-ratio: 3 / 4;
+    object-position: center center;
+  }
+
+  .print-photo-card.is-personal-portrait img,
+  .print-photo-card.is-personal-square img {
+    aspect-ratio: 4 / 5;
+    object-position: center 15%;
+  }
+
+  .print-photo-card img[src*="nhung-2.jpg"] {
+    object-position: center 5%;
+  }
+
+  .print-photo-card figcaption {
+    margin-top: 3.5pt;
+    font-size: 7.7pt;
+    line-height: 1.32;
+    color: #4A313C;
+    text-align: center;
+  }
+
+  /* ---- About Hero & Lists ---- */
+  .print-about-hero {
+    display: grid;
+    grid-template-columns: 78pt 1fr;
+    gap: 10pt;
+    align-items: start;
+    background: #FDF4F7;
+    border: 0.75pt solid #E6C5D3;
+    border-radius: 5pt;
+    padding: 8pt 10pt;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+  }
+
+  .print-about-avatar {
+    width: 78pt;
+    height: 78pt;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 6pt;
+    border: 1.5pt solid #B88B44;
+    display: block;
+  }
+
+  .print-about-meta h3 { margin: 0 0 2pt !important; color: #9B2D58 !important; }
+  .print-about-role { font-size: 9.2pt; margin-bottom: 2pt !important; }
+  .print-about-fac { font-size: 8.4pt; color: #6B525D; margin-bottom: 4pt !important; }
+
+  .print-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt;
+  }
+
+  .print-badge {
+    font-size: 7.6pt;
+    font-weight: 600;
+    color: #7A2044;
+    background: #ffffff;
+    border: 0.6pt solid #D9A7BC;
+    border-radius: 99pt;
+    padding: 1.5pt 6pt;
+  }
+
+  .print-two-col-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+  }
+
+  .print-info-box {
+    background: #FBF7F0;
+    border: 0.75pt solid #DEC698;
+    border-radius: 4pt;
+    padding: 7pt 9pt;
+    font-size: 8.9pt;
+    break-inside: avoid;
+  }
+  .print-info-box h4 { margin: 0 0 4pt !important; color: #9B2D58 !important; }
+
+  /* ---- Skills & Showcase (Compact single-page A4 fit) ---- */
+  .print-section-skills .print-banner-figure {
+    margin-bottom: 7pt;
+  }
+  .print-section-skills .print-banner-figure img {
+    max-height: 50mm;
+  }
+  .print-skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6pt;
+  }
+
+  .print-skill-card {
+    background: #FFFDFE;
+    border: 0.75pt solid #E6C5D3;
+    border-top: 2pt solid #9B2D58;
+    border-radius: 4pt;
+    padding: 5.5pt 7pt;
+    break-inside: avoid;
+  }
+  .print-skill-card h4 { margin: 0 0 5pt !important; font-size: 9pt; }
+  .print-skill-bar-row { margin-bottom: 4.5pt; }
+  .print-skill-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.9pt;
+    margin-bottom: 2pt;
+  }
+  .print-skill-track {
+    height: 4.5pt;
+    background: #F2DFE7;
+    border-radius: 99pt;
+    overflow: hidden;
+  }
+  .print-skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #9B2D58, #B88B44);
+  }
+  .print-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.5pt;
+    margin: 4pt 0 5pt;
+  }
+  .print-chip {
+    font-size: 7.4pt;
+    padding: 1.5pt 5pt;
+    border-radius: 3pt;
+    background: #FDF4F7;
+    border: 0.6pt solid #D9A7BC;
+    color: #7A2044;
+    font-weight: 600;
+  }
+  .print-skill-desc { font-size: 8pt; color: #5B434E; margin: 4pt 0 0 !important; }
+
+  .print-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7pt;
+  }
+  .print-showcase-card {
+    margin: 0;
+    border: 0.75pt solid #DEC698;
+    border-radius: 4pt;
+    background: #FBF7F0;
+    padding: 5pt;
+    break-inside: avoid;
+  }
+  .print-showcase-tier {
+    font-size: 7pt;
+    font-weight: 700;
+    color: #9B2D58;
+    margin-bottom: 3pt;
+  }
+  .print-showcase-card img {
+    width: 100%;
+    height: 82pt;
+    object-fit: contain;
+    background: #ffffff;
+    border: 0.5pt solid #E5D4B7;
+    border-radius: 2pt;
+    display: block;
+    margin-bottom: 4pt;
+  }
+  .print-showcase-card figcaption {
+    font-size: 7.5pt;
+    line-height: 1.32;
+    color: #3A252F;
+  }
+  .print-showcase-card figcaption strong {
+    display: block;
+    color: #7A2044;
+    margin-bottom: 2pt;
+  }
+
+  /* ---- Assignment Report Components Inside Print ---- */
+  .print-section .report-header-banner {
+    background: #FDF4F7 !important;
+    border: 0.75pt solid #E6C5D3 !important;
+    border-left: 3pt solid #9B2D58 !important;
+    border-radius: 4pt;
+    padding: 7pt 9pt;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+  }
+  .print-section .rh-school {
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: #9B2D58;
+    margin-bottom: 2pt;
+  }
+  .print-section .report-header-banner h3 {
+    margin: 0 0 3pt !important;
+    font-size: 10.6pt;
+    color: #24181E !important;
+  }
+  .print-section .report-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5pt;
+    font-size: 8.2pt;
+    color: #6B525D;
+  }
+
+  .print-section .callout-box {
+    background: #FBF7F0 !important;
+    border: 0.6pt solid #DEC698 !important;
+    border-left: 3pt solid #9B2D58 !important;
+    border-radius: 3pt;
+    padding: 6pt 8pt;
+    font-size: 8.9pt;
+    color: #24181E !important;
+    margin: 5pt 0;
+    break-inside: avoid;
+  }
+
+  .print-section .step-badges-grid,
+  .print-section .operator-grid,
+  .print-section .principles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6pt;
+    margin: 6pt 0;
+  }
+
+  .print-section .step-badge-card,
+  .print-section .operator-card,
+  .print-section .principle-card {
+    background: #FFFDFE !important;
+    border: 0.6pt solid #E6C5D3 !important;
+    border-radius: 4pt;
+    padding: 6pt 7pt;
+    font-size: 8.5pt;
+    break-inside: avoid;
+  }
+
+  .print-section .principles-grid > .principle-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .print-section .naming-anatomy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4pt;
+    margin: 6pt 0;
+    break-inside: avoid;
+  }
+  .print-section .anatomy-part {
+    background: #FDF4F7;
+    border: 0.6pt solid #D9A7BC;
+    border-radius: 3pt;
+    padding: 3pt 6pt;
+    font-size: 8pt;
+  }
+  .print-section .anatomy-part code { display: block; font-weight: 700; color: #9B2D58; }
+
+  .print-section .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5pt;
+    margin: 6pt 0;
+    break-inside: avoid;
+  }
+  .print-section .kpi-card {
+    text-align: center;
+    background: #FDF4F7;
+    border: 0.75pt solid #DEC698;
+    border-radius: 4pt;
+    padding: 5pt 4pt;
+  }
+  .print-section .kpi-value { font-size: 12pt; font-weight: 700; color: #9B2D58; }
+  .print-section .kpi-label { font-size: 7.5pt; color: #5B434E; }
+
+  .print-section .contrib-compare {
+    background: #FBF7F0;
+    border: 0.75pt solid #DEC698;
+    border-radius: 4pt;
+    padding: 6pt 8pt;
+    margin: 6pt 0;
+    break-inside: avoid;
+  }
+  .print-section .contrib-row { margin-bottom: 5pt; }
+  .print-section .contrib-row:last-child { margin-bottom: 0; }
+  .print-section .contrib-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.2pt;
+    font-weight: 600;
+    margin-bottom: 2pt;
+  }
+  .print-section .contrib-bar {
+    display: flex;
+    height: 7pt;
+    border-radius: 99pt;
+    overflow: hidden;
+    background: #EADDE3;
+  }
+  .print-section .contrib-ai { background: #B88B44 !important; }
+  .print-section .contrib-human { background: #9B2D58 !important; }
+
+  .print-section .prompt-panel {
+    display: block !important;
+    border: 0.75pt solid #E6C5D3;
+    border-radius: 4pt;
+    padding: 7pt 8pt;
+    margin-bottom: 8pt;
+    background: #FFFDFE;
+    break-inside: avoid;
+  }
+  .print-section .prompt-box {
+    background: #FBF7F0 !important;
+    border: 0.5pt solid #DEC698 !important;
+    border-left: 2.5pt solid #9B2D58 !important;
+    padding: 5pt 7pt;
+    font-size: 8.3pt;
+    white-space: pre-wrap;
+    margin: 3pt 0 5pt;
+    color: #24181E !important;
+  }
+
+  /* ---- Tables & Code Trees ---- */
   .print-section table {
     width: 100%;
     border-collapse: collapse;
-    margin: 8pt 0;
-    font-size: 9.5pt;
+    margin: 6pt 0;
+    font-size: 8.3pt;
+  }
+
+  .print-section tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .print-section th, .print-section td {
-    border: 0.75pt solid #bbb;
-    padding: 5pt 6pt;
+    border: 0.6pt solid #D8C4CE;
+    padding: 4pt 5.5pt;
     text-align: left;
+    vertical-align: top;
   }
 
   .print-section th {
-    background: #f5ebe6 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    background: #9B2D58 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+
+  .print-section tbody tr:nth-child(even) {
+    background: #FDF8FA !important;
   }
 
   .print-section pre {
-    background: #f6f4ef !important;
-    border: 0.75pt solid #ccc;
-    padding: 8pt;
-    font-size: 8.5pt;
+    background: #FBF7F0 !important;
+    border: 0.75pt solid #DEC698;
+    padding: 6pt 8pt;
+    font-size: 7.8pt;
+    line-height: 1.4;
     white-space: pre-wrap;
     border-radius: 4pt;
+    color: #24181E !important;
+    break-inside: avoid;
   }
 
-  .print-section img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    object-fit: cover;
-    border-radius: 0;
-    border: 1pt solid #9b211b;
-    padding: 2pt;
+  .print-section .explorer-bar {
+    background: #9B2D58 !important;
+    color: #ffffff !important;
+    padding: 3.5pt 7pt;
+    font-size: 8pt;
+    font-weight: 600;
+    border-radius: 4pt 4pt 0 0;
+  }
+  .print-section .explorer-mockup {
     margin: 6pt 0;
+    break-inside: avoid;
+  }
+  .print-section .explorer-mockup pre {
+    margin-top: 0;
+    border-top: none;
+    border-radius: 0 0 4pt 4pt;
+  }
+
+  /* ---- Uncropped Evidence Galleries (CRITICAL: contain, never crop!) ---- */
+  .print-section .artifact-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7pt;
+    margin: 7pt 0;
+  }
+
+  .print-section .artifact-figure {
+    margin: 0;
+    border: 0.75pt solid #DEC698 !important;
+    border-radius: 4pt;
+    background: #FFFDFE !important;
+    padding: 4pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-section .artifact-figure img {
+    width: 100%;
+    height: auto;
+    max-height: 68mm;
+    object-fit: contain !important;
+    background: #ffffff;
+    border: 0.5pt solid #EAE0D5;
+    border-radius: 2pt;
     display: block;
+    margin: 0 auto;
+  }
+
+  .print-section .artifact-figure.print-featured-plate,
+  .print-section .artifact-gallery:not(.has-portrait-lead) > .artifact-figure:last-child:nth-child(odd),
+  .print-section .artifact-gallery.print-artworks-b5 > .artifact-figure:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+  .print-section .artifact-figure.print-featured-plate {
+    border: 1.25pt solid #9B2D58 !important;
+    background: #FDF4F7 !important;
+  }
+  .print-section .artifact-figure.print-featured-plate img {
+    max-height: 118mm;
+  }
+
+  .print-section .artifact-figure.portrait-plate {
+    grid-column: 1 / -1;
+    text-align: center;
+    border: 1.25pt solid #9B2D58 !important;
+    background: #FDF4F7 !important;
+  }
+  .print-section .artifact-figure.portrait-plate img {
+    width: auto;
+    max-width: 100%;
+    max-height: 158mm;
+    object-fit: contain !important;
+    margin: 0 auto;
+  }
+
+  .print-section .prompt-panel .artifact-figure {
+    margin-top: 5pt;
+  }
+  .print-section .prompt-panel .artifact-figure img {
+    max-height: 70mm;
+  }
+
+  .print-section .artifact-figure figcaption {
+    margin-top: 3.5pt;
+    font-size: 7.7pt;
+    line-height: 1.32;
+    color: #4A313C;
+    text-align: center;
+  }
+
+  /* ---- Reflection, Rubric & Closing Contact ---- */
+  .print-refl-block {
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+
+  .print-level-pill {
+    display: inline-block;
+    background: #9B2D58;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 7.8pt;
+    padding: 1.5pt 6pt;
+    border-radius: 99pt;
+  }
+
+  .print-closing-card {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 10pt;
+    align-items: center;
+    margin-top: 10pt;
+    padding: 8pt 10pt;
+    background: #FDF4F7;
+    border: 1pt solid #DEC698;
+    border-left: 3.5pt solid #9B2D58;
+    border-radius: 5pt;
+    break-inside: avoid;
+  }
+  .print-closing-left h4 { margin: 0 0 6pt !important; color: #9B2D58 !important; }
+  .print-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4.5pt;
+  }
+  .print-contact-item {
+    display: flex;
+    gap: 6pt;
+    align-items: flex-start;
+    font-size: 8.3pt;
+  }
+  .print-contact-icon { font-size: 10pt; line-height: 1.2; }
+  .print-contact-item small { display: block; font-size: 7.3pt; color: #7A5A67; }
+  .print-contact-item strong { color: #24181E; }
+
+  .print-closing-photo {
+    margin: 0;
+    border: 1pt solid #B88B44;
+    background: #ffffff;
+    padding: 3pt;
+    border-radius: 4pt;
+  }
+  .print-closing-photo img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    border-radius: 2pt;
+  }
+  .print-closing-photo figcaption {
+    margin-top: 3pt;
+    font-size: 7.4pt;
+    font-weight: 600;
+    color: #7A2044;
+    text-align: center;
   }
 }

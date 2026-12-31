@@ -975,11 +975,11 @@
             </div>
           </div>
           ${renderTableHTML(c.headers, c.rows)}
-          <div class="artifact-gallery" style="margin-top:14px;">
+          <div class="artifact-gallery ${forPrint ? 'print-artworks-b5' : ''}" style="margin-top:14px;">
             ${loc.artworks
               .map(
-                (art) => `
-              <figure class="artifact-figure evidence-wide zoomable-img" data-caption="${escapeHtml(art.caption)}">
+                (art, idx) => `
+              <figure class="artifact-figure evidence-wide ${idx === loc.artworks.length - 1 ? 'print-featured-plate' : ''} zoomable-img" data-caption="${escapeHtml(art.caption)}">
                 <img src="${art.src}" alt="${escapeHtml(art.caption)}" />
                 <figcaption>${escapeHtml(art.caption)}</figcaption>
               </figure>
@@ -1029,7 +1029,7 @@
               )
               .join('')}
           </div>
-          <div class="artifact-gallery" style="margin-top:14px;">
+          <div class="artifact-gallery ${forPrint ? 'has-portrait-lead' : ''}" style="margin-top:14px;">
             <figure class="artifact-figure portrait-plate zoomable-img" data-caption="${escapeHtml(loc.infographic.caption)}">
               <img src="${loc.infographic.src}" alt="${escapeHtml(loc.infographic.caption)}" />
               <figcaption>${escapeHtml(loc.infographic.caption)}</figcaption>
@@ -1064,70 +1064,435 @@
 
   /* ==========================================================================
      FULL A4 ACADEMIC PDF EXPORT (REQUIRED BY SECTION VI OF RUBRIC)
+     Includes all criterion-matched galleries from existing portfolio files:
+     - School & Faculty (13 ULIS campus & class photos from Bia 1 / Gioi_Thieu_ULIS_Khoa_Trung.pdf)
+     - Personal Profile (8 portrait/life photos grouped by criteria from Bia 2 / Portfolio_Hong_Nhung.pdf)
+     - Digital Competencies & Featured Showcase (Skills + 3D Pavilion + Highlights)
+     - 6 Completed VNU1001 Assignments (All 29 evidence screenshots uncropped)
+     - Reflection, 8-Criteria Rubric Matrix & Academic Contact
      ========================================================================== */
+  function waitForPrintImages(container) {
+    const imgs = Array.from(container.querySelectorAll('img'));
+    if (!imgs.length) return Promise.resolve();
+    const loaders = imgs.map((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        const done = () => resolve();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+    });
+    const timeout = new Promise((resolve) => setTimeout(resolve, 6000));
+    return Promise.race([Promise.all(loaders), timeout]);
+  }
+
+  function renderPrintPhotoGroups(groups, options) {
+    if (!groups || !groups.length) return '';
+    const opts = options || {};
+    const portraitSet = new Set([
+      'assets/images/ulis-campus-1.jpg',
+      'assets/images/ulis-campus-2.jpg',
+      'assets/images/ulis-campus-6.jpg',
+      'assets/images/ulis-campus-8.jpg',
+      'assets/images/ulis-campus-9.jpg',
+      'assets/images/ulis-campus-11.jpg',
+      'assets/images/nhung-1.jpg',
+      'assets/images/nhung-4.jpg',
+      'assets/images/nhung-5.jpg',
+      'assets/images/nhung-7.jpg',
+      'assets/images/nhung-8.jpg',
+    ]);
+
+    return groups
+      .map((grp) => {
+        const photos = grp.photos || [];
+        if (opts.splitByOrientation) {
+          const landscapes = photos.filter((p) => !portraitSet.has(p.src));
+          const portraits = photos.filter((p) => portraitSet.has(p.src));
+          let inner = '';
+          if (landscapes.length) {
+            const cols = landscapes.length === 2 ? 'cols-2' : 'cols-3';
+            inner += `
+              <div class="print-photo-grid ${cols}">
+                ${landscapes
+                  .map(
+                    (g) => `
+                  <figure class="print-photo-card is-landscape">
+                    <img src="${g.src}" alt="${escapeHtml(g.caption)}" />
+                    <figcaption>${escapeHtml(g.caption)}</figcaption>
+                  </figure>
+                `
+                  )
+                  .join('')}
+              </div>
+            `;
+          }
+          if (portraits.length) {
+            const cols = portraits.length === 2 ? 'cols-2' : 'cols-3';
+            inner += `
+              <div class="print-photo-grid ${cols}">
+                ${portraits
+                  .map(
+                    (g) => `
+                  <figure class="print-photo-card is-portrait">
+                    <img src="${g.src}" alt="${escapeHtml(g.caption)}" />
+                    <figcaption>${escapeHtml(g.caption)}</figcaption>
+                  </figure>
+                `
+                  )
+                  .join('')}
+              </div>
+            `;
+          }
+          return `
+            <div class="print-photo-group">
+              <h3 class="print-group-title">${escapeHtml(grp.title)}</h3>
+              ${inner}
+            </div>
+          `;
+        }
+
+        const cols = photos.length === 2 ? 'cols-2' : photos.length === 4 ? 'cols-2' : 'cols-3';
+        return `
+          <div class="print-photo-group">
+            <h3 class="print-group-title">${escapeHtml(grp.title)}</h3>
+            <div class="print-photo-grid ${cols}">
+              ${photos
+                .map((g) => {
+                  const isPort = portraitSet.has(g.src);
+                  const cls = opts.personalCards
+                    ? isPort
+                      ? 'is-personal-portrait'
+                      : 'is-personal-square'
+                    : isPort
+                    ? 'is-portrait'
+                    : 'is-landscape';
+                  return `
+                    <figure class="print-photo-card ${cls}">
+                      <img src="${g.src}" alt="${escapeHtml(g.caption)}" />
+                      <figcaption>${escapeHtml(g.caption)}</figcaption>
+                    </figure>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
   function exportFullPortfolioPDF() {
     const dict = t();
     const about = dict.panels.about;
+    const skills = dict.panels.skills;
+    const showcase = dict.panels.showcase;
     const refl = dict.panels.reflection;
+    const contact = dict.panels.contact;
     const printRoot = document.getElementById('print-portfolio-root');
+    const exhibits = typeof window.getHallExhibits === 'function' ? window.getHallExhibits('mainHall', state.lang) : [];
+    const bia1 = exhibits[0] || {};
+    const bia2 = exhibits[1] || {};
+
+    const PL =
+      state.lang === 'zh'
+        ? {
+            kicker: '数字作品集归档 · VNU1001 课程结业提交版',
+            tocTitle: '作品集目录与材料清单',
+            tocItems: [
+              '一、河内外国语大学（ULIS）与中国语言文化系简介（13张校园与课堂实景）',
+              '二、个人档案与成长风采（8张个人主题摄影与目标规划）',
+              '三、数字能力体系与代表性产品展示（3D空间设计与核心作品）',
+              '四、VNU1001 六项实践作业完整报告（附29张真实操作与成果截图）',
+              '五、学习总结、八维评分量表自评与学术联系信息',
+            ],
+            sec1: '一、学校与院系风貌 — 河内外国语大学（ULIS – ĐHQGHN）',
+            sec2: '二、个人简介与作品集风采 — 严氏红绒',
+            sec3: '三、数字素养体系与精选数字产品',
+            sec4Intro: '四、VNU1001 实践作业档案',
+            sec5: '五、学习总结、量表自评与联系信息',
+            pavilionCap: '3D 交互作品集视觉主景：文宪翰林阁（ULIS 中国语言文化系）',
+            personalGalleryHeading: '个人生活、阅读与中文系学习影像（同步自 Portfolio_Hong_Nhung.pdf）',
+            rubricCols: ['评估标准（8项）', '自评等级', '核心成果与实证对照'],
+            contactHeading: '学生与学术联系信息',
+            footerNote: '河内国家大学下属外国语大学（ULIS）· 中国语言文化系 · VNU1001 数字作品集',
+          }
+        : state.lang === 'en'
+        ? {
+            kicker: 'OFFICIAL DIGITAL PORTFOLIO ARCHIVE · VNU1001 SUBMISSION',
+            tocTitle: 'Portfolio Structure & Evidence Overview',
+            tocItems: [
+              'I. University & Faculty Profile — ULIS – VNU Hanoi (13 Campus & Class Photos)',
+              'II. Personal Profile & Photo Archive — Nghiem Thi Hong Nhung (8 Curated Photos)',
+              'III. Digital Competency Matrix & Signature Showcase Products',
+              'IV. Six Completed VNU1001 Assignments (Full Reports + 29 Evidence Screenshots)',
+              'V. Final Reflection, 8-Criteria Rubric Self-Assessment & Academic Contact',
+            ],
+            sec1: 'I. University & Faculty Overview — ULIS – VNU Hanoi',
+            sec2: 'II. Personal Profile & Visual Dossier — Nghiem Thi Hong Nhung',
+            sec3: 'III. Digital Competencies & Signature Showcase',
+            sec4Intro: 'IV. VNU1001 Completed Coursework Archive',
+            sec5: 'V. Final Reflection, Rubric Self-Assessment & Contact',
+            pavilionCap: '3D Interactive Portfolio Concept Art — Hanlin Pavilion (ULIS Chinese Faculty)',
+            personalGalleryHeading: 'Personal, Reading & Chinese Studies Moments (Unified with Portfolio_Hong_Nhung.pdf)',
+            rubricCols: ['Evaluation Criterion (8 Items)', 'Level', 'Verified Evidence'],
+            contactHeading: 'Student & Academic Contact Details',
+            footerNote: 'ULIS – Vietnam National University, Hanoi · Faculty of Chinese Language & Culture · VNU1001',
+          }
+        : {
+            kicker: 'HỒ SƠ PORTFOLIO KỸ THUẬT SỐ CHÍNH THỨC · NỘP HỌC PHẦN VNU1001',
+            tocTitle: 'Cấu Trúc Hồ Sơ & Danh Mục Minh Chứng Ảnh Kèm Theo',
+            tocItems: [
+              'Phần I. Giới thiệu Trường ĐH Ngoại ngữ – ĐHQGHN (ULIS) & Khoa Trung (13 ảnh khuôn viên & lớp học)',
+              'Phần II. Hồ sơ cá nhân Nghiêm Thị Hồng Nhung (8 ảnh chân dung, học tập & đời thường theo 3 tiêu chí)',
+              'Phần III. Hệ thống Năng lực số (Công Pháp) & Sản phẩm tiêu biểu (Pháp Bảo)',
+              'Phần IV. Trọn bộ 6 Bài tập thực hành VNU1001 (Báo cáo chi tiết & 29 ảnh chụp minh chứng nguyên vẹn)',
+              'Phần V. Trang Tổng kết, Bảng tự đánh giá Rubric 8 tiêu chí & Thông tin liên hệ',
+            ],
+            sec1: 'Phần I. Giới Thiệu Trường ĐH Ngoại Ngữ – ĐHQGHN (ULIS) & Khoa Trung',
+            sec2: 'Phần II. Giới Thiệu Bản Thân & Bộ Ảnh Hồ Sơ Cá Nhân',
+            sec3: 'Phần III. Năng Lực Số & Triển Lãm Sản Phẩm Tiêu Biểu',
+            sec4Intro: 'Phần IV. Hệ Thống 6 Bài Tập Thực Hành VNU1001',
+            sec5: 'Phần V. Tổng Kết, Tự Đánh Giá Rubric (8 Tiêu Chí) & Liên Hệ',
+            pavilionCap: 'Không gian nghệ thuật Portfolio 3D “Văn Hiến Hán Lâm Các” — Khoa Ngôn ngữ & Văn hóa Trung Quốc (ULIS)',
+            personalGalleryHeading: 'Bộ Ảnh Hồ Sơ Cá Nhân Theo Tiêu Chí (Đồng bộ với Portfolio_Hong_Nhung.pdf & Bia 2)',
+            rubricCols: ['Tiêu chí đánh giá (Rubric)', 'Mức đạt', 'Minh chứng thực tế trong Portfolio'],
+            contactHeading: 'Thông Tin Sinh Viên & Kết Nối Học Thuật',
+            footerNote: 'Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS – VNU) · Khoa Ngôn ngữ & Văn hóa Trung Quốc · VNU1001',
+          };
+
+    const schoolGalleryHtml = renderPrintPhotoGroups(bia1.galleryGroups || [], { splitByOrientation: true });
+    const personalGalleryHtml = renderPrintPhotoGroups(bia2.galleryGroups || [], { personalCards: true });
+
+    const skillsHtml = (skills && skills.groups ? skills.groups : [])
+      .map(
+        (g) => `
+        <div class="print-skill-card">
+          <h4>${escapeHtml(g.title)}</h4>
+          ${
+            g.bars
+              ? g.bars
+                  .map(
+                    (b) => `
+                <div class="print-skill-bar-row">
+                  <div class="print-skill-bar-meta"><span>${escapeHtml(b.name)}</span><strong>${b.pct}%</strong></div>
+                  <div class="print-skill-track"><div class="print-skill-fill" style="width:${b.pct}%"></div></div>
+                </div>
+              `
+                  )
+                  .join('')
+              : ''
+          }
+          ${
+            g.chips
+              ? `<div class="print-chip-list">${g.chips.map((c) => `<span class="print-chip">${escapeHtml(c)}</span>`).join('')}</div>`
+              : ''
+          }
+          <p class="print-skill-desc">${escapeHtml(g.desc || '')}</p>
+        </div>
+      `
+      )
+      .join('');
+
+    const showcaseHtml = (showcase && showcase.items ? showcase.items : [])
+      .map(
+        (it) => `
+        <figure class="print-showcase-card">
+          <div class="print-showcase-tier">${escapeHtml(it.tier)}</div>
+          <img src="${it.img}" alt="${escapeHtml(it.title)}" />
+          <figcaption>
+            <strong>${escapeHtml(it.title)}</strong>
+            <span>${escapeHtml(it.desc)}</span>
+          </figcaption>
+        </figure>
+      `
+      )
+      .join('');
 
     const tasksHtml = window.ASSIGNMENTS.map((a) => {
       const loc = a[state.lang] || a.vi;
       const html = buildAssignmentReportHTML(a, loc, true);
-      return `<section class="print-section"><h2>${a.seal}. ${escapeHtml(loc.title)}</h2>${html}</section>`;
+      return `<section class="print-section print-assignment-section"><h2>${escapeHtml(a.code || a.seal)} — ${escapeHtml(loc.title)}</h2>${html}</section>`;
     }).join('');
 
+    const contactRowsHtml = (contact && contact.channels ? contact.channels : [])
+      .map(
+        (ch) => `
+        <div class="print-contact-item">
+          <span class="print-contact-icon">${ch.icon}</span>
+          <div>
+            <small>${escapeHtml(ch.label)}</small>
+            <strong>${escapeHtml(ch.value)}</strong>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
     printRoot.innerHTML = `
+      <!-- ==================== COVER PAGE ==================== -->
       <div class="print-cover">
+        <div class="print-cover-ribbon">
+          <span class="pcr-1"></span><span class="pcr-2"></span><span class="pcr-3"></span>
+        </div>
         <div class="print-cover-logos">
           <img src="assets/images/logo-vnu.jpg" alt="Logo VNU" />
+          <div class="print-cover-seal"><span>中文</span><small>1955</small></div>
           <img src="assets/images/logo-ulis.png" alt="Logo ULIS" />
         </div>
-        <p style="text-transform:uppercase;letter-spacing:1.5px;font-weight:700;">${escapeHtml(dict.splashFaculty)}</p>
+        <p class="print-cover-faculty">${escapeHtml(dict.splashFaculty)}</p>
+        <div class="print-cover-kicker">${escapeHtml(PL.kicker)}</div>
         <h1>${escapeHtml(dict.pageTitle)}</h1>
-        <p style="font-size:13pt;font-weight:600;">${escapeHtml(dict.studentName)} — ${escapeHtml(dict.splashMeta)}</p>
-        <p>${escapeHtml(dict.splashCourse)}</p>
-        <img src="assets/images/ulis-banner-real.jpg" alt="ULIS Chinese Faculty" />
-        <p style="margin-top:16pt;font-style:italic;">Digital Portfolio Archive · Nghiêm Thị Hồng Nhung (MSSV: 26041541) · ULIS – VNU</p>
+        <p class="print-cover-student">${escapeHtml(dict.studentName)} — ${escapeHtml(dict.splashMeta)}</p>
+        <p class="print-cover-course">${escapeHtml(dict.splashCourse)}</p>
+
+        <div class="print-cover-visual-pair">
+          <figure class="print-cover-hero-main">
+            <img src="assets/images/ulis-banner-real.jpg" alt="ULIS – ĐHQGHN Campus" />
+          </figure>
+          <figure class="print-cover-hero-portrait">
+            <img src="assets/images/nhung-1.jpg" alt="${escapeHtml(dict.studentName)}" />
+          </figure>
+        </div>
+
+        <div class="print-toc-card">
+          <div class="print-toc-title">${escapeHtml(PL.tocTitle)}</div>
+          <ul>${PL.tocItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        </div>
+
+        <p class="print-cover-foot">${escapeHtml(PL.footerNote)} · https://7thangs12.github.io/NghiemNhung.Portfolio/</p>
       </div>
 
+      <!-- ==================== SECTION I: UNIVERSITY & FACULTY (BIA 1 / ULIS PDF) ==================== -->
       <section class="print-section">
-        <h2>1. ${escapeHtml(about.title)}</h2>
-        <p><strong>${escapeHtml(dict.studentName)}</strong> — ${escapeHtml(about.role)} (${escapeHtml(about.facultyLine)})</p>
-        <p>${escapeHtml(about.bio)}</p>
-        <h3>${escapeHtml(about.hobbiesTitle)}</h3>
-        <ul>${about.hobbies.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
-        <h3>${escapeHtml(about.goalsTitle)}</h3>
-        <ul>${about.goals.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
-        <h3>${escapeHtml(about.portfolioGoalTitle)}</h3>
-        <ul>${about.portfolioGoals.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+        <h2>${escapeHtml(PL.sec1)}</h2>
+        <div class="print-school-intro">
+          <div class="print-school-logos-inline">
+            <img src="assets/images/logo-vnu.jpg" alt="VNU" />
+            <img src="assets/images/logo-ulis.png" alt="ULIS" />
+          </div>
+          <div>
+            <strong>${escapeHtml(about.facultyBannerTitle)}</strong>
+            <p>${escapeHtml(about.facultyBannerDesc)}</p>
+            ${(bia1.fullParagraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+          </div>
+        </div>
+        ${
+          bia1.heroBanner
+            ? `<figure class="print-banner-figure">
+                 <img src="${bia1.heroBanner.src}" alt="${escapeHtml(bia1.heroBanner.caption)}" />
+                 <figcaption>${escapeHtml(bia1.heroBanner.caption)}</figcaption>
+               </figure>`
+            : ''
+        }
+        ${schoolGalleryHtml}
       </section>
 
+      <!-- ==================== SECTION II: PERSONAL PROFILE & 8 PHOTOS (BIA 2 / PORTFOLIO PDF) ==================== -->
+      <section class="print-section">
+        <h2>${escapeHtml(PL.sec2)}</h2>
+        <div class="print-about-hero">
+          <img class="print-about-avatar" src="assets/images/nhung-2.jpg" alt="${escapeHtml(dict.studentName)}" />
+          <div class="print-about-meta">
+            <h3>${escapeHtml(about.title)}</h3>
+            <p class="print-about-role"><strong>${escapeHtml(dict.studentName)}</strong> — ${escapeHtml(about.role)}</p>
+            <p class="print-about-fac">${escapeHtml(about.facultyLine)}</p>
+            <div class="print-badge-row">
+              ${(about.badges || []).map((b) => `<span class="print-badge">${escapeHtml(b)}</span>`).join('')}
+            </div>
+            <p style="margin-top:6pt;">${escapeHtml(about.bio)}</p>
+          </div>
+        </div>
+        <div class="print-two-col-lists">
+          <div class="print-info-box">
+            <h4>${escapeHtml(about.hobbiesTitle)}</h4>
+            <ul>${about.hobbies.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+          </div>
+          <div class="print-info-box">
+            <h4>${escapeHtml(about.goalsTitle)}</h4>
+            <ul>${about.goals.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="print-info-box" style="margin-top:8pt;">
+          <h4>${escapeHtml(about.portfolioGoalTitle)}</h4>
+          <ul>${about.portfolioGoals.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+        </div>
+        <div class="print-subsection-divider">${escapeHtml(PL.personalGalleryHeading)}</div>
+        ${personalGalleryHtml}
+      </section>
+
+      <!-- ==================== SECTION III: SKILLS & SHOWCASE ==================== -->
+      <section class="print-section print-section-skills">
+        <h2>${escapeHtml(PL.sec3)}</h2>
+        <figure class="print-banner-figure">
+          <img src="assets/images/ulis-chinese-pavilion.jpg" alt="${escapeHtml(PL.pavilionCap)}" />
+          <figcaption>${escapeHtml(PL.pavilionCap)}</figcaption>
+        </figure>
+        <div class="print-skills-grid">${skillsHtml}</div>
+        <h3 class="print-group-title" style="margin-top:12pt;">${escapeHtml((showcase && showcase.title) || '')}</h3>
+        <div class="print-showcase-grid">${showcaseHtml}</div>
+      </section>
+
+      <!-- ==================== SECTION IV: 6 COMPLETED ASSIGNMENTS ==================== -->
       ${tasksHtml}
 
+      <!-- ==================== SECTION V: REFLECTION, RUBRIC & CONTACT ==================== -->
       <section class="print-section">
-        <h2>${escapeHtml(refl.title)}</h2>
+        <h2>${escapeHtml(PL.sec5)}</h2>
         ${refl.sections
           .map(
             (s) => `
-          <h3>${escapeHtml(s.title)}</h3>
-          ${s.body ? `<p>${escapeHtml(s.body)}</p>` : ''}
-          ${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+          <div class="print-refl-block">
+            <h3>${escapeHtml(s.title)}</h3>
+            ${s.body ? `<p>${escapeHtml(s.body)}</p>` : ''}
+            ${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+          </div>
         `
           )
           .join('')}
         <h3>${escapeHtml(refl.rubricSummaryTitle)}</h3>
-        <table>
-          <thead><tr><th>Criterion</th><th>Level</th><th>Evidence</th></tr></thead>
+        <table class="print-rubric-table">
+          <thead>
+            <tr>
+              <th>${escapeHtml(PL.rubricCols[0])}</th>
+              <th style="width:14%;text-align:center;">${escapeHtml(PL.rubricCols[1])}</th>
+              <th>${escapeHtml(PL.rubricCols[2])}</th>
+            </tr>
+          </thead>
           <tbody>
-            ${refl.rubricRows.map((r) => `<tr><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join('')}
+            ${refl.rubricRows
+              .map(
+                (r) => `
+              <tr>
+                <td><strong>${escapeHtml(r[0])}</strong></td>
+                <td style="text-align:center;"><span class="print-level-pill">${escapeHtml(r[1])}</span></td>
+                <td>${escapeHtml(r[2])}</td>
+              </tr>
+            `
+              )
+              .join('')}
           </tbody>
         </table>
+
+        <div class="print-closing-card">
+          <div class="print-closing-left">
+            <h4>${escapeHtml(PL.contactHeading)}</h4>
+            <div class="print-contact-grid">${contactRowsHtml}</div>
+          </div>
+          <figure class="print-closing-photo">
+            <img src="assets/images/ulis-campus-5.jpg" alt="ULIS Chinese Faculty Class" />
+            <figcaption>ULIS – ĐHQGHN · Khoa Ngôn ngữ &amp; Văn hóa Trung Quốc</figcaption>
+          </figure>
+        </div>
       </section>
     `;
 
     showToast(dict.toastPdf);
-    setTimeout(() => window.print(), 250);
+    waitForPrintImages(printRoot).then(() => {
+      setTimeout(() => window.print(), 180);
+    });
   }
 
   /* ---------- Built-in PDF Viewer Modal (Xem trực tiếp PDF từ Bia Đá & Cuộn Trúc) ---------- */
