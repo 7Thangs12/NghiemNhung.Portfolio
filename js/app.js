@@ -796,7 +796,23 @@
           </div>
         </div>
         <div class="report-section">
-          <h4>${L.prod} (12 Sources &amp; Credibility Matrix)</h4>
+          <h4>${L.prod} (12 Sources, Credibility Matrix &amp; Visual Evidence)</h4>
+          ${
+            loc.evidences && loc.evidences.length
+              ? `<div class="artifact-gallery" style="margin-bottom:14px;">
+                  ${loc.evidences
+                    .map(
+                      (ev) => `
+                    <figure class="artifact-figure evidence-wide zoomable-img" data-caption="${escapeHtml(ev.caption)}">
+                      <img src="${ev.src}" alt="${escapeHtml(ev.caption)}" />
+                      <figcaption>${escapeHtml(ev.caption)}</figcaption>
+                    </figure>
+                  `
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
           ${renderTableHTML(loc.sourcesHeaders, loc.sourcesRows)}
           <div style="margin-top:14px;">
             ${renderTableHTML(loc.evalHeaders, loc.evalRows)}
@@ -1005,7 +1021,7 @@
           </div>
           <div class="contrib-compare">
             <div class="contrib-row">
-              <div class="contrib-meta"><span>Essay Authorship Balance (Claude Advisor Mode)</span><span>AI ~20% · Student ~80%</span></div>
+              <div class="contrib-meta"><span>Essay Authorship Balance (Google Gemini Advisor Mode)</span><span>AI ~20% · Student ~80%</span></div>
               <div class="contrib-bar">
                 <div class="contrib-ai" style="width:20%"></div>
                 <div class="contrib-human" style="width:80%"></div>
@@ -1205,7 +1221,7 @@
               '一、河内外国语大学（ULIS）与中国语言文化系简介（13张校园与课堂实景）',
               '二、个人档案与成长风采（8张个人主题摄影与目标规划）',
               '三、数字能力体系与代表性产品展示（3D空间设计与核心作品）',
-              '四、VNU1001 六项实践作业完整报告（附29张真实操作与成果截图）',
+              '四、VNU1001 六项实践作业完整报告（附31张真实操作、策略图与成果截图）',
               '五、学习总结、八维评分量表自评与学术联系信息',
             ],
             sec1: '一、学校与院系风貌 — 河内外国语大学（ULIS – ĐHQGHN）',
@@ -1227,7 +1243,7 @@
               'I. University & Faculty Profile — ULIS – VNU Hanoi (13 Campus & Class Photos)',
               'II. Personal Profile & Photo Archive — Nghiem Thi Hong Nhung (8 Curated Photos)',
               'III. Digital Competency Matrix & Signature Showcase Products',
-              'IV. Six Completed VNU1001 Assignments (Full Reports + 29 Evidence Screenshots)',
+              'IV. Six Completed VNU1001 Assignments (Full Reports + 31 Evidence Visuals)',
               'V. Final Reflection, 8-Criteria Rubric Self-Assessment & Academic Contact',
             ],
             sec1: 'I. University & Faculty Overview — ULIS – VNU Hanoi',
@@ -1248,7 +1264,7 @@
               'Phần I. Giới thiệu Trường ĐH Ngoại ngữ – ĐHQGHN (ULIS) & Khoa Trung (13 ảnh khuôn viên & lớp học)',
               'Phần II. Hồ sơ cá nhân Nghiêm Thị Hồng Nhung (8 ảnh chân dung, học tập & đời thường theo 3 tiêu chí)',
               'Phần III. Hệ thống Năng lực số (Công Pháp) & Sản phẩm tiêu biểu (Pháp Bảo)',
-              'Phần IV. Trọn bộ 6 Bài tập thực hành VNU1001 (Báo cáo chi tiết & 29 ảnh chụp minh chứng nguyên vẹn)',
+              'Phần IV. Trọn bộ 6 Bài tập thực hành VNU1001 (Báo cáo chi tiết & 31 ảnh/sơ đồ minh chứng nguyên vẹn)',
               'Phần V. Trang Tổng kết, Bảng tự đánh giá Rubric 8 tiêu chí & Thông tin liên hệ',
             ],
             sec1: 'Phần I. Giới Thiệu Trường ĐH Ngoại Ngữ – ĐHQGHN (ULIS) & Khoa Trung',
